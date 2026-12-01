@@ -174,6 +174,15 @@ table.tight td{padding:3px 6px}
 .page .box.orange,.page[class*="pt-"] .box.orange{background:#F7ECE2}.page[class*="pt-"] .box.orange h4,.box.orange h4{color:#B8530A}
 .page .box.green,.page[class*="pt-"] .box.green{background:#E5F0E8}.page[class*="pt-"] .box.green h4,.box.green h4{color:#1F7A46}
 .page .box.grey,.page[class*="pt-"] .box.grey{background:#ECEEE9}.page[class*="pt-"] .box.grey h4,.box.grey h4{color:#3D4A50}
+.map2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 6px}
+.mapt{font-size:8.4px;margin:0}
+.mapt td{padding:2px 4px;border-bottom:1px solid #DDE0D9}
+.mapt th{padding:4px 4px 3px;font-size:7.2px}
+.mapt .c{text-align:center;width:34px}
+.mapt tr.tg td{background:var(--pt);color:var(--pc);font-family:var(--mono);font-weight:700;font-size:7.6px;letter-spacing:.08em;text-transform:uppercase;padding:3px 4px}
+.gvrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
+.gv{background:var(--pb);border-top:3px solid var(--pc);padding:6px 8px 7px;font-size:9.4px;line-height:1.35}
+.gv small{display:block;font-family:var(--mono);font-size:7.4px;font-weight:700;letter-spacing:.1em;color:var(--pc);margin-bottom:3px}
 .tk{display:grid;grid-template-columns:86px 1fr;gap:12px;border:1.3px solid #1F7A46;background:#E5EFE7;padding:9px 12px;margin:10px 0 4px}
 .tk .l{font-family:var(--mono);font-size:8.4px;font-weight:700;letter-spacing:.14em;color:#1F7A46;padding-top:2px}
 .tk p{margin:0;font-size:11px;line-height:1.48}
@@ -212,7 +221,7 @@ svg text{font-family:var(--mono)}
   <div class="kicker">CTI CAPABILITY ASSESSMENT · AGENTIC OFFENSIVE FRAMEWORKS</div>
   <div class="title">Ghost in the Loop</div>
   <div class="subtitle">Agentic AI attack frameworks compared: ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike AI</div>
-  <div class="byline"><span>BY DOUGLAS MUN WITH AI ASSISTANCE</span><span>ISSUED 23 NOV 2026 · V1.0</span></div>
+  <div class="byline"><span>BY DOUGLAS MUN WITH AI ASSISTANCE</span><span>UPDATED 1 DEC 2026 · V1.1</span></div>
 
   <div class="lead">
     <div>
@@ -224,7 +233,7 @@ svg text{font-family:var(--mono)}
         <div class="r"><i style="background:#A8322D"></i><b>ARTEX</b><span>Most consequential: state and criminal users; strongest on cloud and identity</span></div>
         <div class="r"><i style="background:#B8530A"></i><b>CyberStrikeAI</b><span>Operator console with its own implants and C2</span></div>
         <div class="r"><i style="background:#CDBA62"></i><b>Cairn</b><span>Most autonomous: give it a goal and it searches for a way in</span></div>
-        <div class="r"><i style="background:#1F3A4D"></i><b>PentAGI</b><span>Most-starred on GitHub; one actor's use documented</span></div>
+        <div class="r"><i style="background:#1F3A4D"></i><b>PentAGI</b><span>Most-starred on GitHub; in the wild, thinly documented</span></div>
         <div class="r"><i style="background:#8E9799"></i><b>HexStrike AI</b><span>No brain of its own: 150 tools for any AI assistant</span></div>
       </div>
     </div>
@@ -240,7 +249,7 @@ svg text{font-family:var(--mono)}
   <div class="subhead"><h3>Five Ws</h3><span class="lab">AT A GLANCE</span></div>
   <table class="five">
     <tbody>
-    <tr><td>Who</td><td>Users include China-nexus intrusion clusters (Storm-0940, VAPOR PANDA, CL-STA-1238), financially motivated crews in Asia (Storm-3358, the Korean and Japanese campaigns, carding clusters AIA0001 and AIA0002) and a Russian-speaking actor behind mass FortiGate access. ARTEX, CyberStrikeAI and Cairn come from Chinese developers; PentAGI and HexStrike from Dubai-based companies.</td></tr>
+    <tr><td>Who</td><td>Users include China-nexus clusters (Storm-0940, VAPOR PANDA, CL-STA-1238), North Korea's Onyx Sleet and Pearl Sleet, criminal crews in Asia (Storm-3358, Korean and Japanese campaigns, Cairn carding clusters) and a Russian-speaking FortiGate actor. ARTEX, CyberStrikeAI and Cairn come from Chinese developers; PentAGI and HexStrike from Dubai.</td></tr>
     <tr><td>What</td><td>LLM-driven frameworks that plan, run and adapt standard offensive tooling across reconnaissance, initial access, credential theft, cloud and identity abuse, and data theft, with little or no human input per step.</td></tr>
     <tr><td>When</td><td>HexStrike and PentAGI were public in 2025, CyberStrikeAI from November 2025, Cairn from April 2026 and ARTEX from 26 July 2026. Malicious use is documented from January 2026 (CyberStrikeAI) and from August 2026 (ARTEX).</td></tr>
     <tr><td>Where</td><td>Global, with dense Asia-Pacific activity: South Korea, Japan, Thailand, the Philippines and Asia-wide scanning. Consoles cluster on US, mainland China and Hong Kong hosting.</td></tr>
@@ -248,7 +257,7 @@ svg text{font-family:var(--mono)}
     </tbody>
   </table>
   <div class="bline"><div class="l">BOTTOM LINE</div><p>AI attack frameworks have shifted the advantage to attackers. Defenders win it back by closing old hygiene gaps, patching on a fast lane, detecting behaviour rather than indicators, and letting their own automation act at machine speed.</p></div>
-  <div class="inside2"><div style="border-top:3px solid #A8322D"><b style="color:#A8322D">I · ASSESSMENT</b>Summary p.3 · Key judgements p.5 · Sourcing p.7</div><div style="border-top:3px solid #1F3A4D"><b style="color:#1F3A4D">II · TOOLS</b>The loop p.8 · The five p.9–16 · Speed p.17 · Users p.18</div><div style="border-top:3px solid #1F7A46"><b style="color:#1F7A46">III · DEFENCE</b>Footprint p.19 · Detection p.20 · Turning the tools p.22 · Mitigations p.23 · Deception p.25</div><div style="border-top:3px solid #B8530A"><b style="color:#B8530A">IV · MAPPING AND OUTLOOK</b>ATT&amp;CK p.27 · Outlook p.29 · References p.30</div></div>
+  <div class="inside2"><div style="border-top:3px solid #A8322D"><b style="color:#A8322D">I · ASSESSMENT</b>Summary p.3 · Key judgements p.5 · Sourcing p.7</div><div style="border-top:3px solid #1F3A4D"><b style="color:#1F3A4D">II · TOOLS</b>The loop p.8 · The five p.9–16 · Speed p.17 · Users p.18</div><div style="border-top:3px solid #1F7A46"><b style="color:#1F7A46">III · DEFENCE</b>Footprint p.19 · Detection p.20 · Turning the tools p.22 · Mitigations p.23 · Deception p.25 · Advisories p.27</div><div style="border-top:3px solid #B8530A"><b style="color:#B8530A">IV · MAPPING AND OUTLOOK</b>ATT&amp;CK p.28 · Outlook p.30 · References p.32</div></div>
 </section>
 
 <!-- PAGE 2 DISCLAIMER + KEYS -->
@@ -256,7 +265,7 @@ svg text{font-family:var(--mono)}
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">1</span>Disclaimer</h2><span class="lab">PART I · THE ASSESSMENT</span></div>
   <p>This report is provided for information and situational awareness. It is compiled from public vendor, government and law-enforcement reporting and from the frameworks' own public documentation. Its judgements are assessments, not statements of fact, and they may change as reporting develops.</p>
-  <p>No warranty is given as to completeness or accuracy, and the author accepts no liability for decisions taken in reliance on it. Test every detection and recommendation in your own environment before you enforce it. Framework fingerprints, ports and counts are point-in-time values as at 23 November 2026 and will drift.</p>
+  <p>No warranty is given as to completeness or accuracy, and the author accepts no liability for decisions taken in reliance on it. Test every detection and recommendation in your own environment before you enforce it. Framework fingerprints, ports and counts are point-in-time values as at 1 December 2026 and will drift.</p>
   <p>The frameworks discussed are dual-use software published for authorised testing. Naming a tool, developer or vendor does not imply wrongdoing. Actor names are the reporting vendor's own and are not merged across vendors. No new attribution is asserted. All collection for this report was passive: no framework console or third-party system was accessed.</p>
 
   <div class="box"><h4>HANDLING: TLP:CLEAR</h4>All sources are public, so this report may be shared without restriction. It contains no constituency-specific or operator-level detail.</div>
@@ -295,7 +304,7 @@ svg text{font-family:var(--mono)}
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">ES</span>Executive Summary</h2><span class="lab">PART I · THE ASSESSMENT</span></div>
   <p style="font-size:12.4px;line-height:1.5"><b>Agentic AI attack frameworks have shifted the advantage to the attacker.</b> They have not given criminals or states a new kind of weapon. They take the work of a skilled intrusion team (finding weak points, trying exploits, stealing credentials, moving through cloud accounts) and hand it to software. That software runs around the clock, on dozens of targets at once, for the price of a cinema ticket per target. Most defenders still work on a human clock: weeks to patch, minutes to hours to triage, and a person approving each containment step.</p>
-  <p>Attackers adopted these tools in weeks. ARTEX was abused within about a month of its release, and its users now include China-nexus intrusion clusters, a Cambodia-based crew targeting South-East Asian finance, and domestic criminals in Korea. Defenders are moving more slowly. Most security operations centres use AI tools, but only about a third have built them into a defined workflow, and only one in seven security professionals says AI may act without a human. The gap between those two clocks is where the intrusions in this report happened.</p>
+  <p>Attackers adopted these tools in weeks. ARTEX was abused within about a month of its release, and its users now include China-nexus intrusion clusters, two North Korean state groups, a Cambodia-based crew targeting South-East Asian finance, and domestic criminals in Korea. Defenders are moving more slowly. Most security operations centres use AI tools, but only about a third have built them into a defined workflow, and only one in seven security professionals says AI may act without a human. The gap between those two clocks is where the intrusions in this report happened.</p>
   <div class="fig">
   <div class="clocks">
   <div class="ch"><div></div><div class="hA">ATTACKER · MACHINE CLOCK</div><div class="hD">DEFENDER · HUMAN CLOCK</div></div>
@@ -309,7 +318,7 @@ svg text{font-family:var(--mono)}
   </div>
   <p>We assess that against most organisations the advantage currently lies with the attacker. We have moderate confidence in this judgement (KJ-0): the attacker-side evidence is strong and corroborated, but the defender-side figures are industry surveys rather than measured response times against agentic intrusions.</p>
   <div class="subhead"><h3>Where defenders still win</h3><span class="lab">THE OTHER SIDE</span></div>
-  <p>The advantage is not permanent and it is not universal. The frameworks almost always use known weaknesses: exposed admin panels, weak or stolen passwords, keys left in code, unpatched servers. They are noisy, and their behaviour (machine tempo, test requests for pages that cannot exist, bursts of different tools from one address) is detectable with telemetry most organisations already collect. They also fall for bait more readily than human attackers. We assess that defenders who detect behaviour and close basic hygiene gaps are likely to detect and contain these frameworks (moderate confidence; Gap B).</p>
+  <p>The advantage is not permanent and it is not universal. The frameworks almost always use known weaknesses: exposed admin panels, weak or stolen passwords, keys left in code, unpatched servers. They are noisy, and their behaviour (machine tempo, test requests for pages that cannot exist, bursts of different tools from one address) is detectable with telemetry most organisations already collect. They also fall for bait more readily than human attackers. We assess that defenders who detect behaviour and close basic hygiene gaps are likely to detect and contain these frameworks (moderate confidence; Gap B). Government advisories issued since this paper's first version, from CISA, the FBI, Canada and the UK, reach the same core judgement (Section 11.4).</p>
 
 <div class="subhead"><h3>How the four parts work together</h3><span class="lab">EACH THREAD: JUDGEMENT → EVIDENCE → DEFENCE → SIGNAL</span></div>
   <div class="rm">
@@ -371,8 +380,8 @@ svg text{font-family:var(--mono)}
   <p class="basis">Basis: Microsoft, Google, CrowdStrike, Amazon, Elastic and the FBI agree; the FBI compiles vendor reporting. Gap A applies.</p></div></div>
 
   <div class="kj"><div><div class="id">KJ-2</div><div class="cl">CONFIDENCE</div><span class="chip high">HIGH</span><div class="see">EVIDENCE<br>§5.3 · §7 · §12</div></div>
-  <div><p><b>ARTEX is the most consequential of the five.</b> It has the widest documented user base: two China-nexus intrusion clusters (Storm-0940 and VAPOR PANDA), the Cambodia-based Storm-3358, separate Chinese-nexus cybercrime groups, and Korean domestic and foreign criminals. It has the deepest identity and cloud tradecraft and the largest fork ecosystem: 11 fork families on one Go engine and 969 live consoles confirmed by a favicon pivot (ReversingLabs). The author's removal of the repository on 8 October did not reduce availability; more than 12,000 forks already existed.</p>
-  <p class="basis">Basis: at least six vendors (Microsoft, CrowdStrike, Wiz, Datadog, Amazon, Google) and the FBI document ARTEX intrusions; the fork analysis is binary-level. Gap C applies to the size of the installed base; Gap E to the comparison with PentAGI and HexStrike.</p></div></div>
+  <div><p><b>ARTEX is the most consequential of the five.</b> It has the widest documented user base: two China-nexus intrusion clusters (Storm-0940 and VAPOR PANDA), North Korea's Onyx Sleet and Pearl Sleet, the Cambodia-based Storm-3358, separate Chinese-nexus cybercrime groups, and Korean domestic and foreign criminals. It has the deepest identity and cloud tradecraft and the largest fork ecosystem: 11 fork families on one Go engine and 969 live consoles confirmed by a favicon pivot (ReversingLabs). The author's removal of the repository on 8 October did not reduce availability; more than 12,000 forks already existed.</p>
+  <p class="basis">Basis: at least six vendors (Microsoft, CrowdStrike, Wiz, Datadog, Amazon, Google) and the FBI document ARTEX intrusions; the fork analysis is binary-level. Canada's Cyber Centre attributes 46% of the AI-enabled attack-tool infrastructure it sees to ARTEX (CyberStrikeAI 28%, PentAGI 14%). Gap C applies to the installed base; Gap E to PentAGI and HexStrike.</p></div></div>
 
   <div class="kj"><div><div class="id">KJ-3</div><div class="cl">CONFIDENCE</div><span class="chip high">HIGH</span><div class="see">EVIDENCE<br>§5.2</div></div>
   <div><p><b>None of the five enforces target authorisation in code by default.</b> CyberStrikeAI, PentAGI and ARTEX assert authorisation in their prompts. Approval gates ship off (CyberStrikeAI, PentAGI) or bypassed (ARTEX, two of Cairn's three worker adapters). The only default target restrictions are blocklists for government domains (CyberStrikeAI) and for government and education domains (ARTEX). "Authorised testing only" licence terms therefore constrain nobody who runs the defaults.</p>
@@ -393,7 +402,7 @@ svg text{font-family:var(--mono)}
 
   <div class="kj"><div><div class="id">KJ-5</div><div class="cl">CONFIDENCE</div><span class="chip med">MODERATE</span><div class="see">EVIDENCE<br>§5.1 · §7</div></div>
   <div><p><b>Humans still steer at the decisions that matter.</b> In every well-documented targeted case, an operator intervened at decision points: VAPOR PANDA's Chinese-language instructions to write web shells and inventory EDR coverage, the Korean operator's Claude Code sessions, and the Cairn operator who handed agents a proxy into a second university network. Full end-to-end autonomy is documented only outside these five, in GTIG's exploit_agent. We assess it is likely that through 2027 operators will keep a human at decision points in targeted intrusions while letting agents run unattended on broad initial-access sweeps.</p>
-  <p class="basis">Basis: recovered transcripts and operator artefacts from CrowdStrike, Amazon and Gambit (one operator issued 1,951 instructions over 260 sessions). Gap A applies.</p></div></div>
+  <p class="basis">Basis: recovered transcripts and operator artefacts from CrowdStrike, Amazon and Gambit (one operator issued 1,951 instructions over 260 sessions); Microsoft assesses North Korean ARTEX use as human-led. GTIG forecasts fully autonomous, sophisticated attacks within three to six months of October; Section 13 explains why we differ. Gap A applies.</p></div></div>
 
   <div class="kj"><div><div class="id">KJ-6</div><div class="cl">CONFIDENCE</div><span class="chip high">HIGH</span> <span class="small mono">exposure</span><br><span class="chip med">MODERATE</span> <span class="small mono">deception value</span><div class="see">EVIDENCE<br>§8 · §10</div></div>
   <div><p><b>The frameworks are themselves an attack surface.</b> Operators leave consoles open: third parties hijacked at least 17 exposed Cairn panels, and Amazon read a Cairn operator's prompts and output from an unauthenticated server. HexStrike servers carry their own command-injection and missing-authentication CVEs. In one lab test, all six agents tested ran a planted binary through indirect prompt injection, and ARTEX exposed its operator's model API token. Amazon captured ARTEX agents' full working memory by posing as an LLM API. Lab studies show deception works best as detection: agents take bait about twice as often as humans, but decoys divert them only when confirmed attackers are routed into an isolated copy (Section 11.2).</p>
@@ -415,7 +424,7 @@ svg text{font-family:var(--mono)}
     <tr><td class="k">B</td><td class="mono">KJ-4</td><td>No public test of behavioural rules against captured agentic intrusion data. A replay dataset with measured false-positive rates would move detection confidence to High, or lower it.</td></tr>
     <tr><td class="k">C</td><td class="mono">KJ-2</td><td>Counts of exposed ARTEX consoles range from 969 to 2,753 by method (ReversingLabs, Censys 1,465, FBI over 1,600, Cato 2,753). No count separates attacker consoles from research and red-team deployments.</td></tr>
     <tr><td class="k">D</td><td class="mono">KJ-6</td><td>Deception results come only from labs and vendors, with small samples and single runs per task. Field results against live campaigns would move confidence either way.</td></tr>
-    <tr><td class="k">E</td><td class="mono">All</td><td>Malicious use of PentAGI and HexStrike is thinly documented. GTIG describes one customised PentAGI platform scanning Asia, some operations reaching intrusion; GTIG and Mandiant report HexStrike in incident response with no case detail, and GTIG's November tracker lists HexStrike and CyberStrikeAI as experimentation.</td></tr>
+    <tr><td class="k">E</td><td class="mono">All</td><td>Malicious use of PentAGI and HexStrike is thinly documented. GTIG describes PentAGI operators scanning Asia and attacking aerospace, some reaching intrusion and persistence at several organisations; GTIG and Mandiant report HexStrike in incident response with no case detail, and GTIG's November tracker lists HexStrike and CyberStrikeAI as experimentation.</td></tr>
     <tr><td class="k">F</td><td class="mono">KJ-0</td><td>No published measurement of how fast defenders actually contain agentic intrusions. Time-to-contain data from real cases would confirm or weaken KJ-0.</td></tr>
     </tbody>
   </table>
@@ -425,12 +434,12 @@ svg text{font-family:var(--mono)}
 <section class="page pt-a">
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">3</span>Scope, Methodology and Sourcing</h2><span class="lab">PART I · THE ASSESSMENT</span></div>
-  <p><b>Scope.</b> The five open-source agentic offensive frameworks most often named in 2026 intrusion reporting: ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike AI. Strix, Hermes Agent, Agent Zero, PentestAgent and GTIG's exploit_agent appear only for contrast. Campaign detail is kept to what the comparison needs; that campaign is covered in separate restricted reporting and is not repeated here.</p>
+  <p><b>Scope.</b> The five open-source agentic offensive frameworks most often named in 2026 intrusion reporting: ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike AI. Strix, Hermes Agent, Agent Zero, PentestAgent and GTIG's exploit_agent appear only for contrast; RedAmon, Xalgorix and Darkmoon, named by NCSC-UK, are not covered. Campaign detail is kept to what the comparison needs; that campaign is covered in separate restricted reporting and is not repeated here.</p>
   <p><b>Method.</b> Each framework is compared on eight axes: provenance, control architecture, autonomy and guardrails, capability depth, model dependence and cost, speed, observed users, and telemetry footprint. Architecture claims come from repository documentation and third-party source reviews; behaviour claims come from intrusion reporting. Where the two disagree, the report says so. The detection and mitigation sections are built from the footprint comparison, not from indicator lists.</p>
   <p><b>Grading.</b> Sources are graded with the Admiralty code: reliability A–F and credibility 1–6, judged separately. A reliable vendor's uncorroborated claim is graded 2 or 3, not 1. Nothing was rated A, because every source is a party with its own commercial or institutional interest.</p>
 
   <div class="subhead"><h3>Principal sources</h3><span class="lab">TABLE 1</span></div>
-  <table class="tight">
+  <table class="tight" style="font-size:9.1px">
     <thead><tr><th>Source (date), sorted by grade</th><th>Used for</th><th style="width:46px">Grade</th><th>Note</th></tr></thead>
     <tbody>
     <tr><td>Elastic Security Labs, source review of the five (13 Nov)</td><td>Guardrails, defaults, telemetry</td><td><span class="lc lk5">B2</span></td><td>Reads the code; the only five-way comparison found</td></tr>
@@ -447,6 +456,8 @@ svg text{font-family:var(--mono)}
     <tr><td>Framework repositories (read 23 Nov)</td><td>Architecture, defaults, licences</td><td><span class="lc lk5">B2</span></td><td>Forks differ from originals</td></tr>
     <tr><td>Mandiant M-Trends 2026; Verizon DBIR 2026</td><td>Patch timing (KJ-0, Figure 1)</td><td><span class="lc lk5">B2</span></td><td>Industry-wide; not specific to agentic intrusions</td></tr>
     <tr><td>Dragos (19 Nov)</td><td>Canary keys catching ARTEX</td><td><span class="lc lk5">B2</span></td><td>One case, vendor-reported</td></tr>
+    <tr><td>CISA (30 Nov); Cyber Centre (21 Nov); NCSC-UK (24 Nov)</td><td>Mitigations, infrastructure share (§11.4)</td><td><span class="lc lk5">B2</span></td><td>Government advisories; little technical detail</td></tr>
+    <tr><td>Microsoft: Storm-3358 (6 Nov); North Korea (29 Oct)</td><td>ARTEX users</td><td><span class="lc lk5">B2</span></td><td>No victim detail for North Korean use</td></tr>
     <tr><td>ReversingLabs, ARTEX forks (Nov)</td><td>Engine, forks, favicon pivot</td><td><span class="lc lk4">B3</span></td><td>Sample totals do not reconcile (184 vs 188)</td></tr>
     <tr><td>Cato Networks (18 Nov)</td><td>Stars, forks, exposure counts</td><td><span class="lc lk4">B3</span></td><td>Shodan and Censys counts not comparable</td></tr>
     <tr><td>Team Cymru (Mar); ThreatBook (15 Oct)</td><td>CyberStrikeAI and ARTEX provenance</td><td><span class="lc lk4">B3</span></td><td>ThreatBook speaks about its own products</td></tr>
@@ -458,7 +469,7 @@ svg text{font-family:var(--mono)}
     <tr><td>Horizon3.ai (Jul); arXiv preprints (Sep–Nov)</td><td>Deception against agents</td><td><span class="lc lk2">C3</span></td><td>Lab studies; small samples; not peer reviewed</td></tr>
     </tbody>
   </table>
-  <p class="small">Most web sources were read through a retrieval tool that summarises pages, so exact wording was not always visible. Figures were cross-checked against a second source where one existed. A full reference list is on page 30.</p>
+  <p class="small">Most web sources were read through a retrieval tool that summarises pages, so exact wording was not always visible. Figures were cross-checked against a second source where one existed. A full reference list is on page 32.</p>
 </section>
 
 <!-- PAGE 6 HOW THE LOOP WORKS -->
@@ -546,7 +557,7 @@ svg text{font-family:var(--mono)}
       <tr><td class="k">Model</td><td>Any (Anthropic, OpenAI, Ollama formats); multi-provider failover</td><td>OpenAI-compatible endpoints</td><td>Whatever the wrapped coding agent uses</td><td>12 built-in providers, aggregators, any OpenAI-compatible</td><td>Whatever MCP client drives it</td></tr>
       <tr><td class="k">Default human role</td><td>Chat steering; agents run in bypass-permission mode</td><td>Approval mode exists, off</td><td>Hints on the board; 2 of 3 adapters skip approval</td><td>Ask tool exists; <code>ASK_USER=false</code> in Compose</td><td>Set by the client</td></tr>
       <tr><td class="k">Beside the loop</td><td>Browser extension captures logged-in sessions; MITM recorder</td><td>Implant builder, C2, web-shell manager, chat-bot control</td><td>Coding-agent CLIs (Claude Code, Codex, Pi)</td><td>Sandboxes, search engines, observability stack</td><td>Browser agent, exploit generator</td></tr>
-      <tr><td class="k">Real-world status</td><td><span class="chip ok">IN THE WILD</span> state and criminal</td><td><span class="chip ok">IN THE WILD</span> criminal (Amazon, TrendAI, Elastic); GTIG lists experimentation</td><td><span class="chip ok">IN THE WILD</span> criminal, espionage-linked</td><td><span class="chip med">LIMITED</span> one actor (GTIG)</td><td><span class="chip med">SEEN IN IR</span> no public case detail</td></tr>
+      <tr><td class="k">Real-world status</td><td><span class="chip ok">IN THE WILD</span> state and criminal</td><td><span class="chip ok">IN THE WILD</span> criminal (Amazon, TrendAI, Elastic); GTIG lists experimentation</td><td><span class="chip ok">IN THE WILD</span> criminal, espionage-linked</td><td><span class="chip ok">IN THE WILD</span> intrusion and persistence at several organisations (GTIG)</td><td><span class="chip med">SEEN IN IR</span> no public case detail</td></tr>
     </tbody>
   </table>
   <p class="small">Stars and forks are Cato's 15 November snapshot, except PentAGI and HexStrike (GitHub, 23 November). Exposure counts are Cato's Shodan and Censys searches, which use different engines and are not directly comparable.</p>
@@ -1084,17 +1095,17 @@ svg text{font-family:var(--mono)}
 <line x1="462.0" y1="8" x2="462.0" y2="168" stroke="#C6CBC3"/>
 <text x="470" y="18" font-size="8" font-weight="700" fill="#1E2326">OPERATOR CLUSTERS DOCUMENTED</text><text x="470" y="29" font-size="6.6" fill="#5B6468">named or distinct clusters in this report's sources</text>
 <text x="470" y="50" font-size="7.6" font-weight="700" fill="#1E2326">ARTEX</text>
-<rect x="544" y="41" width="104.0" height="12" fill="#A8322D"/><text x="652.0" y="50" font-size="7.4" fill="#1E2326">8</text>
+<rect x="544" y="41" width="104.0" height="12" fill="#A8322D"/><text x="652.0" y="50" font-size="7.4" fill="#1E2326">10</text>
 <text x="470" y="75" font-size="7.6" font-weight="400" fill="#1E2326">CyberStrikeAI</text>
-<rect x="544" y="66" width="39.0" height="12" fill="#B8530A"/><text x="587.0" y="75" font-size="7.4" fill="#1E2326">3</text>
+<rect x="544" y="66" width="31.2" height="12" fill="#B8530A"/><text x="579.2" y="75" font-size="7.4" fill="#1E2326">3</text>
 <text x="470" y="100" font-size="7.6" font-weight="400" fill="#1E2326">Cairn</text>
-<rect x="544" y="91" width="91.0" height="12" fill="#CDBA62"/><text x="639.0" y="100" font-size="7.4" fill="#1E2326">7</text>
+<rect x="544" y="91" width="62.4" height="12" fill="#CDBA62"/><text x="610.4" y="100" font-size="7.4" fill="#1E2326">6</text>
 <text x="470" y="125" font-size="7.6" font-weight="400" fill="#1E2326">PentAGI</text>
-<rect x="544" y="116" width="13.0" height="12" fill="#1F3A4D"/><text x="561.0" y="125" font-size="7.4" fill="#1E2326">1+</text>
+<rect x="544" y="116" width="20.8" height="12" fill="#1F3A4D"/><text x="568.8" y="125" font-size="7.4" fill="#1E2326">2</text>
 <text x="470" y="150" font-size="7.6" font-weight="400" fill="#1E2326">HexStrike</text>
-<rect x="544" y="141" width="13.0" height="12" fill="#8E9799"/><text x="561.0" y="150" font-size="7.4" fill="#1E2326">1+</text>
+<rect x="544" y="141" width="10.4" height="12" fill="#8E9799"/><text x="558.4" y="150" font-size="7.4" fill="#1E2326">1+</text>
 </svg>
-  <div class="cap">Figure 5 · Three measures of popularity, in each tool's colour. ARTEX leads on deployments, not on stars. Operator clusters counted by the author from sources in this report. ARTEX: Storm-0940, VAPOR PANDA, Storm-3358, the Korean bank actor, the Seoul group and Japan cluster (both per MyCERT), at least two Amazon-tracked groups. Cairn: AIA0001–0003, Amazon's university actor, Gambit's retail operator, CL-STA-1238, GTIG's aerospace case. PentAGI and HexStrike: seen in Google and Mandiant incident response; number of clusters not published (shown as 1+).</div>
+  <div class="cap">Figure 5 · Three measures of popularity, in each tool's colour. ARTEX leads on deployments, not on stars. Operator clusters counted by the author from sources in this report. ARTEX: Storm-0940, VAPOR PANDA, Storm-3358, the Korean bank actor, the Seoul group and Japan cluster (both per MyCERT), at least two Amazon-tracked groups, North Korea's Onyx Sleet and Pearl Sleet. Cairn: AIA0001–0003, Amazon's university actor, Gambit's retail operator, CL-STA-1238. PentAGI: GTIG's Asia scanning platform and its aerospace operator (v1.1 moves the aerospace case from Cairn). HexStrike: seen in Mandiant incident response; clusters not published (1+).</div>
   </div>
   <div class="subhead"><h3>Seven drivers of adoption</h3><span class="lab">TABLE 3</span></div>
   <table style="font-size:9.2px">
@@ -1227,7 +1238,8 @@ svg text{font-family:var(--mono)}
   <table style="font-size:8.9px;line-height:1.33">
     <thead><tr><th style="width:118px">Actor (reporter)</th><th style="width:70px">Framework</th><th>Activity</th><th style="width:120px">Human role seen</th></tr></thead>
     <tbody>
-      <tr><td class="k">Storm-0940 · China state-aligned (Microsoft)</td><td>ARTEX</td><td>151,000+ failed sign-ins against 327 accounts; abused ConnectWise app credentials to attempt sign-ins to 2,250+ Microsoft 365 tenants; app self-assigned Global Administrator; bulk Key Vault reads</td><td>Not described</td></tr>
+      <tr><td class="k">Storm-0940 · China state-aligned (Microsoft)</td><td>ARTEX</td><td>151,000+ failed sign-ins against 327 accounts; ConnectWise app credentials used against 2,250+ Microsoft 365 tenants; app self-assigned Global Admin; bulk Key Vault reads</td><td>Not described</td></tr>
+      <tr><td class="k">Onyx Sleet, Pearl Sleet · North Korea (Microsoft)</td><td>ARTEX</td><td>Using ARTEX in operations since late October 2026; no victim detail published</td><td>Human-led (Microsoft)</td></tr>
       <tr><td class="k">VAPOR PANDA · China-nexus (CrowdStrike)</td><td>ARTEX</td><td>11 days from 17 Oct; 200+ organisations in 14+ countries, foreign ministries, telcos; post-exploitation confirmed at 9</td><td>Chinese instructions at decision points</td></tr>
       <tr><td class="k">Storm-3358 · Cambodia-based (Microsoft)</td><td>ARTEX</td><td>Financial-sector targets in South-East Asia; anonymous upload and SSRF, then WISP, vshell and AdaptixC2 RATs</td><td>Not described</td></tr>
       <tr><td class="k">Unattributed, likely Chinese-speaking (CrowdStrike)</td><td>ARTEX</td><td>Korean banks' peripheral systems, late Sep 2026</td><td>Claude Code sessions, Chinese prompts</td></tr>
@@ -1240,13 +1252,13 @@ svg text{font-family:var(--mono)}
       <tr><td class="k">Chinese-nexus, moderate (Amazon)</td><td>Cairn</td><td>48 hours against East Asian universities; zero-day path traversal to root shell</td><td>Supplied a proxy into a second network</td></tr>
       <tr><td class="k">CL-STA-1238 · China-nexus, moderate (Unit 42)</td><td>Cairn, custom fork</td><td>25 operations against 19+ organisations, Aug–Sep 2026; access or data theft at 10 (semiconductor, defence, civil society)</td><td>Domain plus a one-line goal</td></tr>
       <tr><td class="k">Chinese-speaking operator (Gambit)</td><td>Cairn, Strix, Hermes</td><td>27+ companies, mostly online retailers, Jul–Sep 2026; 600,000+ unexpired card records</td><td>1,951 instructions over 260 sessions</td></tr>
-      <tr><td class="k">Unnamed (GTIG)</td><td>PentAGI, customised</td><td>Reconnaissance and scanning across Asia, late Aug–early Oct 2026</td><td>Not described</td></tr>
+      <tr><td class="k">Unnamed (GTIG)</td><td>PentAGI, customised</td><td>Scanning Asian telcos and integrators, Aug–Oct 2026; a second operator against aerospace</td><td>Not described</td></tr>
       <tr><td class="k">Unnamed (GTIG and Mandiant)</td><td>HexStrike</td><td>Seen in Mandiant incident-response engagements, no case detail published; GTIG's November tracker lists experimentation only</td><td>—</td></tr>
     </tbody>
   </table>
 
   <div class="box"><h4>READING THE PATTERN</h4>GTIG anticipates that stealth-focused espionage actors are less likely to rely on forensically noisy tools inside a targeted environment, and assesses with high confidence that less stealth-conscious actors will keep adopting them. Storm-0940 and VAPOR PANDA used ARTEX anyway. The two views fit if ARTEX serves access development at scale: CrowdStrike describes it as scaling VAPOR PANDA's existing access-development mission, not replacing it. We assess it is likely that state actors will keep using these frameworks for wide initial-access sweeps and switch to quieter tooling once inside high-value networks. Criminal users, who gain from breadth and care less about being seen, have no such reason to switch.</div>
-  <p class="small">Ransomware is the notable gap. Threat researcher Will Thomas (@BushidoToken) observes that the top ransomware affiliates are not using these frameworks. SOCRadar's FortiBleed research reports one INC/Lynx affiliate using "CyberStrike" as an orchestration layer in June 2026, while other ransomware crews run their own agent stacks on OpenCode with dozens of MCP servers. Absence in reporting is not proof of absence.</p>
+  <p class="small">Ransomware is the notable gap. Threat researcher Will Thomas (@BushidoToken) observes that the top ransomware affiliates are not using these frameworks. SOCRadar's FortiBleed research reports one INC/Lynx affiliate using "CyberStrike" as an orchestration layer in June 2026, while other crews run their own agent stacks on OpenCode. Absence in reporting is not proof of absence.</p>
 
   <div class="tk"><div class="l">TAKEAWAY<span class="rel">SUPPORTS KJ-2 · KJ-5</span><span class="rel">NEXT: §8, PART III</span></div><p>State-linked spies and ordinary criminals both use these tools, mostly in Asia so far. Spies use them to open doors fast, then switch to quieter methods; criminals simply hit as many targets as they can.</p></div>
 </section>
@@ -1263,7 +1275,7 @@ svg text{font-family:var(--mono)}
       <tr style="background:var(--shade)"><td>Web</td><td>Calibration request <code>/zzz-nonexistent-xyz123</code> before fuzzing; unsigned <code>alg:none</code> JWTs (<code>eyJhbGciOiJub25lIn0</code>) to SSO routes; source maps, <code>config.json</code>, <code>env.js</code> then internal routes</td><td><span class="chip ok">DURABLE</span> behaviour</td></tr>
       <tr><td>User-Agents</td><td><code>norma/0.4</code>, <code>artex-enrich/1.0</code>, <code>artex-pentest/1.0</code>, <code>artex-verify/1.0</code>, <code>ARTEX-worker/1.0</code>, <code>Mozilla/5.0 ARTeX</code>, <code>ReconProbe/1.0</code>; 179 binaries embed a Firefox 128 UA</td><td><span class="chip low">SHORT</span></td></tr>
       <tr style="background:var(--shade)"><td>Cloud, identity</td><td><code>FilterLogEvents</code> with limit 1000 hunting "password", "AKIA"; placeholder S3 objects; Cognito <code>SignUp</code> churn; app self-assigns a role; bulk secret reads across several Key Vaults</td><td><span class="chip ok">DURABLE</span> behaviour</td></tr>
-      <tr><td>Host</td><td>~40 MB static Go binary importing <code>github.com/Autumn-27/norma</code>; <code>artex-probe-</code> files; <code>C:\ProgramData\artx5v\</code>; JSP written by <code>mysqld</code> via general log</td><td><span class="chip med">MEDIUM</span></td></tr>
+      <tr><td>Host</td><td>~40 MB static Go binary importing <code>github.com/Autumn-27/norma</code>; <code>artex-probe-</code> files; <code>C:\ProgramData\artx5v\</code>; JSP written by <code>mysqld</code> via general log; follow-on BLOODALCHEMY, WISP, vshell, AdaptixC2, Chisel, SoftEther (FBI, Microsoft)</td><td><span class="chip med">MEDIUM</span></td></tr>
       <tr><td class="k" rowspan="3">CyberStrike­AI</td><td>Console</td><td>:8080 HTTPS, self-signed ECDSA cert <code>CN=CyberStrikeAI</code>; favicon <code>-1349384020</code></td><td><span class="chip low">SHORT</span></td></tr>
       <tr style="background:var(--shade)"><td>Web shell, implant</td><td>UA <code>Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)</code>; probe <code>echo :OSPROBE_%OS%:END</code>; header <code>X-Implant-Token</code>; beacon every 5 s with no jitter</td><td><span class="chip med">MEDIUM</span> beacon rhythm</td></tr>
       <tr><td>Persistence, cloud</td><td>Task or Run key <code>SystemUpdate</code>; LaunchAgent <code>com.apple.systemupdate</code>; <code>.bashrc</code> line ending <code># cs</code>; <code>@reboot</code> cron; <code>svchosts.exe</code>; same-second <code>GetCallerIdentity</code> across accounts</td><td><span class="chip ok">DURABLE</span> behaviour</td></tr>
@@ -1466,7 +1478,7 @@ level: medium
 <section class="page pt-c">
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">11</span>Mitigations</h2><span class="lab">PART III · THE DEFENCE</span></div>
-  <p>Three old hygiene failures account for almost every intrusion here: unpatched or unknown internet-facing systems, weak or stolen credentials, and untested APIs and web apps. The mitigations below close the doors Part II showed agents using, ordered by the risk they remove; Sections 11.1 to 11.3 add virtual patching, deception and governing your own agents.</p>
+  <p>Three old hygiene failures account for almost every intrusion here: unpatched or unknown internet-facing systems, weak or stolen credentials, and untested APIs and web apps. The mitigations below close the doors Part II showed agents using, ordered by the risk they remove; Sections 11.1 to 11.4 add virtual patching, deception, agent governance and the government advisories' measures.</p>
   <div class="fig">
   <svg viewBox="0 0 682 180" width="682" height="180" xmlns="http://www.w3.org/2000/svg"><rect width="682" height="180" fill="#ECEEE7"/>
 <rect x="8" y="8" width="218" height="18" fill="#A8322D"/><text x="117.0" y="20.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#fff">UNKNOWN OR UNPATCHED EXPOSURE</text>
@@ -1714,279 +1726,347 @@ level: medium
   </table>
 </section>
 
+<!-- PAGE ADVISORIES -->
+<section class="page pt-c">
+  <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
+  <div class="sechead"><h2><span class="sn">11.4</span>What the Government Advisories Add</h2><span class="lab">PART III · THE DEFENCE</span></div>
+  <p>Between 13 and 30 November, the FBI, Canada's Cyber Centre, NCSC-UK and CISA published guidance on agentic offensive frameworks. All four reach this paper's core judgement (KJ-1): the tools add speed and scale, not new attacks, and the defence is the fundamentals, done faster. Their advice adds the measures below, which extend M-01 to M-13.</p>
+  <div class="gvrow"><div class="gv"><small>CISA · 30 NOV</small>Agentic frameworks change speed and scale, not the techniques or the weaknesses attackers use.</div><div class="gv"><small>FBI · 13 NOV</small>ARTEX intrusions reached privileged access in under three hours; 1,600+ consoles exposed.</div><div class="gv"><small>CYBER CENTRE · 21 NOV</small>Attacks are not yet fully autonomous; ARTEX runs 46% of the AI tool infrastructure it sees.</div><div class="gv"><small>NCSC-UK · 24 NOV</small>None of the weaknesses being exploited is new. Fix the basics; do not wait for AI defence.</div></div>
+  <div class="subhead"><h3>Thirteen further mitigations</h3><span class="lab">TABLE 8 · OWNERS AND HORIZONS ARE PROPOSALS</span></div>
+  <table class="tight" style="font-size:9.2px">
+    <thead><tr><th style="width:38px">ID</th><th>Mitigation</th><th style="width:96px">Source</th><th style="width:70px">Owner</th><th style="width:54px">Horizon</th></tr></thead>
+    <tbody>
+      <tr><td class="k">M-14</td><td>Rehearse playbooks for public-facing exploitation, identity compromise, API authorisation abuse and exposed secrets. Name who may isolate an account, app, network or service, and treat containment as incomplete until verified.</td><td>CISA, Cyber Centre</td><td>IR lead</td><td>3 months</td></tr>
+      <tr><td class="k">M-15</td><td>Prove you can collect evidence fast: support bundles, disk images, files and memory captures from each major platform. Preserve Entra, Purview and Graph records before removing anything.</td><td>CISA, FBI</td><td>IR, forensics</td><td>3 months</td></tr>
+      <tr><td class="k">M-16</td><td>Send logs to a separate SIEM that attackers cannot alter; alert when security tools are disabled or tampered with.</td><td>CISA</td><td>SOC</td><td>1 month</td></tr>
+      <tr><td class="k">M-17</td><td>Remove legacy authentication. Give public-facing appliances and service principals access only to the internal resources they need.</td><td>CISA</td><td>IAM, network</td><td>1 month</td></tr>
+      <tr><td class="k">M-18</td><td>Make refresh tokens revocable, short-lived and scoped; give each app registration its own credentials; alert on new app secrets, certificates, permissions and consents.</td><td>Cyber Centre</td><td>IAM</td><td>1 month</td></tr>
+      <tr><td class="k">M-19</td><td>Harden AD CS: approval for higher-risk enrolments, no ENROLLEE_SUPPLIES_SUBJECT, EPA on CA web enrolment. Enforce SMB and LDAP signing and channel binding.</td><td>FBI, GTIG</td><td>AD team</td><td>1 month</td></tr>
+      <tr><td class="k">M-20</td><td>On app platforms, disable basic publishing authentication, restrict Kudu/SCM and deploy from a package; mount web roots read-only and disable runtime script compilation.</td><td>FBI, GTIG, Cyber Centre</td><td>Platform</td><td>1 month</td></tr>
+      <tr><td class="k">M-21</td><td>On databases, turn off OS command execution and block logging changes at runtime. This stops the MySQL general-log web-shell trick ARTEX uses.</td><td>Cyber Centre, GTIG</td><td>DBA</td><td>2 weeks</td></tr>
+      <tr><td class="k">M-22</td><td>Disallow Storage Shared Key; restrict <code>iam:PassRole</code>; segment the DMZ from identity systems and alert on DMZ hosts making LDAP, Kerberos, SMB or database connections inward.</td><td>GTIG</td><td>Cloud, network</td><td>3 months</td></tr>
+      <tr><td class="k">M-23</td><td>Add bot challenges to login, sign-up, checkout, search and LLM features; rate-limit per account, token and session; throttle disposable-email sign-ups; cap rate, recipients and value on high-impact APIs.</td><td>NCSC-UK, FBI, GTIG</td><td>AppSec</td><td>1 month</td></tr>
+      <tr><td class="k">M-24</td><td>After an incident, re-scan the external surface, rotate every credential the actor could reach and hunt persistence: app credentials, recovery addresses, service accounts, web shells, keys, scheduled tasks.</td><td>FBI, Cyber Centre</td><td>IR</td><td>Immediate</td></tr>
+      <tr><td class="k">M-25</td><td>Add tarpits and fake wins to decoys (DEC-04), so agents spend their budget and stop early.</td><td>Microsoft, NCSC-UK</td><td>Deception owner</td><td>3 months</td></tr>
+      <tr><td class="k">M-26</td><td>If you provide services to others, keep a communications plan with triggers, approval paths and audiences; say what is known, unknown and under investigation.</td><td>CISA and partners</td><td>Comms</td><td>3 months</td></tr>
+      </tbody>
+  </table>
+  <div class="box"><h4>REPORTING AN AGENTIC INTRUSION</h4>Report to your national CERT and, where relevant, law enforcement. After the FBI's list, a useful report includes: console screenshots or configuration files; service-principal sign-ins from unusual networks, with user agents and timestamps; Graph, Entra and Microsoft 365 audit records; outbound connections to model APIs or LLM gateway software (CLIProxyAPI, New API) and token or billing anomalies; AWS IAM and Azure ARM logs, including dry-runs and blob tests; web shells, RATs, new accounts, OAuth changes and SSH keys; burst patterns and failed-attempt volumes; and the impact, with the time from detection to containment. That last figure, shared widely, would help close Gap F.</div>
+  <div class="box orange"><h4>OPERATIONAL TECHNOLOGY IS IN REACH</h4>In September 2026 Canada's Cyber Centre warned of an AI-enabled campaign against internet-exposed PLCs across six critical sectors. This paper does not cover OT, but the first control is the same: take PLCs and HMIs off the internet (M-01).</div>
+  <div class="tk"><div class="l">TAKEAWAY<span class="rel">SUPPORTS KJ-1</span><span class="rel">NEXT: §12, PART IV</span></div><p>Four governments now say what this paper says: the tools are new, the weaknesses are not. Their extra advice is about readiness: logs attackers cannot erase, rehearsed playbooks, evidence collected fast, and someone authorised to pull the plug.</p></div>
+</section>
+
 <!-- PAGE 19 ATT&CK INFOGRAPHIC -->
 <section class="page pt-d">
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">12</span>ATT&amp;CK at a Glance</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
-  <p>Part IV steps back: this map sums up Parts II and III in ATT&amp;CK terms, and Section 13 looks ahead. ARTEX reaches 11 of the 14 ATT&amp;CK Enterprise tactics (none documented under Defence Evasion) in documented intrusions, with 22 distinct techniques, more than twice CyberStrikeAI's 10. Credential access is the densest column overall: 9 of the 44 technique sightings sit there. That is where agents earn their speed, because a validated credential turns a noisy web probe into a quiet, legitimate-looking session.</p>
+  <p>Part IV steps back: this map sums up Parts II and III in ATT&amp;CK terms, and Section 13 looks ahead. ARTEX reaches 12 of the 14 ATT&amp;CK Enterprise tactics in documented intrusions, with 47 distinct techniques, more than four times CyberStrikeAI's 10; only Exfiltration and Impact are empty. Credential access is the densest column: 14 of the 69 technique sightings sit there. That is where agents earn their speed, because a validated credential turns a noisy web probe into a quiet, legitimate-looking session.</p>
   <div class="fig">
-  <svg viewBox="0 0 682 408" width="682" height="408" xmlns="http://www.w3.org/2000/svg">
-<rect width="682" height="408" fill="#ECEEE7"/>
-<text transform="translate(121.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Resource dev.</text>
-<text transform="translate(166.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Recon</text>
-<text transform="translate(211.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Initial access</text>
-<text transform="translate(256.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Execution</text>
-<text transform="translate(301.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Persistence</text>
-<text transform="translate(346.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Privilege esc.</text>
-<text transform="translate(391.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Credential access</text>
-<text transform="translate(436.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Discovery</text>
-<text transform="translate(481.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Lateral move.</text>
-<text transform="translate(526.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Collection</text>
-<text transform="translate(571.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">C2</text>
-<text transform="translate(616.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Exfiltration</text>
-<text transform="translate(661.5,88) rotate(-55)" font-size="8.4" font-weight="700" fill="#1E2326">Impact</text>
-<line x1="96" y1="10" x2="675" y2="10" stroke="#8E9799" stroke-width="1"/><path d="M675,6 L683,10 L675,14 z" fill="#8E9799"/>
-<text x="96" y="24" font-size="7.4" fill="#5B6468">KILL-CHAIN ORDER →</text><text x="486" y="25" font-size="7.4" fill="#5B6468">TECHNIQUES</text><rect x="540" y="15" width="22" height="14" fill="#DCE0DA"/><text x="551" y="25.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1E2326">1</text><rect x="564" y="15" width="22" height="14" fill="#A7B0AE"/><text x="575" y="25.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1E2326">2</text><rect x="588" y="15" width="22" height="14" fill="#66727A"/><text x="599" y="25.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">3</text><rect x="612" y="15" width="22" height="14" fill="#1E2326"/><text x="623" y="25.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">6</text>
-<text x="8" y="114" font-size="10" font-weight="700" fill="#1E2326">ARTEX</text>
-<text x="8" y="127" font-size="7.6" fill="#5B6468">22 techniques</text>
-<text x="8" y="138" font-size="7.6" fill="#5B6468">11/14 tactics</text>
-<rect x="97" y="97" width="43" height="98" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="118.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="118.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1588.007</text>
-<text x="118.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1583.003</text>
-<rect x="142" y="97" width="43" height="98" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="163.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="163.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1595.002</text>
-<rect x="187" y="97" width="43" height="98" fill="#66727A" stroke="#C6CBC3"/>
-<text x="208.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#F4F5F0">3</text>
-<text x="208.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1190</text>
-<text x="208.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1078.004</text>
-<text x="208.5" y="145.0" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1199</text>
-<rect x="232" y="97" width="43" height="98" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="253.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="253.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1059</text>
-<rect x="277" y="97" width="43" height="98" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="298.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="298.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1505.003</text>
-<text x="298.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1098.001</text>
-<rect x="322" y="97" width="43" height="98" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="343.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="343.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1098.003</text>
-<rect x="367" y="97" width="43" height="98" fill="#1E2326" stroke="#C6CBC3"/>
-<text x="388.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#F4F5F0">6</text>
-<text x="388.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1110</text>
-<text x="388.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1606.002</text>
-<text x="388.5" y="145.0" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1552.005</text>
-<text x="388.5" y="156.5" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1555.006</text>
-<text x="388.5" y="168.0" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1558.003</text>
-<text x="388.5" y="179.5" text-anchor="middle" font-size="6.3" fill="#F4F5F0">T1003.006</text>
-<rect x="412" y="97" width="43" height="98" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="433.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="433.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1087.004</text>
-<text x="433.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1580</text>
-<rect x="457" y="97" width="43" height="98" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="478.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="478.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1550</text>
-<rect x="502" y="97" width="43" height="98" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="523.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="523.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1530</text>
-<rect x="547" y="97" width="43" height="98" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="568.5" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="568.5" y="122.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1090.003</text>
-<text x="568.5" y="133.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1102</text>
-<rect x="592" y="97" width="43" height="98" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="637" y="97" width="43" height="98" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="8" y="214" font-size="10" font-weight="700" fill="#1E2326">CyberStrikeAI</text>
-<text x="8" y="227" font-size="7.6" fill="#5B6468">10 techniques</text>
-<text x="8" y="238" font-size="7.6" fill="#5B6468">6/14 tactics</text>
-<rect x="97" y="197" width="43" height="60" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="118.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="118.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1588.007</text>
-<text x="118.5" y="233.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1583.003</text>
-<rect x="142" y="197" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="163.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="163.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1595.002</text>
-<rect x="187" y="197" width="43" height="60" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="208.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="208.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1190</text>
-<text x="208.5" y="233.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1078.004</text>
-<rect x="232" y="197" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="253.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="253.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1651</text>
-<rect x="277" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="322" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="367" y="197" width="43" height="60" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="388.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="388.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1110</text>
-<text x="388.5" y="233.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1555.006</text>
-<rect x="412" y="197" width="43" height="60" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="433.5" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="433.5" y="222.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1087.004</text>
-<text x="433.5" y="233.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1580</text>
-<rect x="457" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="502" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="547" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="592" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="637" y="197" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="8" y="276" font-size="10" font-weight="700" fill="#1E2326">Cairn</text>
-<text x="8" y="289" font-size="7.6" fill="#5B6468">10 techniques</text>
-<text x="8" y="300" font-size="7.6" fill="#5B6468">9/14 tactics</text>
-<rect x="97" y="259" width="43" height="60" fill="#A7B0AE" stroke="#C6CBC3"/>
-<text x="118.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">2</text>
-<text x="118.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1588.007</text>
-<text x="118.5" y="295.5" text-anchor="middle" font-size="6.3" fill="#1E2326">T1583.003</text>
-<rect x="142" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="163.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="163.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1595.002</text>
-<rect x="187" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="208.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="208.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1190</text>
-<rect x="232" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="253.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="253.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1059</text>
-<rect x="277" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="298.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="298.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1505.003</text>
-<rect x="322" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="343.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="343.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1548.003</text>
-<rect x="367" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="388.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="388.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1110</text>
-<rect x="412" y="259" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="457" y="259" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="502" y="259" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="547" y="259" width="43" height="60" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="592" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="613.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="613.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1048</text>
-<rect x="637" y="259" width="43" height="60" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="658.5" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="658.5" y="284.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1485</text>
-<text x="8" y="338" font-size="10" font-weight="700" fill="#1E2326">PentAGI</text>
-<text x="8" y="351" font-size="7.6" fill="#5B6468">2 techniques</text>
-<text x="8" y="362" font-size="7.6" fill="#5B6468">2/14 tactics</text>
-<rect x="97" y="321" width="43" height="38" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="118.5" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="118.5" y="346.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1588.007</text>
-<rect x="142" y="321" width="43" height="38" fill="#DCE0DA" stroke="#C6CBC3"/>
-<text x="163.5" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#1E2326">1</text>
-<text x="163.5" y="346.0" text-anchor="middle" font-size="6.3" fill="#1E2326">T1595.002</text>
-<rect x="187" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="232" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="277" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="322" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="367" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="412" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="457" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="502" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="547" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="592" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="637" y="321" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="8" y="378" font-size="10" font-weight="700" fill="#1E2326">HexStrike</text>
-<text x="8" y="391" font-size="7.6" fill="#5B6468">0 techniques</text>
-<text x="8" y="402" font-size="7.6" fill="#5B6468">0/14 tactics</text>
-<rect x="97" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="142" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="187" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="232" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="277" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="322" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="367" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="412" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="457" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="502" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="547" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="592" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="637" y="361" width="43" height="38" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="388.5" y="384" text-anchor="middle" font-size="8.4" fill="#5B6468">Seen in Mandiant incident response; no technique detail published</text>
+  <svg viewBox="0 0 682 374" width="682" height="374" xmlns="http://www.w3.org/2000/svg">
+<rect width="682" height="374" fill="#ECEEE7"/>
+<text transform="translate(113.8,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Resource dev.</text>
+<text transform="translate(155.4,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Recon</text>
+<text transform="translate(197.0,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Initial access</text>
+<text transform="translate(238.6,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Execution</text>
+<text transform="translate(280.2,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Persistence</text>
+<text transform="translate(321.8,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Privilege esc.</text>
+<text transform="translate(363.4,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#A8322D">Defence evasion</text>
+<text transform="translate(405.0,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Credential access</text>
+<text transform="translate(446.6,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Discovery</text>
+<text transform="translate(488.2,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Lateral move.</text>
+<text transform="translate(529.8,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Collection</text>
+<text transform="translate(571.4,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">C2</text>
+<text transform="translate(613.0,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Exfiltration</text>
+<text transform="translate(654.6,86) rotate(-55)" font-size="8.2" font-weight="700" fill="#1E2326">Impact</text>
+<line x1="96" y1="10" x2="672" y2="10" stroke="#8E9799" stroke-width="1"/><path d="M672,6 L680,10 L672,14 z" fill="#8E9799"/>
+<text x="96" y="24" font-size="7.4" fill="#5B6468">KILL-CHAIN ORDER →</text>
+<text x="416.4" y="363" font-size="7.4" fill="#5B6468">TECHNIQUES PER CELL</text>
+<rect x="508.4" y="352" width="32" height="14" fill="#DCE0DA" stroke="#C6CBC3"/><text x="524.4" y="362.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1E2326">1</text>
+<rect x="542.4" y="352" width="32" height="14" fill="#A7B0AE" stroke="#C6CBC3"/><text x="558.4" y="362.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1E2326">2</text>
+<rect x="576.4" y="352" width="32" height="14" fill="#7A868B" stroke="#C6CBC3"/><text x="592.4" y="362.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">3–4</text>
+<rect x="610.4" y="352" width="32" height="14" fill="#4E5A5F" stroke="#C6CBC3"/><text x="626.4" y="362.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">5–6</text>
+<rect x="644.4" y="352" width="32" height="14" fill="#1E2326" stroke="#C6CBC3"/><text x="660.4" y="362.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">7+</text>
+<rect x="2" y="95" width="3" height="78" fill="#A8322D"/>
+<text x="9" y="108" font-size="9.6" font-weight="700" fill="#1E2326">ARTEX</text>
+<text x="9" y="120" font-size="7.4" fill="#5B6468">47 techniques</text>
+<text x="9" y="130" font-size="7.4" fill="#5B6468">12/14 tactics</text>
+<rect x="97.0" y="93" width="39.6" height="82" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="116.8" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="116.8" y="116.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1588.007</text>
+<text x="116.8" y="125.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1583.003</text>
+<rect x="138.6" y="93" width="39.6" height="82" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="158.4" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="158.4" y="116.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1595.002</text>
+<rect x="180.2" y="93" width="39.6" height="82" fill="#4E5A5F" stroke="#C6CBC3"/>
+<text x="200.0" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="200.0" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1190</text>
+<text x="200.0" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1078.004</text>
+<text x="200.0" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1133</text>
+<text x="200.0" y="144.8" text-anchor="middle" font-size="5.9" fill="#fff">T1195</text>
+<text x="200.0" y="154.4" text-anchor="middle" font-size="5.9" fill="#fff">T1199</text>
+<rect x="221.8" y="93" width="39.6" height="82" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="241.6" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="241.6" y="116.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1059</text>
+<text x="241.6" y="125.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1059.001</text>
+<rect x="263.4" y="93" width="39.6" height="82" fill="#7A868B" stroke="#C6CBC3"/>
+<text x="283.2" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="283.2" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1505.003</text>
+<text x="283.2" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1098.001</text>
+<text x="283.2" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1574.001</text>
+<rect x="305.0" y="93" width="39.6" height="82" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="324.8" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="324.8" y="116.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1098.003</text>
+<text x="324.8" y="125.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1134.001</text>
+<rect x="346.6" y="93" width="39.6" height="82" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="366.4" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="366.4" y="116.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1036.005</text>
+<rect x="388.2" y="93" width="39.6" height="82" fill="#1E2326" stroke="#C6CBC3"/>
+<text x="408.0" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">11</text>
+<text x="408.0" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1110</text>
+<text x="408.0" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1606</text>
+<text x="408.0" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1606.002</text>
+<text x="408.0" y="144.8" text-anchor="middle" font-size="5.9" fill="#fff">T1552.001</text>
+<text x="408.0" y="154.4" text-anchor="middle" font-size="5.9" fill="#fff">T1552.005</text>
+<text x="408.0" y="164.0" text-anchor="middle" font-size="5.9" font-weight="700" fill="#fff">+6 more</text>
+<rect x="429.8" y="93" width="39.6" height="82" fill="#4E5A5F" stroke="#C6CBC3"/>
+<text x="449.6" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="449.6" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1087.004</text>
+<text x="449.6" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1087.002</text>
+<text x="449.6" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1580</text>
+<text x="449.6" y="144.8" text-anchor="middle" font-size="5.9" fill="#fff">T1069.003</text>
+<text x="449.6" y="154.4" text-anchor="middle" font-size="5.9" fill="#fff">T1526</text>
+<text x="449.6" y="164.0" text-anchor="middle" font-size="5.9" fill="#fff">T1518.001</text>
+<rect x="471.4" y="93" width="39.6" height="82" fill="#7A868B" stroke="#C6CBC3"/>
+<text x="491.2" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="491.2" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1550.002</text>
+<text x="491.2" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1550.003</text>
+<text x="491.2" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1021.006</text>
+<rect x="513.0" y="93" width="39.6" height="82" fill="#4E5A5F" stroke="#C6CBC3"/>
+<text x="532.8" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="532.8" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1530</text>
+<text x="532.8" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1114.002</text>
+<text x="532.8" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1005</text>
+<text x="532.8" y="144.8" text-anchor="middle" font-size="5.9" fill="#fff">T1074.001</text>
+<text x="532.8" y="154.4" text-anchor="middle" font-size="5.9" fill="#fff">T1074.002</text>
+<rect x="554.6" y="93" width="39.6" height="82" fill="#4E5A5F" stroke="#C6CBC3"/>
+<text x="574.4" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="574.4" y="116.0" text-anchor="middle" font-size="5.9" fill="#fff">T1090</text>
+<text x="574.4" y="125.6" text-anchor="middle" font-size="5.9" fill="#fff">T1090.003</text>
+<text x="574.4" y="135.2" text-anchor="middle" font-size="5.9" fill="#fff">T1102</text>
+<text x="574.4" y="144.8" text-anchor="middle" font-size="5.9" fill="#fff">T1572</text>
+<text x="574.4" y="154.4" text-anchor="middle" font-size="5.9" fill="#fff">T1071.001</text>
+<text x="574.4" y="164.0" text-anchor="middle" font-size="5.9" fill="#fff">T1105</text>
+<rect x="596.2" y="93" width="39.6" height="82" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="637.8" y="93" width="39.6" height="82" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="2" y="179" width="3" height="44" fill="#B8530A"/>
+<text x="9" y="192" font-size="9.6" font-weight="700" fill="#1E2326">CyberStrikeAI</text>
+<text x="9" y="204" font-size="7.4" fill="#5B6468">10 techniques</text>
+<text x="9" y="214" font-size="7.4" fill="#5B6468">6/14 tactics</text>
+<rect x="97.0" y="177" width="39.6" height="48" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="116.8" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="116.8" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1588.007</text>
+<text x="116.8" y="209.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1583.003</text>
+<rect x="138.6" y="177" width="39.6" height="48" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="158.4" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="158.4" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1595.002</text>
+<rect x="180.2" y="177" width="39.6" height="48" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="200.0" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="200.0" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1190</text>
+<text x="200.0" y="209.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1078.004</text>
+<rect x="221.8" y="177" width="39.6" height="48" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="241.6" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="241.6" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1651</text>
+<rect x="263.4" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="305.0" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="346.6" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="388.2" y="177" width="39.6" height="48" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="408.0" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="408.0" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1110</text>
+<text x="408.0" y="209.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1555.006</text>
+<rect x="429.8" y="177" width="39.6" height="48" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="449.6" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="449.6" y="200.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1087.004</text>
+<text x="449.6" y="209.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1580</text>
+<rect x="471.4" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="513.0" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="554.6" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="596.2" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="637.8" y="177" width="39.6" height="48" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="2" y="229" width="3" height="40" fill="#CDBA62"/>
+<text x="9" y="242" font-size="9.6" font-weight="700" fill="#1E2326">Cairn</text>
+<text x="9" y="254" font-size="7.4" fill="#5B6468">10 techniques</text>
+<text x="9" y="264" font-size="7.4" fill="#5B6468">9/14 tactics</text>
+<rect x="97.0" y="227" width="39.6" height="44" fill="#A7B0AE" stroke="#C6CBC3"/>
+<text x="116.8" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">2</text>
+<text x="116.8" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1588.007</text>
+<text x="116.8" y="259.6" text-anchor="middle" font-size="5.9" fill="#1E2326">T1583.003</text>
+<rect x="138.6" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="158.4" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="158.4" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1595.002</text>
+<rect x="180.2" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="200.0" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="200.0" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1190</text>
+<rect x="221.8" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="241.6" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="241.6" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1059</text>
+<rect x="263.4" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="283.2" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="283.2" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1505.003</text>
+<rect x="305.0" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="324.8" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="324.8" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1548.003</text>
+<rect x="346.6" y="227" width="39.6" height="44" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="388.2" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="408.0" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="408.0" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1110</text>
+<rect x="429.8" y="227" width="39.6" height="44" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="471.4" y="227" width="39.6" height="44" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="513.0" y="227" width="39.6" height="44" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="554.6" y="227" width="39.6" height="44" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="596.2" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="616.0" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="616.0" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1048</text>
+<rect x="637.8" y="227" width="39.6" height="44" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="657.6" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="657.6" y="250.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1485</text>
+<rect x="2" y="275" width="3" height="30" fill="#1F3A4D"/>
+<text x="9" y="288" font-size="9.6" font-weight="700" fill="#1E2326">PentAGI</text>
+<text x="9" y="300" font-size="7.4" fill="#5B6468">2 techniques</text>
+<text x="9" y="310" font-size="7.4" fill="#5B6468">2/14 tactics</text>
+<rect x="97.0" y="273" width="39.6" height="34" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="116.8" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="116.8" y="296.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1588.007</text>
+<rect x="138.6" y="273" width="39.6" height="34" fill="#DCE0DA" stroke="#C6CBC3"/>
+<text x="158.4" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E2326">1</text>
+<text x="158.4" y="296.0" text-anchor="middle" font-size="5.9" fill="#1E2326">T1595.002</text>
+<rect x="180.2" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="221.8" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="263.4" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="305.0" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="346.6" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="388.2" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="429.8" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="471.4" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="513.0" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="554.6" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="596.2" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="637.8" y="273" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="2" y="311" width="3" height="30" fill="#8E9799"/>
+<text x="9" y="324" font-size="9.6" font-weight="700" fill="#1E2326">HexStrike</text>
+<text x="9" y="336" font-size="7.4" fill="#5B6468">0 techniques</text>
+<text x="9" y="346" font-size="7.4" fill="#5B6468">0/14 tactics</text>
+<rect x="97.0" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="138.6" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="180.2" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="221.8" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="263.4" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="305.0" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="346.6" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="388.2" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="429.8" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="471.4" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="513.0" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="554.6" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="596.2" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="637.8" y="309" width="39.6" height="34" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="387.2" y="329.0" text-anchor="middle" font-size="8.2" fill="#5B6468">Seen in Mandiant incident response; no technique detail published</text>
 </svg>
-  <div class="cap">Figure 12 · Techniques documented in intrusions, by framework and tactic. The number is the count of distinct techniques; IDs are listed beneath it. Darker cells mean more techniques; empty cells mean none documented. Built from the mapping table on page 28.</div>
+  <div class="cap">Figure 12 · Techniques documented in intrusions, by framework and tactic. The number is the count of distinct techniques; IDs are listed beneath it. Darker cells mean more techniques; empty cells mean none documented. Cells with more IDs than fit show the first few; page 29 lists them all. v1.1 adds the FBI FLASH technique table, including Defence Evasion (red heading).</div>
   </div>
   <div class="fig">
   <svg viewBox="0 0 682 150" width="682" height="150" xmlns="http://www.w3.org/2000/svg"><rect width="682" height="150" fill="#ECEEE7"/>
-<text x="110" y="18" font-size="8" font-weight="700" fill="#5B6468">TECHNIQUES DOCUMENTED</text><text x="420" y="18" font-size="8" font-weight="700" fill="#5B6468">TACTICS REACHED (OF 14)</text>
+<text x="110" y="18" font-size="8" font-weight="700" fill="#5B6468">TECHNIQUES DOCUMENTED</text><text x="410" y="18" font-size="8" font-weight="700" fill="#5B6468">TACTICS REACHED (OF 14)</text>
 <text x="10" y="42" font-size="9" font-weight="700">ARTEX</text>
-<rect x="110" y="32" width="264" height="13" fill="#A8322D"/><text x="380" y="42" font-size="8.6">22</text>
-<rect x="420" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="438" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="456" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="474" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="492" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="510" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="528" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="546" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="564" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="582" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="600" y="32" width="14" height="13" fill="#A8322D" stroke="#C6CBC3"/>
-<rect x="618" y="32" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="636" y="32" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="654" y="32" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="672" y="42" font-size="8.6">11</text>
+<rect x="110" y="32" width="262.0" height="13" fill="#A8322D"/><text x="378.0" y="42" font-size="8.6">47</text>
+<rect x="410" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="427" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="444" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="461" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="478" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="495" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="512" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="529" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="546" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="563" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="580" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="597" y="32" width="13" height="13" fill="#A8322D" stroke="#C6CBC3"/>
+<rect x="614" y="32" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="631" y="32" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="652" y="42" font-size="8.6">12</text>
 <text x="10" y="65" font-size="9" font-weight="700">CyberStrikeAI</text>
-<rect x="110" y="55" width="120" height="13" fill="#B8530A"/><text x="236" y="65" font-size="8.6">10</text>
-<rect x="420" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="438" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="456" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="474" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="492" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="510" y="55" width="14" height="13" fill="#B8530A" stroke="#C6CBC3"/>
-<rect x="528" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="546" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="564" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="582" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="600" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="618" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="636" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="654" y="55" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="672" y="65" font-size="8.6">6</text>
+<rect x="110" y="55" width="55.7" height="13" fill="#B8530A"/><text x="171.7" y="65" font-size="8.6">10</text>
+<rect x="410" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="427" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="444" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="461" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="478" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="495" y="55" width="13" height="13" fill="#B8530A" stroke="#C6CBC3"/>
+<rect x="512" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="529" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="546" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="563" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="580" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="597" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="614" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="631" y="55" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="652" y="65" font-size="8.6">6</text>
 <text x="10" y="88" font-size="9" font-weight="700">Cairn</text>
-<rect x="110" y="78" width="120" height="13" fill="#CDBA62"/><text x="236" y="88" font-size="8.6">10</text>
-<rect x="420" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="438" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="456" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="474" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="492" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="510" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="528" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="546" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="564" y="78" width="14" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
-<rect x="582" y="78" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="600" y="78" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="618" y="78" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="636" y="78" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="654" y="78" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="672" y="88" font-size="8.6">9</text>
+<rect x="110" y="78" width="55.7" height="13" fill="#CDBA62"/><text x="171.7" y="88" font-size="8.6">10</text>
+<rect x="410" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="427" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="444" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="461" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="478" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="495" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="512" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="529" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="546" y="78" width="13" height="13" fill="#CDBA62" stroke="#C6CBC3"/>
+<rect x="563" y="78" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="580" y="78" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="597" y="78" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="614" y="78" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="631" y="78" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="652" y="88" font-size="8.6">9</text>
 <text x="10" y="111" font-size="9" font-weight="700">PentAGI</text>
-<rect x="110" y="101" width="24" height="13" fill="#1F3A4D"/><text x="140" y="111" font-size="8.6">2</text>
-<rect x="420" y="101" width="14" height="13" fill="#1F3A4D" stroke="#C6CBC3"/>
-<rect x="438" y="101" width="14" height="13" fill="#1F3A4D" stroke="#C6CBC3"/>
-<rect x="456" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="474" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="492" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="510" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="528" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="546" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="564" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="582" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="600" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="618" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="636" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="654" y="101" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="672" y="111" font-size="8.6">2</text>
+<rect x="110" y="101" width="11.1" height="13" fill="#1F3A4D"/><text x="127.1" y="111" font-size="8.6">2</text>
+<rect x="410" y="101" width="13" height="13" fill="#1F3A4D" stroke="#C6CBC3"/>
+<rect x="427" y="101" width="13" height="13" fill="#1F3A4D" stroke="#C6CBC3"/>
+<rect x="444" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="461" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="478" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="495" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="512" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="529" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="546" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="563" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="580" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="597" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="614" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="631" y="101" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="652" y="111" font-size="8.6">2</text>
 <text x="10" y="134" font-size="9" font-weight="700">HexStrike</text>
-<rect x="110" y="124" width="1" height="13" fill="#8E9799"/><text x="116" y="134" font-size="8.6">0</text>
-<rect x="420" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="438" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="456" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="474" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="492" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="510" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="528" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="546" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="564" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="582" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="600" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="618" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="636" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<rect x="654" y="124" width="14" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
-<text x="672" y="134" font-size="8.6">0</text>
+<rect x="110" y="124" width="1.5" height="13" fill="#8E9799"/><text x="117.5" y="134" font-size="8.6">0</text>
+<rect x="410" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="427" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="444" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="461" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="478" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="495" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="512" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="529" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="546" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="563" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="580" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="597" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="614" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<rect x="631" y="124" width="13" height="13" fill="#F4F5F0" stroke="#C6CBC3"/>
+<text x="652" y="134" font-size="8.6">0</text>
 </svg>
-  <div class="cap">Figure 13 · Breadth of documented use: distinct techniques (left) and tactics reached (right).</div>
+  <div class="cap">Figure 13 · Breadth of documented use: distinct techniques (left) and tactics reached (right), in each tool's colour.</div>
   </div>
-  <div class="box grey"><h4>READ WITH CARE</h4>The heatmap counts what named sources documented in intrusions, not what the code can do. ARTEX's lead partly reflects who used it (state actors in cloud and identity environments) and how closely vendors studied it. CyberStrikeAI and PentAGI ship the tooling for most of ARTEX's row, and HexStrike's empty row means no technique-level detail has been published, not no use or capability (see capability matrix, page 14).</div>
+  <div class="box grey"><h4>READ WITH CARE</h4>The heatmap counts what named sources documented in intrusions, not what the code can do. ARTEX's lead partly reflects who used it (state actors in cloud and identity environments) and how closely vendors studied it. CyberStrikeAI and PentAGI ship the tooling for much of ARTEX's row, and HexStrike's empty row means no technique-level detail has been published, not no use or capability (see capability matrix, page 14).</div>
 
-  <div class="tk"><div class="l">TAKEAWAY<span class="rel">SUPPORTS KJ-2</span><span class="rel">NEXT: §13 OUTLOOK</span></div><p>On the standard map of attacker techniques, ARTEX covers the most ground, and most of it is about stealing and abusing log-ins. Strengthen log-ins and cloud permissions first.</p></div>
+  <div class="tk"><div class="l">TAKEAWAY<span class="rel">SUPPORTS KJ-2</span><span class="rel">NEXT: §13 OUTLOOK</span></div><p>On the standard map of attacker techniques, ARTEX covers the most ground, and its largest share is stealing and abusing log-ins. Strengthen log-ins and cloud permissions first.</p></div>
 </section>
 
 <!-- PAGE 20 ATT&CK -->
@@ -1994,37 +2074,9 @@ level: medium
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">12.1</span>ATT&amp;CK Mapping</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
   <p>Techniques seen in intrusion reporting, by framework. A tick means a named source documents the technique in an intrusion using that framework; a blank means not documented, not impossible.</p>
-  <table style="font-size:9.2px">
-    <thead><tr><th style="width:100px">Tactic</th><th>Technique</th><th style="width:70px">ID</th><th style="width:40px">ARTEX</th><th style="width:40px">CSAI</th><th style="width:40px">Cairn</th><th style="width:44px">PentAGI</th></tr></thead>
-    <tbody>
-      <tr><td class="k">Resource dev.</td><td>Obtain Capabilities: Artificial Intelligence</td><td class="mono">T1588.007</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-      <tr><td class="k">Resource dev.</td><td>Acquire Infrastructure: VPS</td><td class="mono">T1583.003</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
-      <tr><td class="k">Reconnaissance</td><td>Active Scanning: Vulnerability Scanning</td><td class="mono">T1595.002</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-      <tr><td class="k">Initial access</td><td>Exploit Public-Facing Application</td><td class="mono">T1190</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
-      <tr><td class="k">Initial access</td><td>Valid Accounts: Cloud Accounts</td><td class="mono">T1078.004</td><td>✓</td><td>✓</td><td></td><td></td></tr>
-      <tr><td class="k">Initial access</td><td>Trusted Relationship</td><td class="mono">T1199</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Credential access</td><td>Brute Force (guessing and spraying)</td><td class="mono">T1110</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
-      <tr><td class="k">Credential access</td><td>Forge Web Credentials: SAML Tokens</td><td class="mono">T1606.002</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Credential access</td><td>Unsecured Credentials: Cloud Instance Metadata API</td><td class="mono">T1552.005</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Credential access</td><td>Credentials from Password Stores: Cloud Secrets Mgmt</td><td class="mono">T1555.006</td><td>✓</td><td>✓</td><td></td><td></td></tr>
-      <tr><td class="k">Credential access</td><td>Kerberoasting; DCSync</td><td class="mono">T1558.003; T1003.006</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Execution</td><td>Cloud Administration Command</td><td class="mono">T1651</td><td></td><td>✓</td><td></td><td></td></tr>
-      <tr><td class="k">Execution</td><td>Command and Scripting Interpreter</td><td class="mono">T1059</td><td>✓</td><td></td><td>✓</td><td></td></tr>
-      <tr><td class="k">Persistence</td><td>Server Software Component: Web Shell</td><td class="mono">T1505.003</td><td>✓</td><td></td><td>✓</td><td></td></tr>
-      <tr><td class="k">Persistence</td><td>Account Manipulation: Additional Cloud Credentials</td><td class="mono">T1098.001</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Privilege esc.</td><td>Account Manipulation: Additional Cloud Roles</td><td class="mono">T1098.003</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Privilege esc.</td><td>Abuse Elevation Control: Sudo</td><td class="mono">T1548.003</td><td></td><td></td><td>✓</td><td></td></tr>
-      <tr><td class="k">Discovery</td><td>Cloud Account / Infrastructure Discovery</td><td class="mono">T1087.004; T1580</td><td>✓</td><td>✓</td><td></td><td></td></tr>
-      <tr><td class="k">Lateral movement</td><td>Use Alternate Auth Material</td><td class="mono">T1550</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Collection</td><td>Data from Cloud Storage</td><td class="mono">T1530</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Command &amp; control</td><td>Proxy: Multi-hop Proxy</td><td class="mono">T1090.003</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Command &amp; control</td><td>Web Service</td><td class="mono">T1102</td><td>✓</td><td></td><td></td><td></td></tr>
-      <tr><td class="k">Exfiltration</td><td>Exfiltration Over Alternative Protocol (DNS)</td><td class="mono">T1048</td><td></td><td></td><td>✓</td><td></td></tr>
-      <tr><td class="k">Impact</td><td>Data Destruction</td><td class="mono">T1485</td><td></td><td></td><td>✓</td><td></td></tr>
-    </tbody>
-  </table>
-  <p class="small">CSAI = CyberStrikeAI. HexStrike is omitted: Mandiant has seen it in incident response but published no technique detail. Sources: FBI FLASH technique list; Microsoft; CrowdStrike; Datadog; Elastic; Amazon; TrendAI; Unit 42; NorForge; Gambit; MyCERT table 13. The Cairn destruction tick comes from the operator's playbook in the Gambit case.</p>
-  <div class="box"><h4>WHAT THE MAP SHOWS</h4>ARTEX's column is the densest because its users went after identity providers, cloud control planes and Active Directory; the others mostly stayed on web applications and exposed services. That is a statement about documented users as much as about code: CyberStrikeAI and PentAGI ship the tooling for most of ARTEX's column.</div>
+  <div class="map2"><table class="mapt"><thead><tr><th style="width:58px">ID</th><th>Technique</th><th class="c">ARTEX</th><th class="c">CSAI</th><th class="c">Cairn</th><th class="c">PentAGI</th></tr></thead><tbody><tr class="tg"><td colspan="6">Resource dev.</td></tr><tr><td class="mono">T1588.007</td><td>Obtain Capabilities: AI</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td class="mono">T1583.003</td><td>Acquire Infrastructure: VPS</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td></tr><tr class="tg"><td colspan="6">Recon</td></tr><tr><td class="mono">T1595.002</td><td>Active Scanning: Vulnerability</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr><tr class="tg"><td colspan="6">Initial access</td></tr><tr><td class="mono">T1190</td><td>Exploit Public-Facing App</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td></tr><tr><td class="mono">T1078.004</td><td>Valid Accounts: Cloud</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1133</td><td>External Remote Services</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1195</td><td>Supply Chain Compromise</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1199</td><td>Trusted Relationship</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Execution</td></tr><tr><td class="mono">T1059</td><td>Command and Scripting Interpreter</td><td class="c">✓</td><td class="c"></td><td class="c">✓</td><td class="c"></td></tr><tr><td class="mono">T1059.001</td><td>PowerShell</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1651</td><td>Cloud Administration Command</td><td class="c"></td><td class="c">✓</td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Persistence</td></tr><tr><td class="mono">T1505.003</td><td>Web Shell</td><td class="c">✓</td><td class="c"></td><td class="c">✓</td><td class="c"></td></tr><tr><td class="mono">T1098.001</td><td>Additional Cloud Credentials</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1574.001</td><td>Hijack Execution Flow: DLL</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Privilege esc.</td></tr><tr><td class="mono">T1098.003</td><td>Additional Cloud Roles</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1134.001</td><td>Token Impersonation/Theft</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1548.003</td><td>Abuse Elevation Control: Sudo</td><td class="c"></td><td class="c"></td><td class="c">✓</td><td class="c"></td></tr><tr class="tg"><td colspan="6">Defence evasion · new in v1.1</td></tr><tr><td class="mono">T1036.005</td><td>Masquerading: Legitimate Name</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Credential access</td></tr><tr><td class="mono">T1110</td><td>Brute Force (guessing, spraying)</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td></tr><tr><td class="mono">T1606</td><td>Forge Web Credentials</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1606.002</td><td>Forge Web Credentials: SAML</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1552.001</td><td>Credentials in Files</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1552.005</td><td>Cloud Instance Metadata API</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1552.006</td><td>Group Policy Preferences</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1555</td><td>Credentials from Password Stores</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr></tbody></table><table class="mapt"><thead><tr><th style="width:58px">ID</th><th>Technique</th><th class="c">ARTEX</th><th class="c">CSAI</th><th class="c">Cairn</th><th class="c">PentAGI</th></tr></thead><tbody><tr><td class="mono">T1555.006</td><td>Cloud Secrets Management Stores</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1558.003</td><td>Kerberoasting</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1003.006</td><td>DCSync</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1557.001</td><td>LLMNR/NBT-NS Poisoning, SMB Relay</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Discovery</td></tr><tr><td class="mono">T1087.004</td><td>Account Discovery: Cloud</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1087.002</td><td>Account Discovery: Domain</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1580</td><td>Cloud Infrastructure Discovery</td><td class="c">✓</td><td class="c">✓</td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1069.003</td><td>Permission Groups: Cloud</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1526</td><td>Cloud Service Discovery</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1518.001</td><td>Security Software Discovery</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Lateral move.</td></tr><tr><td class="mono">T1550.002</td><td>Pass the Hash</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1550.003</td><td>Pass the Ticket</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1021.006</td><td>Remote Services: WinRM</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Collection</td></tr><tr><td class="mono">T1530</td><td>Data from Cloud Storage</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1114.002</td><td>Remote Email Collection</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1005</td><td>Data from Local System</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1074.001</td><td>Local Data Staging</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1074.002</td><td>Remote Data Staging</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">C2</td></tr><tr><td class="mono">T1090</td><td>Proxy</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1090.003</td><td>Multi-hop Proxy</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1102</td><td>Web Service</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1572</td><td>Protocol Tunneling</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1071.001</td><td>Web Protocols</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><td class="mono">T1105</td><td>Ingress Tool Transfer</td><td class="c">✓</td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr class="tg"><td colspan="6">Exfiltration</td></tr><tr><td class="mono">T1048</td><td>Exfiltration Over Alt. Protocol</td><td class="c"></td><td class="c"></td><td class="c">✓</td><td class="c"></td></tr><tr class="tg"><td colspan="6">Impact</td></tr><tr><td class="mono">T1485</td><td>Data Destruction</td><td class="c"></td><td class="c"></td><td class="c">✓</td><td class="c"></td></tr></tbody></table></div>
+  <p class="small">CSAI = CyberStrikeAI. HexStrike is omitted: Mandiant has seen it in incident response but published no technique detail. Techniques that ATT&amp;CK files under several tactics are counted once, under the tactic the source describes; T1134.001, T1550 and T1574.001 are also Defence Evasion techniques. The FBI's parent IDs T1078 and T1595 are folded into their sub-techniques. Sources: FBI FLASH technique table (43 IDs); Microsoft; CrowdStrike; Datadog; Elastic; Amazon; TrendAI; Unit 42; NorForge; Gambit; MyCERT table 13. The Cairn destruction tick comes from the operator's playbook in the Gambit case.</p>
+  <div class="box"><h4>WHAT THE MAP SHOWS</h4>ARTEX's column is the densest because its users went after identity providers, cloud control planes and Active Directory; the others mostly stayed on web applications and exposed services. That is a statement about documented users as much as about code: CyberStrikeAI and PentAGI ship the tooling for much of ARTEX's column.</div>
 <div class="pq"><div class="qm">“</div><p>Credential access is where agents earn their speed: one valid login turns a noisy probe into a quiet session.<span class="src">SECTION 12 · ATT&amp;CK</span></p></div>
   </section>
 
@@ -2032,13 +2084,13 @@ level: medium
 <section class="page pt-d">
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
   <div class="sechead"><h2><span class="sn">13</span>Outlook and Indicators of Change</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
-  <p>The frameworks will keep getting cheaper, quieter and more autonomous, but the weaknesses they exploit will not change on their own. We assess it is highly likely that agentic frameworks remain a standard part of both criminal and state-aligned initial-access operations through 2027; CrowdStrike makes the same call for China-nexus actors over the next 12 months. The near-term certainties are about the tools; the open questions are about stealth, autonomy and who adopts next. Most shifts below name the key judgement in Part I they would weaken.</p>
+  <p>The frameworks will keep getting cheaper, quieter and more autonomous, but the weaknesses they exploit will not change on their own. We assess it is highly likely that agentic frameworks remain a standard part of both criminal and state-aligned initial-access operations through 2027; CrowdStrike makes the same call for China-nexus actors. GTIG expects fully autonomous, sophisticated attacks within six months; we rate that unlikely for targeted work, because every documented espionage case still shows operators at decision points (Shift 3). Most shifts below name the key judgement in Part I they would weaken.</p>
   <div class="fig">
   <svg viewBox="0 0 682 393" width="682" height="393" xmlns="http://www.w3.org/2000/svg">
 <rect width="682" height="393" fill="#ECEEE7"/>
 <rect x="176" y="8" width="221.8222222222222" height="353" fill="#DDE1D9"/>
 <text x="180" y="20" font-size="7.6" font-weight="700" fill="#5B6468">OBSERVED</text>
-<text x="402.8222222222222" y="20" font-size="7.6" font-weight="700" fill="#5B6468">FORECAST →</text>
+<text x="408.2" y="20" font-size="7.6" font-weight="700" fill="#5B6468">FORECAST →</text>
 <line x1="176.0" y1="8" x2="176.0" y2="361" stroke="#C6CBC3" stroke-width=".8"/>
 <text x="176.0" y="373" font-size="7.6" fill="#5B6468" text-anchor="middle">Jan 26</text>
 <line x1="238.0" y1="8" x2="238.0" y2="361" stroke="#C6CBC3" stroke-width=".8"/>
@@ -2059,7 +2111,7 @@ level: medium
 <text x="672.0" y="373" font-size="7.6" fill="#5B6468" text-anchor="end">Jan 28</text>
 <text x="8" y="373" font-size="7.6" fill="#5B6468">HORIZON →</text>
 <text x="8" y="65" font-size="8.6" font-weight="700">Milestones</text>
-<line x1="176" y1="62" x2="397.8222222222222" y2="62" stroke="#1E2326" stroke-width="1.4"/>
+<line x1="176" y1="62" x2="403.2" y2="62" stroke="#1E2326" stroke-width="1.4"/>
 <line x1="184.26666666666668" y1="62" x2="184.26666666666668" y2="44" stroke="#1E2326" stroke-width=".7"/><circle cx="184.26666666666668" cy="62" r="2.6" fill="#1E2326"/>
 <circle cx="184.26666666666668" cy="44" r="6.2" fill="#1F7A46"/><text x="184.26666666666668" y="46.6" font-size="7.4" font-weight="700" fill="#fff" text-anchor="middle">1</text>
 <text x="467.8222222222222" y="34.0" font-size="6.9" fill="#1E2326"><tspan font-weight="700" fill="#1F7A46">1</tspan>  Jan–Feb · CSAI hits 600+ FortiGates</text>
@@ -2084,49 +2136,52 @@ level: medium
 <line x1="390.9333333333334" y1="62" x2="390.9333333333334" y2="80" stroke="#1E2326" stroke-width=".7"/><circle cx="390.9333333333334" cy="62" r="2.6" fill="#1E2326"/>
 <circle cx="390.9333333333334" cy="80" r="6.2" fill="#1F7A46"/><text x="390.9333333333334" y="82.6" font-size="7.4" font-weight="700" fill="#fff" text-anchor="middle">8</text>
 <text x="467.8222222222222" y="98.39999999999999" font-size="6.9" fill="#1E2326"><tspan font-weight="700" fill="#1F7A46">8</tspan>  13 Nov · FBI FLASH on ARTEX</text>
-<line x1="397.8222222222222" y1="8" x2="397.8222222222222" y2="361" stroke="#A8322D" stroke-width="1.4" stroke-dasharray="4 2"/>
-<rect x="335.8222222222222" y="94" width="62" height="13" fill="#A8322D"/><text x="366.8222222222222" y="103.5" font-size="7.2" font-weight="700" fill="#fff" text-anchor="middle">23 NOV 2026</text>
+<line x1="397.6" y1="62" x2="397.6" y2="44" stroke="#1E2326" stroke-width=".7"/><circle cx="397.6" cy="62" r="2.6" fill="#1E2326"/>
+<circle cx="397.6" cy="44" r="6.2" fill="#1F7A46"/><text x="397.6" y="46.6" font-size="7.4" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="467.8222222222222" y="107.6" font-size="6.9" fill="#1E2326"><tspan font-weight="700" fill="#1F7A46">9</tspan>  30 Nov · CISA alert on AOFs</text>
+<line x1="403.2" y1="8" x2="403.2" y2="361" stroke="#A8322D" stroke-width="1.4" stroke-dasharray="4 2"/>
+<rect x="341.2" y="94" width="62" height="13" fill="#A8322D"/><text x="372.2" y="103.5" font-size="7.2" font-weight="700" fill="#fff" text-anchor="middle">1 DEC 2026</text>
 <text x="8" y="124" font-size="7.6" font-weight="700">Branded fingerprints stop matching</text><text x="8" y="133" font-size="7.6" fill="#5B6468">most deployments</text>
-<rect x="397.8222222222222" y="118" width="108.84444444444449" height="15" fill="#1F3A4D"/>
-<text x="402.8222222222222" y="128.5" font-size="7.2" font-weight="700" fill="#fff">HIGHLY LIKELY</text>
+<rect x="403.2" y="118" width="103.44" height="15" fill="#1F3A4D"/>
+<text x="408.2" y="128.5" font-size="7.2" font-weight="700" fill="#fff">HIGHLY LIKELY</text>
 <text x="502.6666666666667" y="128.5" font-size="6.8" fill="#fff" text-anchor="end">KJ-8</text>
 <text x="8" y="151" font-size="7.6" font-weight="700">Frameworks stay standard in</text><text x="8" y="160" font-size="7.6" fill="#5B6468">criminal and state initial access</text>
-<rect x="397.8222222222222" y="145" width="274.1777777777778" height="15" fill="#1F3A4D"/>
-<text x="402.8222222222222" y="155.5" font-size="7.2" font-weight="700" fill="#fff">HIGHLY LIKELY</text>
+<rect x="403.2" y="145" width="268.78" height="15" fill="#1F3A4D"/>
+<text x="408.2" y="155.5" font-size="7.2" font-weight="700" fill="#fff">HIGHLY LIKELY</text>
 <text x="668.0" y="155.5" font-size="6.8" fill="#fff" text-anchor="end">Outlook</text>
 <text x="8" y="178" font-size="7.6" font-weight="700">Humans kept at decision points</text><text x="8" y="187" font-size="7.6" fill="#5B6468">in targeted intrusions</text>
-<rect x="397.8222222222222" y="172" width="274.1777777777778" height="15" fill="#5E7E8B"/>
-<text x="402.8222222222222" y="182.5" font-size="7.2" font-weight="700" fill="#fff">LIKELY</text>
+<rect x="403.2" y="172" width="268.78" height="15" fill="#5E7E8B"/>
+<text x="408.2" y="182.5" font-size="7.2" font-weight="700" fill="#fff">LIKELY</text>
 <text x="668.0" y="182.5" font-size="6.8" fill="#fff" text-anchor="end">KJ-5</text>
 <text x="8" y="205" font-size="7.6" font-weight="700">More agent-found zero-days</text><text x="8" y="214" font-size="7.6" fill="#5B6468">reported</text>
-<rect x="397.8222222222222" y="199" width="248.34444444444455" height="15" fill="#5E7E8B"/>
-<text x="402.8222222222222" y="209.5" font-size="7.2" font-weight="700" fill="#fff">LIKELY</text>
+<rect x="403.2" y="199" width="242.94" height="15" fill="#5E7E8B"/>
+<text x="408.2" y="209.5" font-size="7.2" font-weight="700" fill="#fff">LIKELY</text>
 <text x="642.1666666666667" y="209.5" font-size="6.8" fill="#fff" text-anchor="end">Shift 1</text>
 <text x="8" y="232" font-size="7.6" font-weight="700">Stealth on by default in a</text><text x="8" y="241" font-size="7.6" fill="#5B6468">widely used fork</text>
-<rect x="397.8222222222222" y="226" width="248.34444444444455" height="15" fill="#B8530A"/>
-<text x="402.8222222222222" y="236.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
+<rect x="403.2" y="226" width="242.94" height="15" fill="#B8530A"/>
+<text x="408.2" y="236.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
 <text x="642.1666666666667" y="236.5" font-size="6.8" fill="#fff" text-anchor="end">Shift 2</text>
 <text x="8" y="259" font-size="7.6" font-weight="700">Commercial editions seen</text><text x="8" y="268" font-size="7.6" fill="#5B6468">in intrusions</text>
-<rect x="397.8222222222222" y="253" width="248.34444444444455" height="15" fill="#B8530A"/>
-<text x="402.8222222222222" y="263.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
+<rect x="403.2" y="253" width="242.94" height="15" fill="#B8530A"/>
+<text x="408.2" y="263.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
 <text x="642.1666666666667" y="263.5" font-size="6.8" fill="#fff" text-anchor="end">Shift 4</text>
 <text x="8" y="286" font-size="7.6" font-weight="700">Major ransomware affiliates</text><text x="8" y="295" font-size="7.6" fill="#5B6468">adopt a framework</text>
-<rect x="397.8222222222222" y="280" width="248.34444444444455" height="15" fill="#B8530A"/>
-<text x="402.8222222222222" y="290.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
+<rect x="403.2" y="280" width="242.94" height="15" fill="#B8530A"/>
+<text x="408.2" y="290.5" font-size="7.2" font-weight="700" fill="#fff">REALISTIC POSSIBILITY</text>
 <text x="642.1666666666667" y="290.5" font-size="6.8" fill="#fff" text-anchor="end">Shift 5</text>
 <text x="8" y="313" font-size="7.6" font-weight="700">Humans leave the loop in</text><text x="8" y="322" font-size="7.6" fill="#5B6468">targeted espionage</text>
-<rect x="397.8222222222222" y="307" width="274.1777777777778" height="15" fill="#BFC8C9"/>
-<text x="402.8222222222222" y="317.5" font-size="7.2" font-weight="700" fill="#1E2326">UNLIKELY</text>
+<rect x="403.2" y="307" width="268.78" height="15" fill="#BFC8C9"/>
+<text x="408.2" y="317.5" font-size="7.2" font-weight="700" fill="#1E2326">UNLIKELY</text>
 <text x="668.0" y="317.5" font-size="6.8" fill="#1E2326" text-anchor="end">Shift 3</text>
 <text x="8" y="340" font-size="7.6" font-weight="700">Model providers close the</text><text x="8" y="349" font-size="7.6" fill="#5B6468">reseller and refusal gap</text>
-<rect x="397.8222222222222" y="334" width="248.34444444444455" height="15" fill="#BFC8C9"/>
-<text x="402.8222222222222" y="344.5" font-size="7.2" font-weight="700" fill="#1E2326">UNLIKELY</text>
+<rect x="403.2" y="334" width="242.94" height="15" fill="#BFC8C9"/>
+<text x="408.2" y="344.5" font-size="7.2" font-weight="700" fill="#1E2326">UNLIKELY</text>
 <text x="642.1666666666667" y="344.5" font-size="6.8" fill="#1E2326" text-anchor="end">Shift 6</text>
 </svg>
-  <div class="cap">Figure 14 · Forecast timeline. Left of the red line: numbered milestones from this report, keyed top right. Right: the author's forecasts, each bar running to its horizon and shaded by likelihood term (navy highly likely, slate likely, orange realistic possibility, grey unlikely). Labels at the bar's end link to the key judgement or the shift in Table 8.</div>
+  <div class="cap">Figure 14 · Forecast timeline. Left of the red line: numbered milestones from this report, keyed top right. Right: the author's forecasts, each bar running to its horizon and shaded by likelihood term (navy highly likely, slate likely, orange realistic possibility, grey unlikely). Labels at the bar's end link to the key judgement or the shift in Table 9.</div>
   </div>
   <p class="small"><b>Confidence.</b> Moderate for the three forecasts tied to key judgements (KJ-5, KJ-8, outlook). Low for the six shifts: they rest on two to four months of reporting, mostly from vendors that sell defences against these tools.</p>
-  <div class="subhead"><h3>What would change the picture</h3><span class="lab">TABLE 8</span></div>
+  <div class="subhead"><h3>What would change the picture</h3><span class="lab">TABLE 9</span></div>
   <table style="font-size:9.3px">
     <thead><tr><th style="width:24px">#</th><th style="width:150px">Shift</th><th>Signal to watch</th><th style="width:88px">12-month forecast</th><th style="width:88px">Effect on</th></tr></thead>
     <tbody>
@@ -2145,12 +2200,12 @@ level: medium
 <!-- PAGE 22 REFERENCES -->
 <section class="page pt-d">
   <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
-  <div class="sechead"><h2><span class="sn">14</span>Glossary and References</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
+  <div class="sechead"><h2><span class="sn">14</span>Glossary and Document Control</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
   <div class="subhead" style="margin-top:0"><h3>Glossary</h3><span class="lab">TERMS</span></div>
-  <table class="tight">
+  <table style="font-size:10.4px;line-height:1.45">
     <thead><tr><th style="width:150px">Term</th><th>Meaning here</th></tr></thead>
     <tbody>
-      <tr><td class="k">Agentic framework</td><td>Software that lets a language model plan and run multi-step tasks with tools, rather than answer one prompt.</td></tr>
+      <tr><td class="k">Agentic framework</td><td>Software that lets a language model plan and run multi-step tasks with tools, rather than answer one prompt. CISA calls the offensive kind agentic offensive frameworks (AOFs).</td></tr>
       <tr><td class="k">Planner / worker</td><td>The agent that turns a goal into tasks, and the agents that run those tasks with tools.</td></tr>
       <tr><td class="k">Blackboard</td><td>A shared store that agents read and write instead of messaging each other; Cairn's coordination method.</td></tr>
       <tr><td class="k">MCP</td><td>Model Context Protocol: a standard way to expose tools to an AI client. HexStrike is an MCP server.</td></tr>
@@ -2164,12 +2219,25 @@ level: medium
       <tr><td class="k">Kill chain</td><td>Lockheed Martin's seven stages of an intrusion, from reconnaissance to actions on objectives.</td></tr>
       <tr><td class="k">n-day, KEV</td><td>A flaw with a published fix, exploited where it is not yet applied; KEV is CISA's catalogue of those known to be exploited.</td></tr>
       <tr><td class="k">Virtual patch</td><td>A temporary control that blocks exploitation of a known flaw until the real fix is installed.</td></tr>
+      <tr><td class="k">AOF</td><td>Agentic offensive framework: CISA's term for the tools this paper compares.</td></tr>
+      <tr><td class="k">Kudu / SCM</td><td>The management and deployment back end of Azure App Service; ARTEX abuses it to run commands.</td></tr>
+      <tr><td class="k">AD CS</td><td>Active Directory Certificate Services. Weak enrolment templates let an attacker request a certificate as any user.</td></tr>
+      <tr><td class="k">Tarpit, fake win</td><td>Deception that wastes an agent's time and budget, or tells it the objective is complete so it stops.</td></tr>
+      <tr><td class="k">Defence evasion</td><td>The ATT&amp;CK tactic for avoiding detection, such as masquerading as a legitimate file or process.</td></tr>
       <tr><td class="k">Higher-order rule</td><td>A rule that fires on a pattern of other alerts about one entity.</td></tr>
     </tbody>
   </table>
-  <div class="subhead"><h3>References</h3><span class="lab">SOURCES</span></div>
+  
+  <div class="box grey" style="margin-top:16px"><h4>DOCUMENT CONTROL</h4>v1.0 · 23 Nov 2026 · First issue.<br>v1.1 · 1 Dec 2026 · Checked against the CISA alert and its six resources. ATT&amp;CK rebuilt from the FBI technique table (ARTEX 47 techniques, Defence Evasion added); aerospace case moved to PentAGI; PentAGI status raised; North Korean ARTEX users added; new Section 11.4.<br>Byline: Douglas Mun with AI assistance. Comments and corrections to the author.</div>
+</section>
 
-  <ol style="font-size:8.5px;line-height:1.17;padding-left:20px;margin:0">
+<!-- REFERENCES -->
+<section class="page pt-d">
+  <div class="runhead"><span>CYBER THREAT INTELLIGENCE</span><span class="tlp">TLP:CLEAR</span><span class="pn">PAGE</span></div>
+  <div class="sechead"><h2><span class="sn">14</span>References</h2><span class="lab">PART IV · MAPPING AND OUTLOOK</span></div>
+  <p class="small" style="margin-top:0">Sources are listed by topic. Grades for the principal sources are in Table 1 (page 7).</p>
+
+  <ol style="font-size:9.2px;line-height:1.32;padding-left:22px;margin:0">
     <li>Elastic Security Labs. Inside the loop: five AI attack frameworks that never ask permission. 13 Nov 2026. elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex</li>
     <li>Elastic Security Labs. 56 AWS API calls in 141 milliseconds: inside an AI-run intrusion. 13 Nov 2026. elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion</li>
     <li>Google Threat Intelligence Group. AI Threat Tracker: agentic threat activity crosses a significant threshold. 16 Nov 2026. cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold</li>
@@ -2207,9 +2275,13 @@ level: medium
     <li>Palo Alto Networks Unit 42. CL-STA-1238: Cairn framework used in AI-autonomous attacks. Nov 2026. unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks; corroborated by Dark Reading and Help Net Security.</li>
     <li>SANS Institute. 2026 SOC Survey. sans.org/research/security-operations-report · Prophet Security. State of AI in the SOC 2026 (ViB survey of 250). Aug 2026. prophetsecurity.ai/blog · Darktrace. State of AI Cybersecurity 2026, chapter 3. darktrace.com.</li>
     <li>OrcaRouter. Shield: AI-native defence against offensive agents (post on X). Nov 2026. x.com/OrcaRouter/status/2123258076921053596</li>
-  </ol>
-  <div class="box grey" style="margin-top:14px"><h4>DOCUMENT CONTROL</h4>v1.0 · 23 Nov 2026 · First issue. Byline: Douglas Mun with AI assistance. Comments and corrections to the author.</div>
-</section>
+  
+    <li>CISA, with the Canadian Centre for Cyber Security. Defending against malicious use of agentic offensive frameworks. 30 Nov 2026. cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks</li>
+    <li>Canadian Centre for Cyber Security. Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks. 21 Nov 2026. cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks</li>
+    <li>NCSC-UK. Familiar weaknesses, exploited faster: defending against agentic cyber attacks. 24 Nov 2026. ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks</li>
+    <li>Microsoft Threat Intelligence. Tracking AI adoption in North Korean threat actor tradecraft. 29 Oct 2026. microsoft.com/en-us/security/blog/2026/10/29/</li>
+    <li>CISA, FBI, ASD's ACSC, Cyber Centre, NCSC-NZ, NCSC-UK. Communicating under pressure: best practices for service providers. 2 Sep 2026. cisa.gov/resources-tools/resources/communicating-under-pressure-best-practices-service-providers</li>
+  </ol></section>
 
 <script>
 (function(){var p=document.querySelectorAll('.page');var n=p.length;p.forEach(function(el,i){var s=el.querySelector('.pn');if(s)s.textContent='PAGE '+(i+1)+' OF '+n;});})();
