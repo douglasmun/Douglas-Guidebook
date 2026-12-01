@@ -1,5 +1,19 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Lattice — Anthropic's Quantum Algorithm for Module Lattices**
+**TLP:CLEAR | v1.1 | 1 December 2026**
+
+Anthropic reports that an internal Claude model found a quantum algorithm that recovers ML-KEM- and ML-DSA-style keys in quasi-polynomial time as the ring degree grows. At the ring degree the standards actually use it is not practical — but the long-term case for structured lattices is weaker for it, and the pace at which AI now produces such results is the real signal.
+
+→ **No emergency change is warranted** — no standardised ML-KEM or ML-DSA parameter set is practically threatened; CIRG puts the cost beyond 2^1000 quantum operations even for the smallest parameter sets
+→ The quasi-polynomial speed-up holds only at **fixed rank as the ring degree grows**; the standards sit at the far left of that curve and stay there by adding components, and there is **no improvement against classical attacks or unstructured lattices (plain LWE)**
+→ The Lean key-recovery theorem starts at ring degree **2^9 = 512**; the standards fix 256 — that gap is proof coverage, not a security margin, and is the thing to watch
+
+Keep migrating off RSA and elliptic curves. Within 7 days, brief leadership that guidance is unchanged; within 30 days, inventory where ML-KEM runs and how it is combined. Every judgement carries its own confidence rating and is typed as reporting, observation, or assessment.
+
+📄 [PDF](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.pdf) · 🌐 [HTML](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.html)
+
+
 # **Ghost in the Gateway — Azure API Management Classic Secret Theft**
 **TLP:CLEAR | v1.0 | 28 November 2026**
 
