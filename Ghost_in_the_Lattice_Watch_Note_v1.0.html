@@ -454,7 +454,7 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
 .bigw section>p{font-size:11px;line-height:1.6;}
 .bigw .fn{font-size:10px;line-height:1.55;}
 .bigw .small p{font-size:11px;line-height:1.6;}
-.refpage .refs ol{grid-template-columns:1fr;gap:9px;}
+.refpage .refs ol{grid-template-columns:1fr 1fr;gap:4px 18px;font-size:10.3px;line-height:1.3;}pre.code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;line-height:1.5;background:#eef0ef;color:#15241f;padding:9px 11px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #1F7A46}.refpage .refs li{overflow-wrap:anywhere;}
 .bigw.refpage .refs{font-size:11.4px;line-height:1.5;}
 .bigw.refpage .refs .u{font-size:9px;}
 </style>
@@ -463,13 +463,13 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
 <main class="viewer">
 
 <!-- PAGE 1 -->
-<article class="page tight big bigw p1w" aria-label="Page 1 of 5">
-  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 1 of 5</span></header>
+<article class="page tight big bigw p1w" aria-label="Page 1 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 1 of 12</span></header>
   <div class="wmast">
     <p class="kicker">CTI Watch Note · lower-confidence companion · updated as events move</p>
     <h1 style="font-size:40px;margin:2px 0 6px">The second story</h1>
     <p class="dek" style="font-size:13.5px;font-weight:700;line-height:1.3;margin:0 0 10px">What AI has, and has not, done to the cryptography in use — the fast-moving strands we are tracking alongside the lattice result.</p>
-    <dl class="meta"><div><dt>Author</dt><dd>Douglas Mun with AI assistance</dd></div><div><dt>As at</dt><dd>12:35 UTC (20:35 SGT), 4 Dec 2026</dd></div><div><dt>Companion to</dt><dd>Ghost in the Lattice (flagship)</dd></div><div><dt>Marking</dt><dd>TLP:CLEAR</dd></div></dl>
+    <dl class="meta"><div><dt>Author</dt><dd>Douglas Mun with AI assistance</dd></div><div><dt>Version</dt><dd>1.7, 12 Dec 2026</dd></div><div><dt>As at</dt><dd>02:50 SGT, 12 Dec 2026 (18:50 UTC, 11 Dec)</dd></div><div><dt>Companion to</dt><dd>Ghost in the Lattice (flagship)</dd></div><div><dt>Marking</dt><dd>TLP:CLEAR</dd></div></dl>
   </div>
   <div class="caveat"><b>READ THIS AS A WATCH NOTE, NOT A FINDING</b><p>Most of what follows is REPORTED or inferred, not confirmed. None of the three US government documents names an algorithm; the sharpest claims are an executive’s posts and one engineer’s reading of an inventory list. Treat it as a tracker that will change, and act on the flagship’s verdict, not on any single line here.</p></div>
   <section>
@@ -478,8 +478,8 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
     <thead><tr><th style="width:15px">#</th><th>Issue</th><th style="width:52px">Public?</th><th style="width:78px">Status</th><th style="width:88px">Nature</th><th>Our read</th></tr></thead>
     <tbody>
       <tr><td class="n">1</td><td class="is">Structured-lattice algorithm (Anthropic)</td><td class="wh pub-y">Public</td><td><span class="st s-c">CONFIRMED</span></td><td>Quantum · theoretical</td><td>No standardised ML-KEM or ML-DSA set is threatened; galactic cost. <b>(F)</b></td></tr>
-      <tr><td class="n">2</td><td class="is">Findings disclosed to the US government</td><td class="wh pub-n">No</td><td><span class="st s-r">REPORTED</span></td><td>Unknown</td><td>Drives the 2 Dec urgency; “some cryptography currently in use”, nothing public. <b>(W-1,2)</b></td></tr>
-      <tr><td class="n">3</td><td class="is">256-bit ECC weaker? (P-256, Curve25519)</td><td class="wh pub-i">Inference</td><td><span class="st s-r">REPORTED</span></td><td>Classical?</td><td>NSA inventory flags curves other than P-384/P-521 and EdDSA <span class="e">[2]</span>; may be 2016-era policy, not news. <b>(W-7)</b></td></tr>
+      <tr><td class="n">2</td><td class="is">Findings disclosed to the US government</td><td class="wh pub-n">No</td><td><span class="st s-c">CONFIRMED</span></td><td>Classical, unnamed</td><td>Anthropic and OpenAI confirm (5 Dec) each independently found weaknesses in “some cryptography … online”, in the underlying maths, distinct from lattices, no immediate threat; methods withheld. <b>(W-1,13)</b></td></tr>
+      <tr><td class="n">3</td><td class="is">256-bit ECC weaker? (P-256, Curve25519)</td><td class="wh pub-i">Inference</td><td><span class="st s-r">REPORTED</span></td><td>Classical?</td><td>NSA inventory flags curves other than P-384/P-521 and EdDSA <span class="e">[2]</span>. Chrome, Firefox and OpenSSH now move 256-bit ECC to P-384; Schneier relays an unnamed source that P-256 “was broken”. Precaution, no stated break. <b>(W-7,11,12,14,15)</b></td></tr>
       <tr><td class="n">4</td><td class="is">NIST curve seed origins (16 Oct)</td><td class="wh pub-y">Public</td><td><span class="st s-c">CONFIRMED</span></td><td>Provenance only</td><td>Benign: <b>not</b> a break, and gives no path to one. <b>(W-8)</b></td></tr>
       <tr><td class="n">5</td><td class="is">Quantum resource cuts (Google, Oratomic)</td><td class="wh pub-y">Public</td><td><span class="st s-c">CONFIRMED</span></td><td>Quantum</td><td>Lower the qubit cost to break P-256 and RSA; still need a quantum computer that does not exist. <b>(W-10)</b></td></tr>
       <tr><td class="n">6</td><td class="is">RSA-2048 “broken” rumour</td><td class="wh pub-i">Rumour</td><td><span class="st s-u">UNVERIFIED</span></td><td>Classical?</td><td>Not proven; no method or factorisation published; the public record is RSA-896. <b>(W-9)</b></td></tr>
@@ -490,8 +490,8 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
 </article>
 
 <!-- PAGE 2 -->
-<article class="page tight" aria-label="Page 2 of 5">
-  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 2 of 5</span></header>
+<article class="page tight" aria-label="Page 2 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 2 of 12</span></header>
   <div class="part">
     <div><span class="pk">READ THIS FIRST</span><div class="pt">Two stories, not one</div>
     <p>Anthropic’s lattice result is public and, by its authors’ and reviewers’ estimates, impractical <span class="e">[1,2]</span>. The briefing behind the 2 December urgency is separate and undisclosed, and reportedly points at RSA and elliptic curves (C-12). This report keeps them apart.</p></div>
@@ -533,25 +533,40 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
 </article>
 
 <!-- PAGE 3 -->
-<article class="page tight mid" aria-label="Page 3 of 5">
-  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 3 of 5</span></header>
+<article class="page tight mid" aria-label="Page 3 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 3 of 12</span></header>
   <section>
   <h2><span>What is on the record, and how firm</span><span class="r">Claims register · the volatile strands</span></h2>
-  <div class="ig cbar"><div class="c" style="flex:7">7 CONFIRMED</div><div class="r" style="flex:2">2 REPORTED</div><div class="u" style="flex:1.6">1 UNVERIFIED</div></div>
+  <div class="ig cbar"><div class="c" style="flex:13">13 CONFIRMED</div><div class="r" style="flex:3">3 REPORTED</div><div class="u" style="flex:1.6">1 UNVERIFIED</div></div>
   <p class="cbar-note">Confirmed: read at source from the party on record. Reported: from a named outlet or a named person’s posts. Unverified: circulating, with no primary evidence.</p>
   <table>
     <colgroup><col style="width:92px"><col style="width:150px"><col><col style="width:78px"><col style="width:150px"></colgroup>
     <thead><tr><th>ID</th><th>Source</th><th>What it says</th><th>Status</th><th>How we read it</th></tr></thead>
     <tbody>
-    <tr><td class="mo">W-1</td><td>ONCD, NSA, CISA <span class="e">[1]</span></td><td>US “SI” (super-intelligence) companies disclosed discoveries affecting “some cryptography currently in use”; assessed <b>not</b> an “immediate and widespread” threat; upgrade expeditiously</td><td><span class="st s-c">CONFIRMED</span></td><td>White House copy; names no company or algorithm</td></tr><tr><td class="mo">W-2</td><td>NSA advisory PP-26-4956 <span class="e">[2,3]</span></td><td>A six-action migration playbook “in line with Executive Order 14412”. Inventory flags non-CNSA algorithms, “elliptic curves other than P-384 or P-521” and EdDSA among them; interim roots RSA-3072 or P-384 (RSA-2048 for legacy); isolate what cannot upgrade. Approved sets: ML-KEM-1024, ML-DSA-87</td><td><span class="st s-c">CONFIRMED</span></td><td>Read at source. Makes <b>no</b> threat claim and names no attack; “SI” = super-intelligence, per its Purpose</td></tr><tr><td class="mo">W-3</td><td>UK NCSC <span class="e">[7]</span></td><td>Urgent action to its existing 2031 milestone; “a measured approach” for most systems</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-4</td><td>Eight vendors <span class="e">[8]</span></td><td>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the NIST PQC standards and faster migration</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-5</td><td>Matthew Prince, Cloudflare CEO <span class="e">[4,5]</span></td><td>Briefed on “something … a big deal”; it is “two completely separate things” from what CIRG assessed; “assume anything that uses RSA or Elliptic Curve cryptography”</td><td><span class="st s-r">REPORTED</span></td><td>Executive posts, not a disclosure; nothing public confirms them</td></tr><tr><td class="mo">W-6</td><td>Cloudflare <span class="e">[6]</span></td><td>Fully post-quantum by end-2027 (moved up from 2029); critical vendors must follow; authentication brought forward as “AI-accelerated research changed that”</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-7</td><td>Filippo Valsorda <span class="e">[9]</span></td><td>Reads the NSA inventory as 256-bit curves (P-256 and the Curve25519 family) “likely broken or significantly weaker than we thought”, with RSA and P-384 as temporary fallbacks</td><td><span class="st s-r">REPORTED</span></td><td>His public reading, as reported; inference from an inventory list, not an NSA claim</td></tr><tr><td class="mo">W-8</td><td>Anthropic Frontier Red Team, 16 Oct <span class="e">[10,11]</span></td><td>Claude traced the NIST P-curve seeds to lrand48 seeded with 1997–98 Unix timestamps (P-256 = candidate 1,842 of a run at 01:52:34 UTC, 16 Aug 1997). Anthropic: “not a cryptographic break, new attack, or weakness”</td><td><span class="st s-c">CONFIRMED</span></td><td>Provenance, not an attack; see the panel on p.4</td></tr><tr><td class="mo">W-9</td><td>Press / social <span class="e">[14,15]</span></td><td>A late-November viral claim that an AI lab had broken RSA-2048</td><td><span class="st s-u">UNVERIFIED</span></td><td>Not proven: no method or factorisation published; the public factoring record is RSA-896</td></tr><tr><td class="mo">W-10</td><td>Google (Babbush et al.), Oratomic <span class="e">[12,13]</span></td><td>2026 papers sharply cut the qubit cost to break 256-bit ECC (P-256, secp256k1) and RSA on a quantum computer</td><td><span class="st s-c">CONFIRMED</span></td><td>Quantum resource estimates; still require a CRQC that does not yet exist</td></tr>
+    <tr><td class="mo">W-1</td><td>ONCD, NSA, CISA <span class="e">[1]</span></td><td>US “SI” (super-intelligence) companies disclosed discoveries affecting “some cryptography currently in use”; assessed <b>not</b> an “immediate and widespread” threat; upgrade expeditiously</td><td><span class="st s-c">CONFIRMED</span></td><td>White House copy; names no company or algorithm</td></tr><tr><td class="mo">W-2</td><td>NSA advisory PP-26-4956 <span class="e">[2,3]</span></td><td>A six-action migration playbook “in line with Executive Order 14412”. Inventory flags non-CNSA algorithms, “elliptic curves other than P-384 or P-521” and EdDSA among them; interim roots RSA-3072 or P-384 (RSA-2048 for legacy); isolate what cannot upgrade. Approved sets: ML-KEM-1024, ML-DSA-87</td><td><span class="st s-c">CONFIRMED</span></td><td>Read at source. Makes <b>no</b> threat claim and names no attack; “SI” = super-intelligence, per its Purpose</td></tr><tr><td class="mo">W-3</td><td>UK NCSC <span class="e">[7]</span></td><td>Urgent action to its existing 2031 milestone; “a measured approach” for most systems</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-4</td><td>Eight vendors <span class="e">[8]</span></td><td>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the NIST PQC standards and faster migration</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-5</td><td>Matthew Prince, Cloudflare CEO <span class="e">[4,5]</span></td><td>Briefed on “something … a big deal”; it is “two completely separate things” from what CIRG assessed; “assume anything that uses RSA or Elliptic Curve cryptography”</td><td><span class="st s-r">REPORTED</span></td><td>Executive posts, not a disclosure; nothing public confirms them</td></tr><tr><td class="mo">W-6</td><td>Cloudflare <span class="e">[6]</span></td><td>Fully post-quantum by end-2027 (moved up from 2029); critical vendors must follow; authentication brought forward as “AI-accelerated research changed that”</td><td><span class="st s-c">CONFIRMED</span></td><td>At source</td></tr><tr><td class="mo">W-7</td><td>Filippo Valsorda <span class="e">[9]</span></td><td>Reads the NSA inventory as 256-bit curves (P-256 and the Curve25519 family) “likely broken or significantly weaker than we thought”, with RSA and P-384 as temporary fallbacks</td><td><span class="st s-r">REPORTED</span></td><td>His public reading, as reported; inference from an inventory list, not an NSA claim</td></tr><tr><td class="mo">W-8</td><td>Anthropic Frontier Red Team, 16 Oct <span class="e">[10,11]</span></td><td>Claude traced the NIST P-curve seeds to lrand48 seeded with 1997–98 Unix timestamps (P-256 = candidate 1,842 of a run at 01:52:34 UTC, 16 Aug 1997). Anthropic: “not a cryptographic break, new attack, or weakness”</td><td><span class="st s-c">CONFIRMED</span></td><td>Provenance, not an attack; see the seed panel</td></tr>
+    </tbody>
+  </table>
+  </section>
+</article>
+
+<!-- CLAIMS CONTINUED -->
+<article class="page tight mid" aria-label="Page 4 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 4 of 12</span></header>
+  <section>
+  <h2><span>What is on the record, and how firm</span><span class="r">Claims register · continued</span></h2>
+  <table>
+    <colgroup><col style="width:92px"><col style="width:150px"><col><col style="width:78px"><col style="width:150px"></colgroup>
+    <thead><tr><th>ID</th><th>Source</th><th>What it says</th><th>Status</th><th>How we read it</th></tr></thead>
+    <tbody>
+    <tr><td class="mo">W-9</td><td>Press / social <span class="e">[14,15]</span></td><td>A late-November viral claim that an AI lab had broken RSA-2048</td><td><span class="st s-u">UNVERIFIED</span></td><td>Not proven: no method or factorisation published; the public factoring record is RSA-896</td></tr><tr><td class="mo">W-10</td><td>Google (Babbush et al.), Oratomic <span class="e">[12,13]</span></td><td>2026 papers sharply cut the qubit cost to break 256-bit ECC (P-256, secp256k1) and RSA on a quantum computer</td><td><span class="st s-c">CONFIRMED</span></td><td>Quantum resource estimates; still require a CRQC that does not yet exist</td></tr><tr><td class="mo">W-11</td><td>Chrome Security Team, 3 Dec <span class="e">[17]</span></td><td>From 15 Mar 2027 Chrome stops trusting CA keys using ECDSA P-256; sites chaining to a P-256 CA need a non-P-256 (ideally CNSA 1.0 / P-384) certificate or show a full-page warning. ~330 sub-CAs, 3 roots, 8 orgs; 27.5% of Nov certificates chain to a P-256 CA <span class="e">[24]</span></td><td><span class="st s-c">CONFIRMED</span></td><td>At source. States no attack on P-256 exists; a trust-store precaution, and the CA key, not the leaf</td></tr><tr><td class="mo">W-12</td><td>OpenSSH (D. Miller), 3 Dec <span class="e">[18]</span></td><td>Dev-tree commit switches ssh-keygen default from Ed25519 to ECDSA P-384 (ECDSA default 256→384); prefers the PQ hybrid ssh-mldsa44-ed25519 <span class="e">[25]</span>. No release carries it yet; Ed25519 not deprecated</td><td><span class="st s-c">CONFIRMED</span></td><td>Commit and coverage. Reverses a long-standing ed25519 preference; a larger classical curve, not PQC</td></tr><tr><td class="mo">W-13</td><td>Anthropic and OpenAI, 5 Dec <span class="e">[19]</span></td><td>Joint statement: researchers at each, testing unreleased models, separately found weaknesses in “some of the cryptography that protects the internet”, “in the underlying mathematics”, not affecting NIST PQC, no immediate public threat, unrelated to the lattice papers; methods withheld; migrating by H1 2027</td><td><span class="st s-c">CONFIRMED</span></td><td>At source (both companies). Confirms the second story; names no algorithm</td></tr><tr><td class="mo">W-14</td><td>Bruce Schneier, 3 Dec <span class="e">[20]</span></td><td>Relays one unnamed “reliable source” that ECC P-256 “was broken” (cryptographer’s sense: weaker than expected), details unknown; reads the NSA inventory as implicating P-256 and the Curve25519/Ed25519 family, not RSA</td><td><span class="st s-r">REPORTED</span></td><td>One unnamed source via a named cryptographer; unconfirmed, cryptographers divided</td></tr><tr><td class="mo">W-15</td><td>Mozilla / Firefox, 3 Dec <span class="e">[21]</span></td><td>Keeps preferring hybrid X25519MLKEM768, but will promote P-384 ahead of X25519 and P-256 where hybrid is unavailable; evaluating P-384 / RSA-4096 as interim</td><td><span class="st s-c">CONFIRMED</span></td><td>At source. The same precautionary P-384 move as Chrome and OpenSSH</td></tr><tr><td class="mo">W-16</td><td>CSA (Singapore), 4 Dec <span class="e">[26]</span></td><td>Advisory AD-2026-020: recent AI-and-cryptography findings reinforce the need to accelerate quantum-safe migration; no immediate and widespread threat. Timelines unchanged (CII 2031, others 2035; CII plans Mar 2027) — but CSA now recommends completing migration <b>ahead of them where feasible</b>; risk-based, crypto-agile. CEO Gwenda Fong: prioritise critical infrastructure, data needing long confidentiality, internet-exposed services (email, VPNs) and hard-to-upgrade equipment; no practical threat today to ML-KEM/ML-DSA</td><td><span class="st s-c">CONFIRMED</span></td><td>The first Singapore position on the second story — measured, aligned with the agencies; timelines explicitly held</td></tr><tr><td class="mo">W-17</td><td>Cloudflare, 11 Dec <span class="e">[37]</span></td><td>“PQ your domain”: visitor hybrid KEX on by default (&gt;70% of browser traffic), “require PQ” option by end-Dec; origin PQ KEX since Jun 2026 (&gt;30% of origin traffic, auto key exchange on &gt;45B conns/day), ML-DSA origin certs from Jan 2027; managed certs reissued P-256→P-384 by 15 Jan 2027 (interim). Flags root-program P-256 cut-offs: Windows 23 Feb, Chrome/Edge/Apple 15 Mar 2027</td><td><span class="st s-c">CONFIRMED</span></td><td>A leading CDN closes the origin hop and starts origin-side authentication — ahead of Azure; visitor-side public PQ certs still do not exist</td></tr>
     </tbody>
   </table>
   </section>
 </article>
 
 <!-- PAGE 4 -->
-<article class="page tight big bigw" aria-label="Page 4 of 5">
-  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 4 of 5</span></header>
+<article class="page tight big bigw" aria-label="Page 5 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 5 of 12</span></header>
   <section>
   <h2><span>What the NSA advisory actually says</span><span class="r">PP-26-4956, Dec 2026 · read at source <span class="e">[2]</span></span></h2>
   <div class="nsa">
@@ -574,20 +589,58 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
     <div class="xbox o"><h4>The signal</h4><p>The advisory’s inventory names “elliptic curves other than P-384 or P-521” and EdDSA <span class="e">[2]</span>. Valsorda reads that as 256-bit curves, P-256 and the Curve25519 family, being likely broken or much weaker, with RSA and P-384 as fallbacks <span class="e">[9]</span>. Prince’s “assume RSA and elliptic curves” (W-5) points the same way.</p></div>
     <div class="xbox g"><h4>The counter</h4><p>CNSA has required P-384 only and RSA-3072 since 2016 <span class="e">[2]</span>; this curve preference is a decade old, not a new tell. Koblitz and Menezes argued in 2015 that reading an NSA curve change as a secret break is weak, because the attacker would have to know an implausibly large class of weak curves <span class="e">[16]</span>.</p></div>
   </div>
-  <p class="fn">So the ECC thread is genuinely open: a real classical result on the elliptic-curve discrete-log problem would be new and unconfirmed, while the curve preference it rests on is longstanding policy. No official document settles it (W-G1).</p>
+  <p class="fn">So the ECC thread is genuinely open: a real classical result on the elliptic-curve discrete-log problem would be new and unconfirmed, while the curve preference it rests on is longstanding policy. No official document settles it (W-G1). Since 3 December, Chrome, Firefox and OpenSSH have all raised 256-bit ECC to P-384, and Schneier relayed an unnamed source that P-256 “was broken” — converging circumstantial pressure, still short of a named, demonstrated break (W-11,12,14,15).</p>
   </section>
 
   <section>
   <h2><span>The October seed finding is not the break</span><span class="r">Thread 4 · a common confusion</span></h2>
   <p>The two are routinely fused: on 16 October Anthropic’s Frontier Red Team used Claude to trace where the NIST curve seeds came from, and found an ordinary 1990s random-number generator seeded by the clock <span class="e">[10]</span>. That is provenance archaeology. The seed only feeds a one-way hash that fixes a curve’s <i>public</i> constant; recovering or predicting it yields no private key and no shortcut to the discrete-log problem the curve’s security rests on. Anthropic called it “not a cryptographic break … no weakness”, with “no action to be taken” <span class="e">[10]</span>, the reaction was relief <span class="e">[11]</span>, and Valsorda moved toward recommending the NIST curves over Curve25519. If anything, this thread cuts <i>against</i> the idea that P-256 just fell.</p>
   </section>
+  </article>
+
+<!-- IMPACT A -->
+<article class="page tight mid" aria-label="Page 6 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 6 of 12</span></header>
+  <section>
+  <h2><span>What is exposed, and what to do</span><span class="r">If the 256-bit ECC inference holds · by system</span></h2>
+  <p class="cbar-note" style="margin-top:0">Nothing here is confirmed broken. This is migration triage on the assumption the inference on 256-bit curves (P-256, Curve25519, Ed25519) holds — ordered by what cannot simply negotiate a new algorithm.</p>
+  <table>
+    <colgroup><col style="width:84px"><col><col style="width:66px"><col style="width:190px"></colgroup>
+    <thead><tr><th>System</th><th>Relies on 256-bit ECC for</th><th>Flagged?</th><th>Action now</th></tr></thead>
+    <tbody>
+    <tr><td class="mo">TLS / HTTPS / QUIC</td><td>X25519 and P-256 key exchange; P-256 CA keys in chains; ECDSA leaf certs</td><td>Chrome, Firefox</td><td>Key exchange to hybrid X25519MLKEM768; reissue chains off P-256 CAs (ideally CNSA 1.0 / P-384). 27.5% of Nov certs chain to a P-256 CA <span class="e">[24]</span></td></tr>
+    <tr><td class="mo">DNSSEC</td><td>Algorithm 13 (P-256) — now the most common signer, mandatory-to-implement <span class="e">[23]</span></td><td>By exclusion</td><td>Do <b>not</b> start new algorithm-13 rollovers (next page). P-384 (alg 14) signs in 96 B and still fits 1232-byte UDP</td></tr>
+    <tr><td class="mo">SSH</td><td>Curve25519 key exchange; Ed25519 keys; FIDO keys use P-256</td><td>Ed25519 by excl.</td><td>Key exchange to ML-KEM hybrid; rotate to ssh-mldsa44-ed25519 as releases ship <span class="e">[25]</span>. OpenSSH default is now P-384 (W-12)</td></tr>
+    <tr><td class="mo">IPsec / IKEv2</td><td>DH groups 19 (P-256) and 31 (Curve25519)</td><td>By exclusion</td><td>Move to group 20 (P-384); add ML-KEM via RFC 9370; replace P-256 certificates</td></tr>
+    <tr><td class="mo">WireGuard</td><td>Curve25519, hard-wired; no algorithm negotiation</td><td>By exclusion</td><td>No in-protocol fix; use the optional pre-shared key until a post-quantum version ships</td></tr>
+    <tr><td class="mo">WebAuthn / passkeys</td><td>Most authenticators sign with P-256 (ES256); hardware keys fixed</td><td>P-256</td><td>Plan new credentials; hardware keys that cannot switch curve need replacing</td></tr>
+    <tr><td class="mo">Also P-256 by spec</td><td>STIR/SHAKEN caller-ID, BGPsec, WPA3-Personal default group, JWT ES256</td><td>P-256</td><td>Track; migrate as each profile allows</td></tr>
+    <tr><td class="mo">Not flagged</td><td>RSA systems (RPKI, RSA DKIM); symmetric (AES, SHA-2/3)</td><td>No</td><td>No action from this. RSA-3072 is an interim signature fallback; AES-256 is unaffected</td></tr>
+    </tbody>
+  </table>
+  <div class="ig both" style="margin-top:8px"><b>ORDER OF WORK</b><p>1 · Key exchange to hybrid ML-KEM now — the harvest-now-decrypt-later risk. 2 · Signatures: P-384 or RSA-3072 as a temporary classical step until ML-DSA. 3 · DNSSEC: start no new algorithm-13 rollovers. 4 · Inventory where 256-bit ECC cannot negotiate (WireGuard, FIDO, passkeys) — those need hardware or protocol changes, not config.</p></div>
+  </section>
+</article>
+
+<!-- IMPACT B -->
+<article class="page tight big bigw" aria-label="Page 7 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 7 of 12</span></header>
+  <section>
+  <h2><span>DNSSEC: the sharpest call</span><span class="r">Thread 3 · operational</span></h2>
+  <p>DNSSEC takes the biggest hit, because P-256 (algorithm 13) has become its default: it overtook RSA worldwide in 2024 and is mandatory-to-implement under RFC 8624 <span class="e">[23]</span>. Every zone on algorithm 13 now faces a possible algorithm rollover — double-sign, publish the new keys, then swap the DS record at the parent through the registrar. A botched rollover makes a zone fail validation, and millions of zones would be rolling at once.</p>
+  <div class="twocol">
+    <div class="xbox o"><h4>The root and .com</h4><p>ICANN proposed (public comment Feb–Apr 2026) rolling the root KSK from RSA to ECDSA P-256: a new ECDSA Root KSK generated in 2027, the RSA Root KSK retired in 2029 <span class="e">[22]</span>. Verisign already moved .com and .net from RSA to ECDSA in 2023. Both still sign with RSA-2048, which nobody has flagged.</p></div>
+    <div class="xbox g"><h4>Our assessment</h4><p>With P-256 under a cloud, moving the DNS root and TLDs onto algorithm 13 now is the decision to pause. Safer: stay on RSA until a post-quantum algorithm is ready, or roll to P-384 (algorithm 14) — its 96-byte signature still fits the 1232-byte UDP limit, unlike ML-DSA. Measure validator support for algorithm 14 first.</p></div>
+  </div>
+  <p class="fn">Why DNSSEC is different: its keys are public and long-lived, so there is no harvest-now-decrypt-later risk — but they are ideal targets for an expensive offline attack. An attacker who recovers a TLD zone-signing key can forge every delegation beneath it; rolling keys more often and shortening signature validity both shrink the window. Encrypted DNS (DoH, DoT, DoQ) inherits TLS’s exposure; TSIG and DNS cookies use HMAC and are unaffected. If Valsorda is right that Ed25519 is implicated too, algorithm 15 (Ed25519) is no safer than 13.</p>
+  <p class="fn" style="margin-top:6px"><b>secp256k1 (Bitcoin, older Ethereum)</b> is a different curve from P-256; it is not on the NSA’s approved list either, but none of the December announcements name it and there is no public evidence it is affected — a separate question.</p>
   <div class="two">
   <section class="small">
   <h2><span>What we are watching</span><span class="r">Signposts</span></h2>
-  <p><b>W-S1</b> Disclosure of what the 2 December findings are, from the agencies or the companies. Moves threads 2, 3.</p>
+  <p><b>W-S1</b> The technical content of the findings — which algorithms, what attack — beyond the 5 Dec confirmation that they exist (W-13). Moves threads 2, 3.</p>
   <p><b>W-S2</b> A published classical attack on the elliptic-curve discrete-log problem, or an official document that names a parameter. Would turn thread 3 from inference into fact.</p>
   <p><b>W-S3</b> Independent confirmation, or a method, behind the RSA-2048 claim. Moves thread 6.</p>
-  <p><b>W-S4</b> A Singapore position (CSA or MAS) on any of the above. None at cut-off.</p>
+  <p><b>W-S4</b> CSA has now spoken: advisory AD-2026-020 (4 Dec) — findings reinforce migration, no immediate threat, timelines unchanged (W-16). A MAS-specific position is still open.</p>
   </section>
   <section class="small">
   <h2><span>What we do not know</span><span class="r">Gaps</span></h2>
@@ -596,13 +649,183 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
   <p><b>W-G3</b> Whether threads 2 and 3 are the same finding, or different ones, is unknown.</p>
   </section>
   </div>
+  </section>
+</article>
+
+<!-- AUTH GAP -->
+<article class="page tight big bigw" aria-label="Page 8 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 8 of 12</span></header>
+  <section>
+  <h2><span>Hybrid isn’t enough: the authentication gap</span><span class="r">What X25519MLKEM768 does not cover</span></h2>
+  <p>Hybrid key exchange (X25519MLKEM768) is now widely deployed and cheap. But it protects only the <b>key exchange</b>. The server’s identity is still authenticated by a classical ECDSA P-256 or RSA signature on the certificate. Hybrid closes harvest-now-decrypt-later on confidentiality; it does nothing for live identity-forgery — exactly what the ECC thread (W-7, W-14) would threaten. Post-quantum <b>authentication</b> — ML-DSA certificates, or Merkle Tree Certificates (W-11) — is the unsolved layer.</p>
+  <div style="margin:10px 0 2px">
+<svg viewBox="0 0 720 348" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block" role="img" aria-label="The authentication gap: hybrid key exchange is post-quantum, but the certificate signature is still classical, and only the client-to-edge hop is protected.">
+<defs>
+<marker id="agG" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1F7A46"/></marker>
+<marker id="agN" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#8a9390"/></marker>
+<style>
+text{font-family:'IBM Plex Sans',system-ui,sans-serif}
+.ttl{font-weight:700;font-size:10.5px;fill:#5a6568;letter-spacing:.09em}
+.lbl{font-weight:600;font-size:11px;fill:#15241f}
+.node{font-weight:700;font-size:11px;fill:#15241f}
+.sub{font-size:9.5px;fill:#5a6568}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#15241f}
+.cg{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9px;fill:#1F7A46}
+.cr{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9px;fill:#A8322D}
+.cap{font-size:10px;fill:#44504f}
+</style>
+</defs>
+<text x="0" y="11" class="ttl">ONE HANDSHAKE, TWO LAYERS — YOU UPGRADED ONE</text>
+<rect x="2" y="40" width="84" height="160" rx="4" fill="#f2efe9" stroke="#c7cdca"/>
+<text x="44" y="124" text-anchor="middle" class="node">CLIENT</text>
+<rect x="634" y="40" width="84" height="160" rx="4" fill="#f2efe9" stroke="#c7cdca"/>
+<text x="676" y="124" text-anchor="middle" class="node">SERVER</text>
+<circle cx="104" cy="52" r="8.5" fill="#1F7A46"/>
+<text x="104" y="55.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="10px">1</text>
+<text x="120" y="56" class="lbl">Key exchange</text>
+<rect x="96" y="63" width="528" height="30" rx="5" fill="#e7f1ea" stroke="#1F7A46" stroke-width="1.3"/>
+<text x="360" y="82" text-anchor="middle" class="mono">X25519  +  ML-KEM-768  (hybrid)</text>
+<path d="M100,110 l4,4 l8,-9" fill="none" stroke="#1F7A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="113" class="cg">PQ-UPGRADED · harvest-now-decrypt-later CLOSED</text>
+<circle cx="104" cy="132" r="8.5" fill="#A8322D"/>
+<text x="104" y="135.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="10px">2</text>
+<text x="120" y="136" class="lbl">Authentication — the server’s identity</text>
+<rect x="96" y="143" width="528" height="30" rx="5" fill="#f6eceb" stroke="#A8322D" stroke-width="1.3"/>
+<text x="360" y="162" text-anchor="middle" class="mono">ECDSA P-256 / RSA signature  (classical)</text>
+<path d="M100,187 l9,9 M109,187 l-9,9" fill="none" stroke="#A8322D" stroke-width="2.2" stroke-linecap="round"/>
+<text x="120" y="193" class="cr">STILL CLASSICAL · live identity forgery OPEN</text>
+<text x="2" y="216" class="cap">Hybrid upgrades layer 1. Layer 2 is untouched — and layer 2 is exactly where the ECC thread would bite.</text>
+<line x1="0" y1="232" x2="720" y2="232" stroke="#d8ddd9"/>
+<text x="0" y="251" class="ttl">EDGE IS NOT ORIGIN</text>
+<rect x="2" y="264" width="104" height="52" rx="4" fill="#f2efe9" stroke="#c7cdca"/>
+<text x="54" y="294" text-anchor="middle" class="node">Client</text>
+<rect x="300" y="264" width="150" height="52" rx="4" fill="#eef4f0" stroke="#1F7A46" stroke-width="1.3"/>
+<text x="375" y="288" text-anchor="middle" class="node">Azure Front Door</text>
+<text x="375" y="303" text-anchor="middle" class="sub">edge</text>
+<rect x="614" y="264" width="104" height="52" rx="4" fill="#f2efe9" stroke="#c7cdca"/>
+<text x="666" y="294" text-anchor="middle" class="node">Origin</text>
+<line x1="106" y1="290" x2="294" y2="290" stroke="#1F7A46" stroke-width="3" marker-end="url(#agG)"/>
+<text x="200" y="282" text-anchor="middle" class="cg">hybrid TLS 1.3 — default, &lt;1% CPU</text>
+<line x1="450" y1="290" x2="608" y2="290" stroke="#8a9390" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#agN)"/>
+<text x="529" y="282" text-anchor="middle" class="sub">classical — “next phase”</text>
+<text x="2" y="338" class="cap">Both hops are still authenticated by a classical signature — the gap rides along end to end.</text>
+</svg>
+</div>
+  <p class="fn" style="margin-top:7px">Azure Front Door enables hybrid TLS 1.3 by default (&lt;1% CPU), on the client-to-edge hop only, and its “post-quantum resilient” announcement is itself silent on the certificate signature <span class="e">[35]</span>. Cloudflare, by contrast, now does the origin hop too — PQ key exchange to origins since Jun 2026 (&gt;30% of origin traffic) and ML-DSA origin certificates from Jan 2027 — so the gap is closeable; but visitor-facing public PQ certificates still do not exist anywhere <span class="e">[37]</span>.</p>
+  <p><b>Your CA may be pinned to P-256.</b> A widely-copied Microsoft ADCS docs example stands up a root CA on <span class="mo">ECDSA_P256</span> with a software key-storage provider and SHA-256 <span class="e">[36]</span>. A root key cannot be rotated without rebuilding the PKI, so a CA built that way is on P-256 for its lifetime — the same issuer keys root programs now reject on a schedule (Windows 23 Feb 2027; Chrome, Edge and Apple 15 Mar 2027 — W-11, W-17) and that NSA tells owners to move to P-384 (W-2). Before planning a P-384 or ML-DSA migration, check what your CA actually signs with (read-only):</p>
+  <pre class="code"># Provider and algorithms the CA signs with — ECDSA_P256 means you are on P-256
+certutil -getreg CA\CSP\Provider
+certutil -getreg CA\CSP\CNGPublicKeyAlgorithm
+certutil -getreg CA\CSP\CNGHashAlgorithm
+
+# Does that KSP / HSM support P-384 as well as P-256?
+$p = (certutil -getreg CA\CSP\Provider | Select-String "Provider REG_SZ").ToString().Split("=")[1].Trim()
+certutil -csp "$p" -csptest | Select-String "ECDSA_P256|ECDSA_P384"
+
+# CA database size — scope the re-issuance wave before you start
+Get-Item "$env:SystemRoot\System32\CertLog\*.edb" | Select Name,@{N="SizeMB";E={[math]::Round($_.Length/1MB,2)}}</pre>
+  <p class="fn">P-384 is a stop-gap, not the destination: it buys margin while ML-DSA certificates and MTC-based authentication mature. The point is to stop treating a hybrid key exchange as “done” — the signature layer is where the ECC thread lands, and root-CA keys are the longest lead time in the whole migration.</p>
+  </section>
+</article>
+
+<!-- READINESS -->
+<article class="page tight mid" aria-label="Page 9 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 9 of 12</span></header>
+  <section>
+  <h2><span>How ready the big players really are</span><span class="r">Infrastructure and platforms · vs the regulated deadlines</span></h2>
+  <p class="cbar-note" style="margin-top:0">CSA’s deadlines (CII 2031, others 2035) are backstops. The leading edge runs years earlier — some infrastructure is already live — while the long tail of hosting lags badly.</p>
+  <table>
+    <colgroup><col style="width:120px"><col style="width:84px"><col style="width:64px"><col></colgroup>
+    <thead><tr><th>Provider</th><th>Status</th><th>Target</th><th>Note</th></tr></thead>
+    <tbody>
+    <tr><td class="mo">Apple iMessage</td><td>Live (2024)</td><td>—</td><td>PQ3: hybrid ML-KEM + ECC, key setup and ongoing messages (“Level 3”)</td></tr>
+    <tr><td class="mo">Signal</td><td>Live (2023)</td><td>—</td><td>PQXDH: post-quantum in the initial key establishment (“Level 2”)</td></tr>
+    <tr><td class="mo">AWS</td><td>Live</td><td>—</td><td>Post-quantum TLS across KMS, ACM and transfer services</td></tr>
+    <tr><td class="mo">Cloudflare</td><td>Building</td><td>end-2027</td><td>Project Quantum Leap — all products off RSA/ECC by end-2027. Visitor KEX default (&gt;70% of browser traffic); origin PQ since Jun 2026 (&gt;30%); managed certs P-256→P-384 by 15 Jan 2027 <span class="e">[27, 37]</span></td></tr>
+    <tr><td class="mo">Google</td><td>Building</td><td>2029</td><td>Hybrid ML-KEM already default in Chrome; full migration 2029, authentication first</td></tr>
+    <tr><td class="mo">Microsoft</td><td>Building</td><td>~2029</td><td>Timeline brought forward; PQC rolling into Windows / SymCrypt</td></tr>
+    <tr><td class="mo">Hosting long tail</td><td>Mixed</td><td>—</td><td>Per a public PQC-adoption tracker, leaders ~90%+ of fronted sites PQ-enabled while several large hosts sit in single digits</td></tr>
+    </tbody>
+  </table>
+  <h2 style="margin-top:11px"><span>Blockchains and finance</span><span class="r">Uneven; Bitcoin is the hard case</span></h2>
+  <table>
+    <colgroup><col style="width:120px"><col style="width:84px"><col style="width:64px"><col></colgroup>
+    <thead><tr><th>Network / sector</th><th>Status</th><th>Target</th><th>Note</th></tr></thead>
+    <tbody>
+    <tr><td class="mo">Algorand</td><td>Live (2022)</td><td>end-2027</td><td>Falcon-signed State Proofs since 2022, native Falcon-1024 accounts 2026; broad PQ end-2027 <span class="e">[29]</span></td></tr>
+    <tr><td class="mo">Solana</td><td>Building</td><td>Q1 2027</td><td>Post-quantum asset security on mainnet by 31 Mar 2027 <span class="e">[29]</span></td></tr>
+    <tr><td class="mo">Sui</td><td>Testing</td><td>Q1 2027</td><td>Lattice signatures for ordinary tx, hash-based for high-value vaults</td></tr>
+    <tr><td class="mo">Ethereum</td><td>Researching</td><td>end-2027</td><td>Foundation backs PQ security by end-2027; Keccak-256 as the hash-based basis <span class="e">[29]</span></td></tr>
+    <tr><td class="mo">XRP Ledger</td><td>Building</td><td>2028</td><td>Ripple four-phase roadmap — the first major chain with a dated plan <span class="e">[30]</span></td></tr>
+    <tr><td class="mo">Bitcoin</td><td>Debating</td><td>none</td><td>secp256k1; no in-protocol plan; migration is a contentious governance problem — the hard case</td></tr>
+    <tr><td class="mo">Banks, cards, custodians</td><td>Testing</td><td>none public</td><td>JPMorgan, HSBC, Visa, Mastercard, BlackRock, Fireblocks, BitGo in pilots; no firm public dates</td></tr>
+    </tbody>
+  </table>
+  </section>
+</article>
+
+<!-- MARKET -->
+<article class="page tight mid" aria-label="Page 10 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 10 of 12</span></header>
+  <section>
+  <h2><span>What the misread cost</span><span class="r">Crypto and other markets · 1–7 Dec</span></h2>
+  <p class="cbar-note" style="margin-top:0">No blockchain was broken. Bitcoin and Ethereum sign with secp256k1 — not in the NSA inventory and named by no one. Yet the fear, amplified by rumour and heavy leverage into a weak macro tape, moved real money, then reversed on clarification.</p>
+  <table>
+    <colgroup><col style="width:148px"><col style="width:168px"><col></colgroup>
+    <thead><tr><th>What moved</th><th>Move (1–7 Dec)</th><th>Why</th></tr></thead>
+    <tbody>
+    <tr><td class="mo">BTC / ETH / SOL</td><td>BTC high-$50ks → ~$42.6k low on 5 Dec (−16–17% in 24h)</td><td>Fear and forced selling into a strong dollar and 5%+ yields before the Fed</td></tr>
+    <tr><td class="mo">Total crypto cap</td><td>~$200B wiped in 24h; below $2T first time since Sep 2024</td><td>Leverage flush plus spot-ETF outflows</td></tr>
+    <tr><td class="mo">Liquidations</td><td>$1.2B–$3.9B cited (≈90% longs)</td><td>Totals vary by source and window</td></tr>
+    <tr><td class="mo">ALGO, QRL (quantum-safe)</td><td>ALGO +~30%, QRL +~40% on 3 Dec</td><td>Sector rotation into quantum-resistant tokens <span class="e">[31]</span></td></tr>
+    <tr><td class="mo">IonQ, Rigetti, D-Wave</td><td>+~5–20% on 3 Dec, partly reversed 4 Dec</td><td>Buying the quantum narrative despite thin revenue <span class="e">[32]</span></td></tr>
+    <tr><td class="mo">IBM, Palo Alto</td><td>+~6–15% on 3 Dec</td><td>Sellers of “the fix” <span class="e">[32]</span></td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex;gap:8px;margin-top:9px;font-size:10.6px;line-height:1.3">
+    <div style="flex:1;border-top:3px solid #B8530A;background:#f7f4ee;padding:7px 9px"><b>Nov 30 – Dec 2 · Trigger</b><br>Anthropic’s lattice result, then the NSA/CISA and eight-vendor statements.</div>
+    <div style="flex:1;border-top:3px solid #A8322D;background:#f7f0ef;padding:7px 9px"><b>Dec 3 – 5 · Panic</b><br>Rumour fills the gap; ≈90%-long liquidations; BTC troughs near $40.8k on 5 Dec.</div>
+    <div style="flex:1;border-top:3px solid #1F7A46;background:#edf4ef;padding:7px 9px"><b>Dec 6 – 7 · Relief</b><br>OpenAI and Anthropic clarify; bounce begins. No blockchain was broken.</div>
+  </div>
+  <div class="ig both" style="margin-top:8px"><b>THE LESSON</b><p>A ~$200B swing on a fear about a curve (secp256k1) that was never in scope, reversed within days once OpenAI and Anthropic clarified. The gap the two-stories framing closes — a theoretical lattice result kept separate from undisclosed classical findings — is the same gap that, left open, the market filled with panic. Precise communication is a control, not a courtesy.</p></div>
+  </section>
+</article>
+
+<!-- INTERNATIONAL -->
+<article class="page tight mid" aria-label="Page 11 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 11 of 12</span></header>
+  <section>
+  <h2><span>The response went global in a week</span><span class="r">National and EU regulators · 2–7 Dec</span></h2>
+  <p class="cbar-note" style="margin-top:0">Five Eyes, the EU and national regulators all moved within days. The common thread: accelerate migration and build crypto-agility, acknowledge the AI advances — but none declares a break, and most hold their formal deadlines (ANSSI 2030, CSA 2031/2035, UK NCSC) while urging speed where feasible.</p>
+  <table>
+    <colgroup><col style="width:50px"><col style="width:138px"><col></colgroup>
+    <thead><tr><th>Date</th><th>Agency · country</th><th>What they said</th></tr></thead>
+    <tbody>
+    <tr><td>2 Dec</td><td class="mo">ONCD/NSA/CISA · US</td><td>Immediate transition for national-security systems; six-step playbook; no immediate and widespread threat (W-1, W-2)</td></tr>
+    <tr><td>2 Dec</td><td class="mo">Eight tech firms · US</td><td>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle back the call; migrate “as soon as possible”, no deadline</td></tr>
+    <tr><td>2 Dec</td><td class="mo">NCSC · UK</td><td>Urgent action on migration; crypto-agility as part of it (3 Dec)</td></tr>
+    <tr><td>3 Dec</td><td class="mo">ASD · Australia</td><td>Acting now on post-quantum cryptography</td></tr>
+    <tr><td>3 Dec</td><td class="mo">BSI · Germany</td><td>Move quickly; no immediate, widespread danger; high-risk applications first</td></tr>
+    <tr><td>3 Dec</td><td class="mo">NCSC · Netherlands</td><td>Get going on the migration to post-quantum cryptography</td></tr>
+    <tr><td>3 Dec</td><td class="mo">NCSC-IE · Ireland</td><td>Statement backing migration</td></tr>
+    <tr><td>4 Dec</td><td class="mo">ANSSI · France</td><td>Avis on the AI advances; holds its 2030 line — the results do not justify delaying the transition</td></tr>
+    <tr><td>4 Dec</td><td class="mo">NCSC · New Zealand</td><td>Preparing for post-quantum cryptography</td></tr>
+    <tr><td>4 Dec</td><td class="mo">ENISA / EC · EU</td><td>Europe joins the call to strengthen against AI and quantum threats</td></tr>
+    <tr><td>4 Dec</td><td class="mo">CSA · Singapore</td><td>Accelerate where feasible; timelines unchanged (W-16)</td></tr>
+    <tr><td>5 Dec</td><td class="mo">CCCS · Canada</td><td>AI advances reinforce the need to prepare for future cryptographic threats</td></tr>
+    <tr><td>7 Dec</td><td class="mo">BaFin · Germany</td><td>Supervisory notice 11/2026 on ICT risks in financial institutions during the PQC transition</td></tr>
+    <tr><td>7 Dec</td><td class="mo">ENISA · EU</td><td>Impact of AI on post-quantum cryptography</td></tr>
+    </tbody>
+  </table>
+  <p class="fn">Catalogue cross-checked against an IBM / PKI-C conference slide (Z. A. Łoziński, Amsterdam, Dec 2026) <span class="e">[33]</span> and each agency at source <span class="e">[34]</span>. The slide listed Meta among the joint-statement signatories; at source the statement has eight firms, not nine. It frames the trigger as a “previously unknown classical attack on cryptography … disclosed to NSA” — one respected industry read, consistent with the second story (W-13), though no official document names the finding.</p>
+  </section>
 </article>
 
 <!-- PAGE 5 -->
-<article class="page tight big bigw refpage" aria-label="Page 5 of 5">
-  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 5 of 5</span></header>
+<article class="page tight big bigw refpage" aria-label="Page 12 of 12">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">Watch Note: AI and cryptography in use · companion to Ghost in the Lattice</span><span>Page 12 of 12</span></header>
   <section class="refs">
-  <h2><span>References</span><span class="r">Read 2–4 Dec 2026</span></h2>
+  <h2><span>References</span><span class="r">Read 2–7 Dec 2026</span></h2>
   <ol>
     <li>ONCD, NSA and CISA, “Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities”, 2 Dec 2026 <a class="u" href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf</a></li>
     <li>NSA, “Immediate Actions to Push Toward Post-Quantum” (PP-26-4956, Ver 1.0), Dec 2026 <a class="u" href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">media.defense.gov/2026/Dec/01/…/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a></li>
@@ -620,6 +843,27 @@ td.hz small{display:block;font-size:7.6px;color:var(--muted);font-weight:400;lin
     <li>AI StopWatch, “No real constraint”, 2 Dec 2026 <a class="u" href="https://aistop.watch/p/no-real-constraint">aistop.watch/p/no-real-constraint</a></li>
     <li>Applivery, “Post-quantum cryptography: RSA-2048, AI and what to do now”, Dec 2026 <a class="u" href="https://www.applivery.com/blog/cybersecurity/post-quantum-cryptography-rsa-ai/">applivery.com/blog/cybersecurity/post-quantum-cryptography-rsa-ai/</a></li>
     <li>Koblitz and Menezes, “A Riddle Wrapped in an Enigma”, IACR ePrint 2015/1018 <a class="u" href="https://eprint.iacr.org/2015/1018">eprint.iacr.org/2015/1018</a></li>
+    <li>Chrome Security Team, “Keeping HTTPS Connections Safe in Chrome”, 3 Dec 2026 <a class="u" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">blog.google/security/keeping-https-connections-safe-in-chrome/</a></li>
+    <li>OpenSSH, ssh-keygen.c commit “switch default key type generated to ECDSA NISTP384; ok markus@”, 3 Dec 2026 (synced to openssh-portable 5 Dec)</li>
+    <li>Anthropic and OpenAI, “Joint statement on recent advances in cryptography”, 5 Dec 2026 <a class="u" href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news/joint-statement-cryptography</a></li>
+    <li>Bruce Schneier, “NSA Urging Rapid Transition to Post-Quantum Cryptography” (with the P-256 addendum), 3 Dec 2026 <a class="u" href="https://www.schneier.com/">schneier.com</a></li>
+    <li>Mozilla, “Accelerating our post-quantum transition”, 3 Dec 2026 <a class="u" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">blog.mozilla.org/en/mozilla/post-quantum-transition/</a></li>
+    <li>ICANN/IANA, “Proposal for a Root KSK Algorithm Rollover” (new ECDSA KSK 2027, RSA retired 2029), 2026 <a class="u" href="https://www.iana.org/news/2026/proposed-root-ksk-algorithm-rollover-consultation">iana.org/news/2026/proposed-root-ksk-algorithm-rollover-consultation</a></li>
+    <li>RFC 8624, “Algorithm Implementation Requirements and Usage Guidance for DNSSEC” <a class="u" href="https://datatracker.ietf.org/doc/rfc8624/">datatracker.ietf.org/doc/rfc8624/</a></li>
+    <li>ctlogs.dev Certificate Transparency analysis, Nov 2026 (via Ars Technica): 173.2M of 629.3M certs (27.5%) chain to a P-256 CA key</li>
+    <li>draft-ietf-sshm-composite-sigs (D. Miller), “Post-Quantum Composite Signatures in SSH” (ssh-mldsa44-ed25519, ssh-mldsa87-p384), 2026 <a class="u" href="https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/">datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/</a></li>
+    <li>Cyber Security Agency of Singapore, Advisory AD-2026-020, “Recent Post-Quantum Cryptography Research Findings Emphasise Need to Accelerate Quantum-Safe Migration”, 4 Dec 2026 <a class="u" href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020">csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020</a></li>
+    <li>Cloudflare, “Project Quantum Leap: Cloudflare will be fully post-quantum in 2027”, 2026 <a class="u" href="https://blog.cloudflare.com/project-quantum-leap/">blog.cloudflare.com/project-quantum-leap/</a></li>
+    <li>Apple Security, “iMessage with PQ3”, 2024 (and Signal’s PQXDH, 2023) <a class="u" href="https://security.apple.com/blog/imessage-pq3/">security.apple.com/blog/imessage-pq3/</a></li>
+    <li>The Block, “Solana, Ethereum and other major blockchains advance post-quantum roadmaps”, 3 Dec 2026 (Ethereum end-2027, Solana Q1 2027, Sui, Algorand)</li>
+    <li>Ripple, “Post-Quantum Readiness on the XRP Ledger” (full readiness by 2028) <a class="u" href="https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/">ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/</a></li>
+    <li>Market-reaction coverage of the 3–5 Dec crypto sell-off and the rotation into quantum-resistant tokens (CryptoSlate, Decrypt, PrimeXBT), 2026</li>
+    <li>Quantum and security equities on the warning (IonQ, Rigetti, D-Wave, IBM, Palo Alto), 3–4 Dec 2026 (The Motley Fool, TIKR, Benzinga)</li>
+    <li>IBM / Z. A. Łoziński, “PQC Regulations and Guidance Globally”, PKI-C PQC Conference, Amsterdam, Dec 2026 (presentation)</li>
+    <li>National and EU agency statements, 2–7 Dec 2026 (UK NCSC, Australia ASD, Germany BSI and BaFin, Netherlands and Ireland NCSC, France ANSSI, NZ NCSC, Canada CCCS, EU ENISA/EC); read at source</li>
+    <li>Microsoft, “Azure Front Door now supports post-quantum resilient hybrid TLS 1.3”, Post-Quantum Crypto Tech Blog, 2026 <a class="u" href="https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081">techcommunity.microsoft.com</a></li>
+    <li>Microsoft Learn, “Install-AdcsCertificationAuthority” — Example 2 stands up an Enterprise Root CA on ECDSA_P256 / software KSP / SHA-256, Windows Server 2025 <a class="u" href="https://learn.microsoft.com/en-us/powershell/module/adcsdeployment/install-adcscertificationauthority">learn.microsoft.com</a></li>
+    <li>Cloudflare, “Ahead of the deadline: how Cloudflare is upgrading your domain’s cryptography” (PQ your domain), 11 Dec 2026 <a class="u" href="https://blog.cloudflare.com/pq-your-domain/">blog.cloudflare.com/pq-your-domain/</a></li>
   </ol>
   </section>
 </article>
