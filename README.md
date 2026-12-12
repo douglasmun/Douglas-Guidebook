@@ -11,7 +11,7 @@ On 10 December 2026 Czechia's Interior Ministry cut its entire network off the i
 
 A four-page management-level account that separates the operational impact of the containment decision from the unconfirmed question of the breach itself. Every judgement is typed as reporting, observation, or assessment.
 
-📄 [PDF](Ghost%20in%20the%20Czech%20Kill%20Switch%20-%20Management%20Brief%20v1.0%2020261212.pdf)
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Czech%20Kill%20Switch%20-%20Management%20Brief%20v1.0%2020261212.pdf)
 
 
 # **Ghost in the Compiler — NemesIIS, iis2bleed, and CVE-2026-105519 in IIS**
@@ -25,7 +25,7 @@ NemesIIS (CVE-2026-142748) turns one unauthenticated request into code that IIS 
 
 Mechanism drawn from Searchlight Cyber's and Huntress's write-ups; confidence labelled inline.
 
-📄 [PDF](Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.pdf) · 🌐 [HTML](Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.html)
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.html)
 
 
 # **CDN and Browsers' P-256 CA Cutoff**
@@ -39,7 +39,7 @@ What Cloudflare, Akamai, AWS, and other CDN customers must check before Chrome, 
 
 A 16-page report with chain diagrams for each case and a tested scanner to find affected certificates before the cutoff.
 
-📄 [PDF](CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.pdf) · 🌐 [HTML](CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.html)
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.html)
 
 
 # **Ghost in the Lattice — Anthropic's Quantum Algorithm for Module Lattices**
@@ -53,7 +53,7 @@ Anthropic reports that an internal Claude model found a quantum algorithm that r
 
 Keep migrating off RSA and elliptic curves. Within 7 days, brief leadership that guidance is unchanged; within 30 days, inventory where ML-KEM runs and how it is combined. Every judgement carries its own confidence rating and is typed as reporting, observation, or assessment.
 
-📄 [PDF](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.pdf) · 🌐 [HTML](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.html)
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.html)
 
 
 # **Ghost in the Lattice — Watch Note (AI and Cryptography in Use)**
@@ -67,7 +67,7 @@ A lower-confidence companion to *Ghost in the Lattice* that tracks the fast-movi
 
 A six-thread register with each item's public status, nature, and the analyst's read, updated as events move. The one point uniting them: migrate off RSA and elliptic curves to ML-KEM, ML-DSA, and SLH-DSA, and be able to swap algorithms. Act on the flagship report's verdict, not on any single line here.
 
-🌐 [HTML](Ghost_in_the_Lattice_Watch_Note_v1.0.html)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Lattice_Watch_Note_v1.0.html)
 
 
 # **Ghosts in the Hub — Two AI Incidents in a Week at Hugging Face**
@@ -81,7 +81,7 @@ A CTI report on two separate AI-model-supply-chain incidents at Hugging Face bet
 
 Two reports in one (19 + 12 pages), with a week-at-a-glance timeline and a side-by-side of operator, trigger, and payload. Confidence labelled throughout; built on JFrog's and Malspark's analysis.
 
-📄 [PDF](Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.pdf) · 🌐 [HTML](Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.html)
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.html)
 
 
 # **Ghost in the Gateway — Azure API Management Classic Secret Theft**
@@ -95,6 +95,8 @@ Anatomy of the Azure API Management Classic flaw Microsoft closed on 19 November
 
 Every judgement carries its own confidence rating and is typed as reporting, observation, or assessment. Prepared from Microsoft's disclosure and Norway's NSM reporting.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Gateway-Azure_API_Management_Classic_secret_theft_v1.0.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Gateway-Azure_API_Management_Classic_secret_theft_v1.0.html)
+
 
 # **Ghost in the Granite — SAP Developer Tokens and "Project Granite"**
 **TLP:CLEAR | v1.0 | 27 November 2026**
@@ -106,6 +108,8 @@ SAP developer tokens reportedly stolen and used to copy and alter source code on
 → Built from first-hand observation of SAP's public GitHub organisations, timestamped to UTC, with confidence labelled inline
 
 No customer-facing impact is yet demonstrated; the report separates what is observed from what is reported and what is assessed.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Granite_SAP_developer_tokens_CTI_report.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Granite_SAP_developer_tokens_CTI_report.html)
 
 
 # **Ghost in the Health Check — Microsoft Entra Connect Health Breach**
@@ -119,6 +123,8 @@ Anatomy of the Microsoft Entra Connect Health breach Microsoft disclosed to cust
 
 A plain-language account that draws the line between a data-exposure flaw and an authenticated break-in, and tells administrators what rotation does and does not buy.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Health_Check-Microsoft_Entra_Connect_Health_breach_v1.0.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Health_Check-Microsoft_Entra_Connect_Health_breach_v1.0.html)
+
 
 # **Ghost in the Front End — The Microsoft 365 Outage of 12–13 November 2026**
 **TLP:CLEAR | v3.0 (post-PIR) | 23 November 2026**
@@ -126,6 +132,8 @@ A plain-language account that draws the line between a data-exposure flaw and an
 Anatomy of the Microsoft 365 outage of 12–13 November 2026, updated with Microsoft's final post-incident report: what failed, how Microsoft's own automation spread it, why recovery took a day, why it was not an attack, and what defenders should change.
 
 The outage reached users only through the primary Microsoft 365 network gateway and took down Outlook and Outlook.com, Teams calendars, Copilot over work data, Defender for Office 365, Purview DLP and audit, and Intune check-in. The report traces how an automated change propagated the fault system-wide, why rollback was slow, and why this was a reliability failure rather than a security event — then draws defender-facing lessons about blast radius and automated change control. Revised against Microsoft's final PIR of 20 November 2026.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Front_End_CTI_Report.pdf)
 
 
 # **Ghost in the Loop — Agentic AI Attack Frameworks Compared**
@@ -139,6 +147,8 @@ A CTI capability assessment of five open-source agentic offensive frameworks —
 
 The five differ in three ways that matter to a defender: how much the framework decides without a human, what it refuses, and what it leaves in logs. 30 pages, confidence labelled throughout.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Agentic_AI_Attack_Frameworks_Ghost_in_the_Loop_v1.0_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Agentic_AI_Attack_Frameworks_Ghost_in_the_Loop_v1.0_TLP-CLEAR.html)
+
 
 # **Ghost in the Config — PHP November 2026 Security Release Advisory**
 **TLP:CLEAR | v1.4 | 20 November 2026**
@@ -150,6 +160,8 @@ A vulnerability advisory for the PHP November 2026 security release: 7 Critical,
 → A public lab exploit exists for CVE-2026-129496; no in-the-wild exploitation or KEV entry as of 20 November 2026
 
 Includes an ease-of-exploitation ranking, a section on exploit code and patch availability across Debian/Red Hat/SUSE/Ubuntu, a splice diagram and patch timeline, and secure-coding lessons drawn from the seven Critical php-src fixes. Every statement is typed as reporting, observation, or assessment; confirm fixed versions against your vendor's advisory before acting.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/PHP_Security_Release_2026-11-19_Advisory.pdf)
 
 
 # **Ghost in the Release Pipeline — Microsoft agent-framework PyPI Compromise**
@@ -163,6 +175,8 @@ How a stolen Microsoft release credential and an open-source AI pentest agent sh
 
 A stage-by-stage account of how a signing-and-scanning release pipeline was walked through by an autonomous agent, with defender guidance for both package consumers and publishers.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Release%20Pipeline_%20Microsoft%20agent-framework%20PyPI%20compromise%20CTI%20report%20v1.0.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost%20in%20the%20Release%20Pipeline_%20Microsoft%20agent-framework%20PyPI%20compromise%20CTI%20report%20v1.0.html)
+
 
 # **Ghost in the Snippet — Malicious JavaScript via Optimizely Web**
 **TLP:CLEAR Flash Report | v2.0 | 16 November 2026**
@@ -170,6 +184,8 @@ A stage-by-stage account of how a signing-and-scanning release pipeline was walk
 Malicious JavaScript served through Optimizely Web on 16 November 2026: how one flaw at a script vendor put a theft kit inside the pages of 178 organisations, what it took, and what defenders should do.
 
 The chain ran entirely through trusted delivery: an unauthorised party exploited a flaw in the Experimentation signup flow to gain write access, wrote a one-line loader into a project's `projectJS` field, and `cdn.optimizely.com` served it as usual under its own name — so the snippet ran as first-party code with the host site's full reach into the page. A flash report on a supply-chain compromise where the attacker never touched the victims' own infrastructure, with the defender actions that follow from that.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Snippet%20-%20Optimizely%20Web%20malicious%20JavaScript%20v2.0.pdf)
 
 
 # **Ghost in the Cutover — How One Router Swap Grounded US Air Travel**
@@ -183,6 +199,8 @@ On 13 November 2026, new routers at two remote FAA sites flooded the network beh
 
 A reliability post-mortem rather than a threat report: what happened, why the blast radius was national, and what the pattern teaches operators mid-migration.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Cutover_%20How%20one%20router%20swap%20grounded%20US%20air%20travel.pdf)
+
 
 # **Apple Uses AI to Correctly Guess Who's in My Family**
 **TLP:CLEAR | Educational technical brief | 10 November 2026**
@@ -194,6 +212,8 @@ On 10 November 2026 I checked Dario Pasquini and Michał Bazyli's analysis of Ap
 → A hands-on verification of a third-party finding on a real machine, with the on-disk schema and scoring laid out
 
 A short, reproducible privacy brief on macOS: what Apple's on-device knowledge graph infers, where it lives, and who can read it.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Apple_Uses_AI_to_Correctly_Guess_Whos_in_My_Family_v1.0.pdf)
 
 
 # **DireWolf Ransomware — Static Analysis of a Go-Based Windows Encryptor**
@@ -207,6 +227,8 @@ A UPX-packed, 64-bit Go ransomware executable that encrypts local and mapped dri
 
 Static analysis only — no stage was executed and no adversary infrastructure was contacted. At least one hostname in the indicators is a compromised victim site and must not be treated as attacker infrastructure.
 
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/DireWolf%20Ransomware%20Static%20Malware%20Analysis%20Report.html)
+
 
 # **Static Analysis — Sality Parasitic File Infector in a Signed Oracle jusched.exe**
 **TLP:CLEAR | 10 September 2026**
@@ -216,6 +238,8 @@ Five layers to a kernel-mode traffic filter: a signed 32-bit Java Update Schedul
 The report walks the full decrypt chain — infected host, entry-point transfer, viral body decryptor, decrypted loader body, UPX layer — then covers the 90,516-byte code island belonging to no program, the infection routine, the public key with no consumer, and the encrypted blocklist, which is the single best static rule surface in the sample. Includes adjudicated false positives and tool failures, and a correction where a vendor technique had been applied to the wrong layer.
 
 Static analysis only. No stage was executed and no adversary infrastructure was contacted. At least one hostname in the indicators is a compromised victim site and must not be treated as attacker infrastructure.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Sality_Parasitic_File_Infector_in_a_Signed_Oracle_jusched.exe_29260910.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Sality_Parasitic_File_Infector_in_a_Signed_Oracle_jusched.exe_29260910.html)
 
 
 # **Sality and the Anatomy of a Peer-to-Peer Takedown**
@@ -228,6 +252,8 @@ A technical and actor deep dive on the Sality P2P botnet, the actor CrowdStrike 
 → 2 disjoint networks — v3 and v4, one codebase, one operator, incompatible protocols, different keys
 
 Built as a takedown-applicability baseline, covering protocol ossification, host-side architecture, the actor profile, the 2003–2026 timeline, and the technique lineage. Every judgement carries its own confidence rating — there is deliberately no single overall rating. Prepared from open sources: CrowdStrike Counter Adversary Operations, US DoJ CDCA release 26-149, Falliere (Symantec, 2011), P2PWNED (IEEE S&P 2013), Kleissner (Botconf 2015), and Dragos ICS research.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Sality_Deep_Dive_and_the_Anatomy_of_a_Peer_to_Peer_Takedown_20260902.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Sality_Deep_Dive_and_the_Anatomy_of_a_Peer_to_Peer_Takedown_20260902.html)
 
 
 # **The Four Caches in LLM Serving — A Technical Note on Inference Economics**
@@ -243,6 +269,8 @@ What you will be able to do: estimate KV-cache memory and decode-step latency fo
 
 For engineers who call or serve LLMs and want to reason about latency and cost from first principles, not folklore. Assumes familiarity with a transformer layer and what attention computes. No serving-engine experience required.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/The%20Four%20Caches%20in%20LLM%20Serving%2C%20Technical%20Note%20on%20Inference%20Economics_dmun_20260905.pdf)
+
 
 # **ClickFix Chain: Fake Cloudflare Lure to SnappyClient RAT**
 **TLP:CLEAR | 1 September 2026**
@@ -253,6 +281,8 @@ SHA-256 `3478aecf5ed50a426524264a2822ab4c49797132e17acd2cd5fd8dda5a5ddd81`, 332,
 
 Static analysis only; nothing was executed and no adversary infrastructure was contacted. At least one hostname in the indicators is a compromised victim site.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/ClickFix%20Chain%20Fake%20Cloudflare%20Lure%20to%20SnappyClient%20RAT.pdf)
+
 
 # **CTI Report — parkpeark.xyz Malvertising Lure and Multi-Stage iOS Exploitation Chain**
 **30 August 2026**
@@ -260,6 +290,8 @@ Static analysis only; nothing was executed and no adversary infrastructure was c
 A cyber threat intelligence report on a malvertising lure leading to a multi-stage iOS exploitation chain: a server-side filter, a client-side version dispatcher, a Branch A exploitation framework, and a loaded JavaScript stage with a JSC type-confusion groom, arbitrary read/write with PAC handling, anti-forensic Worker staging, and a failure-code beacon.
 
 Includes BLUF and the five Ws, a detailed timeline and sequence of events, a defender-facing code walkthrough, figures of the lure site and its open directories (uniform clone timestamps across 15 municipal logos), and indicators tiered by class — directly observed, module identifiers, behavioural — cross-checked against a related earlier report. Correlates the chain against Apple patches: the iOS 18.4 dispatcher boundary, pointer authentication, the Safari 17.3 offset-database ceiling, and the iOS 17.4 tested boundary. Confidence is labelled inline wherever it is not High.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/CTI%20Report%20%E2%80%94%20parkpeark.xyz%20Lure%20and%20Multi-Stage%20iOS%20Exploitation%20Chain.pdf)
 
 
 # **Multi-Stage Malware Infection Chain Analysis — tcpsync.com ClickFix Campaign**
@@ -269,6 +301,8 @@ From browser lure to remote control: a six-stage PowerShell loader, PNG steganog
 
 Every decoding step was performed by re-implementing the sample's own transformations in Python — never by letting PowerShell evaluate them. One deliberate exception to the no-contact rule is disclosed up front: the Stage 5 carrier (`basic.png`) exists only on the attacker's server, so it was retrieved with a plain unauthenticated HTTPS GET, alongside DNS and WHOIS lookups. No C2 protocol was spoken, the NetSupport gateways were never contacted, and the Telegram bot was never messaged. The operational cost — a fetch visible in the operator's web logs — is recorded so the reader can weigh it.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/tcpsync_ClickFix_Chain_malware%20analyst%20report_dmun_20260821.pdf)
+
 
 # **Violet v6.5 RAT — Malware Analyst Report**
 **TLP:CLEAR | 18 August 2026**
@@ -276,6 +310,8 @@ Every decoding step was performed by re-implementing the sample's own transforma
 A 42-page static analysis of a four-stage chain: a ClickFix lure, an `HJHAGK.bat` dropper, a `final.exe` crypter stub, and the Violet v6.5 RAT recovered by decrypting Stage 3's embedded resource in place — not by running it. Nothing in the chain was executed and the C2 was never contacted.
 
 Covers Stage 1 infrastructure via DNS and registry measurement, IOC provenance and the grounding gate, the chain timeline, and the observation that Google Safe Browsing did not list the domain. The external-corroboration section is worth reading for where the sources conflict — that conflict is itself the finding — and for what no source covers. Ships machine-readable detection rules.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Violet%20v6.5%20RAT%20malware%20analyst%20report_dmun_20260818.pdf)
 
 
 # **Win64/Reasonix.CrackerDrv — Windows x64 Kernel-Mode Rootkit Driver**
@@ -286,6 +322,8 @@ Despite its `.exe` extension, the sample is an unsigned x86-64 **kernel-mode dri
 The registry callback that anchors control flow is a single unified 92-branch opcode dispatcher whose case-gated branches include a complete remote code-execution and token-theft toolkit: kernel-mode `RtlCreateUserThread` remote thread injection, a chained `LoadLibraryA` DLL-injection primitive, four `KeStackAttachProcess`/`ZwAllocateVirtualMemory` shellcode-staging routines, and a raw primary-token content-swap capable of granting one process another's security context. None run at driver load; all are dormant until triggered by a specific registry operation. Alongside these: process-protection/EDR-blinding via handle-access-mask manipulation, a `mov reg, cr3` physical-to-virtual resolution routine, anti-forensic self-deletion while resident, a system-wide registry filter, manual module resolution, and kernel-mode abuse of the win32k GUI syscall table.
 
 At scan time the sample carried 13/70 on VirusTotal and no MalwareBazaar family tag — consistent with a fresh, purpose-built tool. A community YARA hit against a 2017-era Winnti/ZxShell rule is a stylistic pattern match, **not** an actor attribution. Verdict: malicious, high confidence.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Win64_Reasonix.CrackerDrv_Malware_Analysis_Report_20260706.pdf) · 📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Win64_Reasonix.CrackerDrv_Malware_Analysis_Report_20260706.md)
 
 
 # **AI Harness — Architecture, Authority, and Practice**
@@ -302,12 +340,16 @@ A few ideas from it that changed how I think:
 → Benchmark scores are harness-relative. Same model, different harness, very different results.
 → Today's agent security is partly "security by incompetence" — and every model upgrade is a security-relevant change.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/The%20AI%20Harness%20-%20Architecture%2C%20Authority%2C%20and%20Practice_20260719.pdf)
+
 
 # **GitHub Agentic Workflows: From Scripts to Autonomous Intelligence**
 
 GitHub Actions have evolved from simple scripts to autonomous, decision-making Agentic Workflows. Natural Language Automation now involves an intelligent agent that manages tasks, triages issues, resolves problems, analyzes failures, and updates documentation, moving beyond fixed commands. A layered security framework ensures safety: a Read-Only Sandbox for isolation, Credential Isolation with separate write permissions, Threat Detection with filters and monitoring, and Lifecycle Governance to limit access and review code.   
 
 Here is a guide that complements my earlier “Git & GitHub Automation Textbook” and shows how to transform plain Markdown objectives into secure GitHub Actions workflows using the gh aw toolchain. It covers a two-file authoring model, writing effective natural-language objectives, real-world use cases like issue triage and PR review, and detailed security measures. The book concludes by integrating agentic review into the pull-request and CI pipeline, with GitHub Agentic Workflows in technical preview (as of June 2026).
+
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/GitHub_Agentic_Workflows_Textbook_v1.md)
 
 
 # **Technical Assessment of Anthropic's #Project #Glasswing Initial Update**
@@ -320,6 +362,8 @@ For instance, in May 2026, a single Firefox release included 271 fixes; Palo Alt
 A key finding concerns the wolfSSL cluster, which has 10 CVEs affecting about 5 billion embedded devices. These vulnerabilities stem from logic-level correctness failures and are undetectable by traditional methods, requiring deep reasoning through cryptographic specifications.
 
 PAN estimates it will take adversaries 3 to 5 months to acquire similar detection capabilities. Additionally, ExploitBench reports that #Mythos achieved arbitrary code execution across 21 of 41 V8 CVEs. The next-best model: 2. Every other model tested: 0.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Technical%20Assessment%20of%20Project%20Glasswing%20Initial%20Update_TLP-CLEAR_20260523.pdf)
 
 
 # **OSS Supply Chain Attack Campaign Analysis 2024–2026**
@@ -344,6 +388,8 @@ The worm's source code is public (as of May 12, 2026). A criminal contest is act
 
 No single trust signal — not hash pinning, not SLSA provenance, not official namespace, not verified publisher badge — has survived this campaign period intact.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/OSS_Supply_Chain_CTI_Report_TLP-CLEAR_20260522.pdf)
+
 
 # **SEA-LION Translation Sidecar — Local Southeast Asian Language Translation for Threat Intelligence**
 **20 May 2026**
@@ -351,6 +397,8 @@ No single trust signal — not hash pinning, not SLSA provenance, not official n
 Bringing Southeast Asia's native-language cybersecurity media into a unified English intelligence picture — locally, privately, and without cloud API costs. A dedicated, locally-hosted SEA-LION model (built by AI Singapore) translates every non-English article ingested by the Singapore Cyberspace Monitor platform into English automatically, in real time, on-device, at zero marginal cost per translation.
 
 The write-up covers why the obvious path failed first — `aisingapore/Gemma-SEA-LION-v4.5-E2B-IT` is not in Ollama's catalogue and its HuggingFace repo is not GGUF/llama.cpp-compatible — and the sidecar architecture that solved it: a separate inference service speaking Bahasa Indonesia, Thai, Khmer, Burmese and the other ASEAN languages that national CERTs and regulators actually publish in, so their advisories stop being invisible to English-speaking analysts. The reasoning, the dead ends, and the working setup are all documented.
+
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/sealion-translation-sidecar.md)
 
 
 # **The Harness Era Survey - A Critical Survey of LLM-Driven Vulnerability Research**
@@ -365,6 +413,8 @@ Here are a few uncomfortable conclusions:
 • Anthropic's #Mythos Preview (released in April 2026) and Microsoft's #MDASH (released in May 2026)—separated by only 35 days—represent the public face of two complementary maturation curves. One curve focuses on capability, while the other emphasizes engineering. Both have endpoints, and we are approaching those endpoints.
 • The major constraint in the next phase will no longer be model capability or #harness #engineering in isolation. Instead, it will be deployment economics: determining whether MDASH-class defensive engineering reaches tier-three organisations before Mythos-class offensive capabilities proliferate through open-weight diffusion. The critical window for this is 12 to 18 months.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/The_Harness_Era_Survey_TLP-CLEAR_20260519.pdf)
+
 
 # **Teaching a Language Model to Solve Sudoku.**
 
@@ -374,6 +424,8 @@ Final results: Easy puzzles: 81%; Medium: 33%; Hard: 0% solved.
 
 I've written up the full journey: every mistake, every fix, and the failure modes that aren't well covered in the standard AI courses and tutorials. Everything is documented, including the full source. Learn and share!
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Teaching_a_Language_Model_to_Solve_Sudoku_TLP-CLEAR_dmun_20260517.pdf)
+
 
 # **C Secure Coding Lecture — CVE-2026-31431 "Copy Fail" Linux Kernel LPE**
 **TLP:CLEAR | 11 May 2026**
@@ -381,6 +433,8 @@ I've written up the full journey: every mistake, every fix, and the failure mode
 A 42-page secure-coding lecture that treats CVE-2026-31431 — a Linux-kernel local privilege escalation — not as a war story but as a teaching case. The CVE is preserved in full technical detail and used to teach the secure-coding patterns the bug violates and the testing strategies that would have caught it.
 
 The chapters cover the five intersecting subsystems (page cache, scatterlists, `splice()`, AF_ALG/AEAD, the `authencesn` template); the anatomy of the four-byte write from a 2017 in-place optimisation and why only `authencesn` triggers it; the exploit path to setuid via `/etc/passwd`; eight secure-coding principles violated, each with a code example; a line-by-line secure rewrite of `_aead_recvmsg()` and `crypto_authenc_esn_decrypt()` shown beside the vulnerable original; an honest look at why eight years of syzkaller missed it and what fuzzing would have found it; a reusable fuzzing lab (QEMU, KASAN, syzkaller, a custom page-cache integrity oracle) with three harnesses; and CodeQL/Smatch static-analysis rules that would have flagged the composition in review. Includes a fact-check and errata against the source post.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/CVE-2026-31431_Copy_Fail_Secure_Coding_Lecture_TLPCLEAR-dmun_20260511.pdf)
 
 
 # **Self-paced technical course covering Claude Code and Cowork — Anthropic's agentic AI tools for developers and knowledge workers**
@@ -405,6 +459,8 @@ There's not much improvement for small and mid-size models on my 128GB unified r
 
 The real value of MTP on Apple Silicon: Potentially reduces time-to-first-token in multi-request batched scenarios, not tested in these (my) experiments.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Gemma4%20MTP%20%2B%20TurboQuant%20KV%20Cache%20Compression%20v2%20dmun%2020260510.pdf)
+
 
 # **TurboQuant — KV Cache Compression for LLM Inference**
 
@@ -427,7 +483,9 @@ Why it matters:
 • Works on Llama, Qwen, Mistral, Gemma — any transformer
 • Already merged into vLLM upstream
 
-Personally tested on an M5 MacBook Pro 128GB running Qwen3.6-27B-MLX-8bit at 4-bit KV cache compression. 
+Personally tested on an M5 MacBook Pro 128GB running Qwen3.6-27B-MLX-8bit at 4-bit KV cache compression.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/TurboQuant%20-%20KV%20Cache%20Compression%20for%20LLM%20Inference%20TLP-CLEAR%2020260426.pdf)
 
 
 # **OpenClaw Security Hardening Guide**
@@ -467,6 +525,8 @@ Many users end up spending far more tokens than necessary, often because they la
 
 Try these tips, set yourself apart as a skilled user, transforming from competence to true expertise. Happy vibing!
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet-v1.0-2026-04-24.pdf)
+
 
 # **Anthropic #Mythos is the signal, not the threat.**
 
@@ -483,6 +543,8 @@ Here are three important findings:
 
 This TLP:Clear (Public) note is for everyone. It has:
 - A 12-risk register mapped to the MITRE ATT&CK framework and D3FEND. - Five defensive pillars accompanied by a 90-day action plan. - An emphasis on the workforce and cultural transition, which are often overlooked in AI security strategies. - Guidance on procurement strategies in an environment shaped by commercial interests and vendor narratives. - Seven strategic commitments that outline a defensible program for the next 18 months. It's important to note that the window for proactive preparation is currently open but will close soon.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Cybersecurity%20Notes%20-%20Anthropic%20Mythos%20Preview_20260417.pdf)
 
 
 # **Surviving Anthropic API Rate Limits in a PydanticAI Multi-Agent Pipeline.**
@@ -509,7 +571,9 @@ I documented every step of the process, including the debugging missteps, the sp
 
 "Before you write a single line of code, determine how many API streaming sessions your pipeline will consume per run. If that number surprises you, fix the architecture first."
 
-#AnthropicAPI #PydanticAI #AgenticPipeline #MultiAgents 
+#AnthropicAPI #PydanticAI #AgenticPipeline #MultiAgents
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Surviving%20Anthropic%20API%20Rate%20Limits%20in%20a%20PydanticAI%20Multi-Agent%20Pipeline_TLP-CLEAR%2020260415.pdf)
 
 
 # **Local AI Agents vs Managed_Agents**
@@ -535,6 +599,8 @@ The right answer isn't either/or. It's both.
 
 Develop and test locally. Deploy and orchestrate on managed infrastructure. Share tools and agent logic between both modes. Bugs caught in a local test suite are bugs that never reach a production session.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Local_AI_Agents_vs_Claude_Managed_Agents%2020260411.pdf)
+
 
 # **GOOGLE GEMMA 4 Technical Summary** 
 
@@ -543,6 +609,8 @@ Version 2.0 (Revised with Model Card & p-RoPE Analysis)
 On 2 April 2026, Google DeepMind released Gemma 4, a family of four open-weight multimodal models based on the Gemini 3 research. 
 
 Gemma 4 is the first in the series to use the Apache License 2.0, replacing the earlier Gemma license, which limited use and allowed unilateral modifications by Google. The family includes four models, ranging from sub-3B edge models to a 31B dense model, supporting text, images, and audio, with context windows up to 256K tokens. All are available on Hugging Face, Kaggle, and Ollama, with day-one support for inference frameworks like llama.cpp, vLLM, MLX, and Ollama.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Gemma4-Technical-Summary-v2.0-TLP-CLEAR.pdf)
 
 
 # **TeamPCP Supply Chain Attack Campaign 20260328**
@@ -566,6 +634,8 @@ The main takeaway is that the risk initially lies not in mass exploitation but i
 
 #TeamPCP #SupplyChainSecurity #CICD #DevOps #CyberSecurity
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/TeamPCP%20Supply%20Chain%20Attack%20Campaign%20v2.0_TLP-Clear_dmun_20260328.pdf)
+
 
 # **Your Secrets Are Already in the Cloud. Your AI Coding Agent Sent Them There.**
 
@@ -583,7 +653,10 @@ I documented the full chain and wrote up the lessons learned — link in the com
 
 #AISecurity #DeveloperSecurity #AIAgents
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Your%20Secrets%20Are%20Already%20in%20the%20Cloud.%20Your%20AI%20Coding%20Agent%20Sent%20Them%20There%2020260315.pdf)
+
 ===========================
+
 
 # **30 Best Practices That Make Claude Cowork 100x More Powerful**
 
@@ -599,7 +672,10 @@ Build on Nav's foundational work; an additional 13 practices identified through 
 * **Part 6:** Continuity & Quality Assurance (Practices 18–22)
 * **Part 7:** Workflow Intelligence (Practices 23–30)
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/30-cowork-best-practices.pdf) · 📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/30-cowork-best-practices.md)
+
 ===========================
+
 
 # **Secure Coding: The Dangers of Unhandled Errors**
 
@@ -609,7 +685,10 @@ Yesterday's massive Cloudflare outage highlights a critical principle in secure 
 
 The software written in RUST failed because it used unsafe code. .unwrap() method to process the check, which, upon encountering the Err (error) value, immediately triggered a panic! And crashed the entire worker thread. This flaw converted a predictable resource validation failure into an uncontrolled system crash (Denial-of-Service), demonstrating that developers must replace fatal methods like .unwrap() with secure alternatives like the ? Operator to gracefully propagate errors and maintain system stability.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Secure%20Coding%20-%20The%20Dangers%20of%20Unhandled%20Errors_Cloudflare%20Outage%2020251118_dmun.pdf)
+
 ===========================
+
 
 # **AWS DynamoDB Comprehensive Review Notes**
 
@@ -631,7 +710,10 @@ This document provides a detailed technical reference and architectural best pra
 
 The notes serve as an essential resource for developers and architects seeking to optimize performance, manage cost, and ensure data integrity in DynamoDB environments.
 
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/AWS%20DynamoDB%20Comprehensive%20Notes_dmun_20251020.md)
+
 ===========================
+
 
 # **Edge Appliances: The New Tier-0 Battlefield**
 
@@ -648,7 +730,10 @@ Learn more about the three phrases:
 
 Modern defense hinges on treating the perimeter as an adversarial zone, shifting the engagement terms in your favor.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Edge%20Appliances%20-%20The%20New%20Tier-0%20Battlefield%2020251018_dmun.pdf)
+
 ===========================
+
 
 # **CVE-2025-24257 iOS Integer Underflow Vulnerability: Educational Lab**
 
@@ -664,7 +749,10 @@ This lab demonstrates CVE-2025-24257, an integer underflow vulnerability in Appl
 This lab takes technical reference from an article titled "Depicting an iOS Vulnerability" by Tomi Tokics, @tomitokics, from Dataflow Forensics & Ben Sparkes, @iBSparkes, from Dataflow Security. Credits to them. 
 https://blog.dfsec.com/ios/2025/10/14/Depicting-an-iOS-Vulnerability/
 
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/CVE-2025-24257%20iOS%20Integer%20Underflow%20Vulnerability%20Edu%20Lab_dmun.md)
+
 ===========================
+
 
 # **Git & GitHub Automation: From Zero to CI/CD in 2 Hours**
 
@@ -683,7 +771,10 @@ A comprehensive but intensive 2-hour course with 70% hands-on practice hope to t
 ### **Target Audience:**
 * The course serves individual developers, corporate training programs, and educational institutions globally. With unlimited scalability (digital, self-paced), it democratizes access to career-transforming DevOps knowledge.
 
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Git_GitHub_Automation_Textbook_v4.md)
+
 ===========================
+
 
 # **C Secure Coding & Fuzzing Lecture Lab: Samsung QuramSoft CVE-2025-21043 (DNG Parser Bug)**
 
@@ -695,7 +786,10 @@ This lab takes technical reference from reseachers listed below. Credits to them
 - **@__suto (qriousec)**: Vulnerability analysis and decompilation
 - **Matt Suiche**: ELEGANTBOUNCER detection framework and forensic research
 
+📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/C_Secure%20Coding_%26_Fuzzing%20Lab_Samsung_CVE-2025-21043_%28DNG_Parser_Bug%29.md)
+
 ===========================
+
 
 # **The Kubernetes Guidebook: Mastering Cloud-Native Orchestration From Fundamentals to Production** 
 
@@ -709,7 +803,10 @@ This guidebook is designed not just to explain what Kubernetes is, but why it wo
 * **System Administrators:** Transitioning to cloud-native environments and managing Kubernetes clusters.  
 * **Solution Architects:** Designing robust and scalable containerized solutions.
 
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/The%20Kubernetes%20Guidebook%20-%20Mastering%20Cloud-Native%20Orchestration%20From%20Fundamentals%20to%20Production.pdf) · 📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/The%20Kubernetes%20Guidebook%20-%20Mastering%20Cloud-Native%20Orchestration%20From%20Fundamentals%20to%20Production.md)
+
 ===========================
+
 
 # **Technical Paper: Cloud Observability Stack with Agentic AI**
 
@@ -729,4 +826,7 @@ Observability has become a strategic advantage, transforming IT team from reacti
 
 ### **Target Audience:** 
 * **Site Reliability Engineering (SRE), DevOps, and platform teams.**
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Cloud%20Observability%20Stack%20with%20Agentic%20AI%20Technical%20Paper%20v1.0_20250805_dmun.pdf) · 📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Cloud%20Observability%20Stack%20with%20Agentic%20AI%20Technical%20Paper.md)
+
 
