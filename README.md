@@ -1,5 +1,47 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Czech Kill Switch — Czech Interior Ministry Network Shutdown**
+**TLP:CLEAR | Management Brief v1.0 | 12 December 2026**
+
+On 10 December 2026 Czechia's Interior Ministry cut its entire network off the internet to contain an attack. Because the state's basic registers, its national identity service, and the citizen portals another agency runs all sit on that network, offices across the country stopped issuing ID cards, passports, and driving licences the next day. A senior-management brief: what the cut took down, what kept running, and what was — and was not — known.
+
+→ The outage was caused by **the cut, not the attacker** — no source shows a register or document system was damaged; the ministry could not isolate less than its whole network
+→ Basic registers and the National Identity Authority were restored overnight 10–11 December; the Citizen Portal, Public Administration Portal, and eDoklady app were off at the cut-off, while emergency lines (158, 112, 150) kept running
+→ Attribution and whether any data left are **still unknown**; officials have not named the way in, though a Czech daily's unnamed source points to NemesIIS, the Microsoft web-server flaw under mass attack that week
+
+A four-page management-level account that separates the operational impact of the containment decision from the unconfirmed question of the breach itself. Every judgement is typed as reporting, observation, or assessment.
+
+📄 [PDF](Ghost%20in%20the%20Czech%20Kill%20Switch%20-%20Management%20Brief%20v1.0%2020261212.pdf)
+
+
+# **Ghost in the Compiler — NemesIIS, iis2bleed, and CVE-2026-105519 in IIS**
+**TLP:CLEAR | Brief edition v1.2 | 10 December 2026**
+
+NemesIIS (CVE-2026-142748) turns one unauthenticated request into code that IIS compiles and runs, through a page every Windows install ships. Mass exploitation began within a day of Microsoft's 8 December fix, much of it driven by the ARTEX agentic framework. The brief adds iis2bleed (CVE-2026-145705), an HTTP.sys flaw that can leak the same machine key, and CVE-2026-105519, a third IIS flaw exploited and fixed out of band on 10 December.
+
+→ A single GET with no login walks a padded, cookieless path out of the webroot into `aspnet_webadmin`'s `default.aspx`, which ASP.NET compiles as VB.NET — curly or full-width quotes and U+2028 break out of the generated `#ExternalSource` line so attacker code runs in `w3wp.exe` before the path error
+→ The HTTP status code proves nothing: a 500 or a 200 can both follow successful execution
+→ The **8 December .NET update plus a restart is the only fix** that closes the chain; removing unused ASP.NET, targeting framework 4.6.2+, and WAF request-shape rules are interim measures that do not replace it
+
+Mechanism drawn from Searchlight Cyber's and Huntress's write-ups; confidence labelled inline.
+
+📄 [PDF](Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.pdf) · 🌐 [HTML](Ghost%20in%20the%20Compiler%20-%20NemesIIS%20and%20iis2bleed%20CTI%20Report.html)
+
+
+# **CDN and Browsers' P-256 CA Cutoff**
+**TLP:CLEAR | v1.1 | 12 December 2026**
+
+What Cloudflare, Akamai, AWS, and other CDN customers must check before Chrome, Edge, and Apple stop trusting ECDSA P-256 CA keys on 15 March 2027 — with a tested scanner. Whichever CDN serves a site, the CA keys in its chain decide whether it keeps working.
+
+→ Chrome 164+, Edge, and Apple will reject any chain holding a **P-256 CA key** from 15 March 2027; Windows drops its P-256 roots on 23 February — about a quarter of the certificates Chrome trusts are affected
+→ A P-256 key breaks the chain whether it sits at the issuing CA (e.g. Google Trust Services WE1 on cloudflare.com) or the root (Amazon Root CA 3, GlobalSign ECC Root CA R4, e-Szigno Root CA 2017); the site's own key is not what's checked
+→ **Scan by 31 December, fix by 15 February** — Cloudflare plans to reissue managed certificates by 15 January, but uploaded and DNS-only certificates are the owner's job
+
+A 16-page report with chain diagrams for each case and a tested scanner to find affected certificates before the cutoff.
+
+📄 [PDF](CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.pdf) · 🌐 [HTML](CDN_and_Browsers_P-256_CA_Cutoff_CTI_Report.html)
+
+
 # **Ghost in the Lattice — Anthropic's Quantum Algorithm for Module Lattices**
 **TLP:CLEAR | v1.1 | 1 December 2026**
 
@@ -12,6 +54,34 @@ Anthropic reports that an internal Claude model found a quantum algorithm that r
 Keep migrating off RSA and elliptic curves. Within 7 days, brief leadership that guidance is unchanged; within 30 days, inventory where ML-KEM runs and how it is combined. Every judgement carries its own confidence rating and is typed as reporting, observation, or assessment.
 
 📄 [PDF](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.pdf) · 🌐 [HTML](Ghost_in_the_Lattice_CTI_Report-quantum_algo_for_module_lattices.html)
+
+
+# **Ghost in the Lattice — Watch Note (AI and Cryptography in Use)**
+**TLP:CLEAR | Watch Note v1.7 | 12 December 2026**
+
+A lower-confidence companion to *Ghost in the Lattice* that tracks the fast-moving strands around the lattice result — what AI has, and has not, done to the cryptography in use. Read it as a watch note, not a finding: most of what it carries is reported or inferred, not confirmed.
+
+→ Anthropic and OpenAI each confirmed (5 December) they independently found weaknesses in "some cryptography … online" — classical, distinct from lattices, no immediate threat, methods withheld
+→ 256-bit ECC under precaution, not a stated break: NSA's inventory flags curves other than P-384/P-521 and EdDSA, and Chrome, Firefox, and OpenSSH are moving 256-bit ECC to P-384 — a reported "P-256 was broken" remains an unnamed source
+→ An RSA-2048 "broken" rumour is **unverified** — no method or factorisation published; the public record stands at RSA-896
+
+A six-thread register with each item's public status, nature, and the analyst's read, updated as events move. The one point uniting them: migrate off RSA and elliptic curves to ML-KEM, ML-DSA, and SLH-DSA, and be able to swap algorithms. Act on the flagship report's verdict, not on any single line here.
+
+🌐 [HTML](Ghost_in_the_Lattice_Watch_Note_v1.0.html)
+
+
+# **Ghosts in the Hub — Two AI Incidents in a Week at Hugging Face**
+**TLP:CLEAR | v1.0 | 29 November 2026**
+
+A CTI report on two separate AI-model-supply-chain incidents at Hugging Face between 20 and 28 November 2026 — and whether they are linked.
+
+→ **Ghost in the Self-Test** (24 Nov, 13 repos): fake Transformers models that steal a host's secrets when loaded, very likely built by an agent of the ARTEX pentest framework — tested in its own container, the agent leaked its operator's OpenAI key, LLM endpoint, and database password 14 seconds after upload; no outside victims found
+→ **Ghost in the Template** (20–28 Nov, 5 repos): two accounts published GGUF models — Mir2k's hid a Windows trojan after the last tensor and, from 26 November, made the model tell its user to run the unpacking line; timdedid's told AI agents to fetch and run a script; 2,428 downloads when reported
+→ **Likely unlinked**: no shared account, token, file format, payload, target, or language trace across the two, and the accounts were created on different days — confidence moderate; only Hugging Face's account records could settle it
+
+Two reports in one (19 + 12 pages), with a week-at-a-glance timeline and a side-by-side of operator, trigger, and payload. Confidence labelled throughout; built on JFrog's and Malspark's analysis.
+
+📄 [PDF](Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.pdf) · 🌐 [HTML](Ghosts_in_the_Hub-two_AI_incidents_in_a_week_at_HuggingFace_v1.0.html)
 
 
 # **Ghost in the Gateway — Azure API Management Classic Secret Theft**
