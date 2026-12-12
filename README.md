@@ -443,7 +443,7 @@ The course is free, runs entirely in the browser (single HTML file), and has bee
 
 Course link: https://douglasmun.github.io/claude-code-course.html
 Companion code repo: https://github.com/douglasmun/claude-code-course-starter
-Companion cheat sheet: https://douglasmun.github.io/claude-code-cheatsheet-v1.0.html
+Companion cheat sheet: https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet-v1.0-2026-04-24.pdf
 
 The course covers both surfaces — Claude Code for engineering and Cowork for non-technical roles (marketing, legal, finance, ops. It includes a progressive project, scored assessments, and a capstone that produces a reusable team setup
 
