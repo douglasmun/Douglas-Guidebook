@@ -15,7 +15,7 @@ A four-page management-level account that separates the operational impact of th
 
 
 # **Ghost in the Compiler — NemesIIS, iis2bleed, and CVE-2026-105519 in IIS**
-**TLP:CLEAR | Brief edition v1.2 | 10 December 2026**
+**TLP:CLEAR | Brief edition v1.3 | 13 December 2026**
 
 NemesIIS (CVE-2026-142748) turns one unauthenticated request into code that IIS compiles and runs, through a page every Windows install ships. Mass exploitation began within a day of Microsoft's 8 December fix, much of it driven by the ARTEX agentic framework. The brief adds iis2bleed (CVE-2026-145705), an HTTP.sys flaw that can leak the same machine key, and CVE-2026-105519, a third IIS flaw exploited and fixed out of band on 10 December.
 
@@ -29,7 +29,7 @@ Mechanism drawn from Searchlight Cyber's and Huntress's write-ups; confidence la
 
 
 # **CDN and Browsers' P-256 CA Cutoff**
-**TLP:CLEAR | v1.1 | 12 December 2026**
+**TLP:CLEAR | v1.2 | 13 December 2026**
 
 What Cloudflare, Akamai, AWS, and other CDN customers must check before Chrome, Edge, and Apple stop trusting ECDSA P-256 CA keys on 15 March 2027 — with a tested scanner. Whichever CDN serves a site, the CA keys in its chain decide whether it keeps working.
 
@@ -137,7 +137,7 @@ The outage reached users only through the primary Microsoft 365 network gateway 
 
 
 # **Ghost in the Loop — Agentic AI Attack Frameworks Compared**
-**TLP:CLEAR | v1.0 | 23 November 2026**
+**TLP:CLEAR | v1.2 | 13 December 2026**
 
 A CTI capability assessment of five open-source agentic offensive frameworks — ARTEX, CyberStrikeAI, Cairn, PentAGI, and HexStrike AI — that now let one operator run intrusions at machine speed against dozens of targets at once. None brings a new class of attack; they chain the weaknesses defenders already know, faster than human-paced triage can react.
 
@@ -145,7 +145,7 @@ A CTI capability assessment of five open-source agentic offensive frameworks —
 → **<3 h** from first targeting to privileged cloud access in the strongest case; **200+** organisations worked from a single ARTEX console
 → All five are noisy, so defenders who detect behaviour (tempo per identity, calibration probes, tool-family mixing, long-window sequences) and close basic hygiene gaps are likely to catch all five; IP and hash blocklists will not, because the agents rotate both automatically
 
-The five differ in three ways that matter to a defender: how much the framework decides without a human, what it refuses, and what it leaves in logs. 30 pages, confidence labelled throughout.
+The five differ in three ways that matter to a defender: how much the framework decides without a human, what it refuses, and what it leaves in logs. 33 pages, confidence labelled throughout.
 
 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Agentic_AI_Attack_Frameworks_Ghost_in_the_Loop_v1.0_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Agentic_AI_Attack_Frameworks_Ghost_in_the_Loop_v1.0_TLP-CLEAR.html)
 
