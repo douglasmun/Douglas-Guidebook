@@ -137,7 +137,7 @@ The outage reached users only through the primary Microsoft 365 network gateway 
 
 
 # **Ghost in the Loop — Agentic AI Attack Frameworks Compared**
-**TLP:CLEAR | v1.2 | 13 December 2026**
+**TLP:CLEAR | v1.3 | 13 December 2026**
 
 A CTI capability assessment of five open-source agentic offensive frameworks — ARTEX, CyberStrikeAI, Cairn, PentAGI, and HexStrike AI — that now let one operator run intrusions at machine speed against dozens of targets at once. None brings a new class of attack; they chain the weaknesses defenders already know, faster than human-paced triage can react.
 
