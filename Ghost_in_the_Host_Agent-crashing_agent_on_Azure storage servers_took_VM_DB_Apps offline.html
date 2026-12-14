@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghost in the Host Agent: Azure Storage outage CTI report, v1.0</title>
+<meta name="claude:search" content="An eight-page A4 cyber threat intelligence report on the 13–14 December 2026 Microsoft Azure Storage outage, in which a crashing host agent took storage, virtual machines and databases offline across many regions. Readers page through key judgements, an attack assessment, architecture and failure-chain diagrams, a timeline and Microsoft's own status quotes. Light broadsheet layout with monospace headings and coloured confidence chips, like a printed incident post-mortem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --viewer:#D9DCD5; --viewer-ink:#3A4244;
+  --paper:#F4F5F0; --ink:#1C2326; --muted:#56615F; --rule:#C3C9C3; --shade:#E6E9E2; --box:#EEF0EA;
+  --red:#A8322D; --orange:#B8530A; --yellow:#CDBA62; --grey:#BFC8C9; --green:#1F7A46;
+  --red-soft:#F2DEDB; --orange-soft:#F6E5D6; --green-soft:#DCEBE0; --grey-soft:#E3E8E8;
+  --on-dark:#FFFFFF; --tlp-bg:#000000;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--viewer:#1D2123;--viewer-ink:#C9D0CE;color-scheme:dark;}}
+:root[data-theme="dark"]{--viewer:#1D2123;--viewer-ink:#C9D0CE;color-scheme:dark;}
+:root[data-theme="light"]{color-scheme:light;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:var(--viewer);color:var(--viewer-ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+.viewer{padding:24px 12px 40px;display:flex;flex-direction:column;align-items:center;gap:24px;overflow-x:auto;}
+.page{width:794px;height:1123px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);color-scheme:light;
+  padding:30px 44px 34px;box-shadow:0 1px 3px rgba(0,0,0,.18);zoom:var(--fit,1);font-size:10.8px;line-height:1.44;}
+.run{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:8.6px;color:var(--muted);
+  border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px;}
+.tlp{font-family:var(--mono);font-weight:700;background:var(--tlp-bg);color:var(--on-dark);padding:2px 6px;}
+.run .mid{flex:1;text-align:center;}
+.kicker{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--red);margin:0 0 2px;}
+h1{font-family:var(--mono);font-weight:800;font-size:31px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;}
+.standfirst{font-size:11.6px;line-height:1.4;margin:0 0 8px;max-width:680px;}
+.meta{display:grid;grid-template-columns:repeat(5,auto);gap:4px 20px;justify-content:start;margin:0 0 10px;font-size:9.2px;}
+.meta dt{font-family:var(--mono);font-size:8.2px;color:var(--muted);}
+.meta dd{margin:0;font-weight:500;}
+.meta div{display:flex;flex-direction:column;}
+h2{font-family:var(--mono);font-size:12px;font-weight:700;line-height:1.3;margin:0 0 6px;padding-top:6px;border-top:2px solid var(--ink);}
+section{margin-bottom:10px;}
+p{margin:0 0 6px;}
+.lead{font-size:11.4px;line-height:1.48;}
+.small{font-size:10px;line-height:1.46;}
+.muted{color:var(--muted);}
+.chip{display:inline-block;font-family:var(--mono);font-size:8.2px;font-weight:700;line-height:1;padding:3px 5px;border-radius:2px;white-space:nowrap;vertical-align:1px;}
+.c-ok,.k-h,.a-no{background:var(--green);color:var(--on-dark);}
+.c-obs{background:var(--ink);color:var(--on-dark);}
+.c-rep,.k-l{background:var(--yellow);color:var(--ink);}
+.c-unc,.a-open{background:var(--grey);color:var(--ink);}
+.k-m{background:var(--orange);color:var(--on-dark);}
+.placeholder{background:#FFF3B8;padding:0 2px;}
+.nw{white-space:nowrap;}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;background:var(--ink);color:var(--paper);padding:12px 16px 12px 14px;border-left:8px solid var(--green);margin:0 0 8px;}
+.verdict .vq{font-family:var(--mono);font-size:11px;color:#B9C3C0;}
+.verdict .va{font-family:var(--mono);font-weight:800;font-size:22px;line-height:1.05;grid-row:2;}
+.verdict .vt{grid-row:1 / span 2;grid-column:2;font-size:10.4px;line-height:1.45;color:#E7EBE6;}
+.verdict .vt b{color:#FFFFFF;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:0 0 10px;}
+.stats div{padding:6px 9px;border-right:1px solid var(--rule);}
+.stats div:last-child{border-right:0;}
+.stats div:nth-child(even){background:var(--shade);}
+.stats .n{font-family:var(--mono);font-weight:800;font-size:18px;line-height:1.1;display:block;}
+.stats .l{font-size:8.8px;line-height:1.3;color:var(--muted);display:block;}
+.front{display:grid;grid-template-columns:1fr 1.1fr 1.05fr;gap:8px;margin-bottom:10px;}
+.box{border:1px solid var(--rule);background:var(--box);padding:7px 9px;font-size:9px;line-height:1.38;}
+.box h3{font-family:var(--mono);font-size:9px;font-weight:700;margin:0 0 3px;}
+.box p{margin:0 0 3px;}
+.box ul{margin:0;padding-left:12px;}
+.box li{margin:0 0 2px;}
+.keyrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;margin:0 0 4px;}
+.keyrow .lab{font-family:var(--mono);font-size:8px;color:var(--muted);width:100%;}
+.keynote{font-size:8.4px;color:var(--muted);line-height:1.35;}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.ws div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 8px;font-size:9.8px;line-height:1.4;}
+.ws div:nth-child(even){background:var(--shade);}
+.ws b{display:block;font-family:var(--mono);font-size:8.6px;margin-bottom:1px;}
+.kj{display:grid;grid-template-columns:42px 1fr;gap:0 8px;padding:8px 0;border-bottom:1px solid var(--rule);}
+.kj:last-of-type{border-bottom:0;}
+.kj .id{font-family:var(--mono);font-weight:800;font-size:11px;padding-top:1px;}
+.kj .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 3px;}
+.kj h4{font-family:var(--sans);font-size:11.8px;font-weight:700;margin:0;line-height:1.3;}
+.kj .tags{font-size:8.8px;color:var(--muted);white-space:nowrap;}
+.kj p{margin:0 0 3px;font-size:10.5px;line-height:1.46;}
+.kj .gap{color:var(--muted);}
+.kj .gap b{color:var(--ink);font-weight:600;}
+table{width:100%;border-collapse:collapse;font-size:9.6px;line-height:1.36;}
+.audit{font-size:8.9px;line-height:1.33;}
+th{font-family:var(--mono);font-size:8.2px;font-weight:700;text-align:left;padding:4px 5px;border-bottom:1.5px solid var(--ink);vertical-align:bottom;}
+td{padding:4px 5px;vertical-align:top;border-bottom:1px solid var(--rule);}
+.audit td{padding:3px 5px;}
+tbody tr:nth-child(even) td{background:var(--shade);}
+td.n,.act td:first-child,.mit td:first-child,.pir td:first-child{font-family:var(--mono);font-size:8.2px;white-space:nowrap;}
+.act td:first-child,.mit td:first-child,.pir td:first-child{font-weight:700;}
+td.v{white-space:nowrap;}
+.reg col.c-n{width:20px;}.reg col.c-cl{width:50%;}.reg col.c-v{width:84px;}
+.act col.c-id{width:30px;}.act col.c-ow{width:76px;}.act col.c-hz{width:62px;}.act col.c-ck{width:110px;}
+.atk col.c-e{width:29%;}.atk col.c-r{width:66px;}
+.mit col.c-id{width:28px;}.mit col.c-t{width:62px;}.mit col.c-s{width:76px;}.mit col.c-x{width:38%;}
+.pir col.c-id{width:30px;}.pir col.c-kj{width:64px;}
+.prec col.c-d{width:92px;}.prec col.c-c{width:34%;}
+figure{margin:0 0 6px;}
+figcaption{font-size:9px;color:var(--muted);line-height:1.35;margin-top:3px;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+svg text{font-family:var(--sans);fill:var(--ink);}
+svg .m{font-family:var(--mono);}
+svg .b{font-weight:700;}
+svg .mu{fill:var(--muted);}
+svg .wt{fill:#FFFFFF;}
+.phase{font-family:var(--mono);font-size:11.2px;font-weight:700;margin:12px 0 2px;padding:4px 0 3px;border-bottom:1px solid var(--ink);display:flex;gap:8px;align-items:baseline;}
+.phase .pt{font-weight:400;color:var(--muted);font-size:8.6px;}
+.q{display:grid;grid-template-columns:112px 1fr;gap:0 14px;padding:11px 0 12px;border-bottom:1px solid var(--rule);}
+.q:last-child{border-bottom:0;}
+.qmeta{font-family:var(--mono);font-size:8.8px;color:var(--muted);line-height:1.4;}
+.qmeta .qt{display:block;font-size:16px;font-weight:800;color:var(--ink);}
+.q blockquote{margin:0 0 6px;font-size:15px;line-height:1.32;font-style:italic;font-weight:500;padding-left:9px;border-left:3px solid var(--ink);}
+.q p{margin:0;font-size:11px;line-height:1.5;}
+.src{font-size:8.7px;line-height:1.4;color:var(--muted);}
+.src b{color:var(--ink);font-weight:600;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.watch col.c-s{width:38%;}.watch col.c-w{width:24%;}
+.tri col.c-p{width:46%;}.tri col.c-y{width:74px;}
+.callout{border:1px solid var(--ink);border-left:6px solid var(--ink);background:var(--box);padding:9px 12px;margin-top:4px;}
+.callout h3{font-family:var(--mono);font-size:10.6px;font-weight:700;margin:0 0 4px;}
+.callout p{font-size:10.4px;line-height:1.48;margin:0 0 4px;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:0;}
+@media print{
+  :root{padding:0;}
+  body{background:#FFFFFF;}
+  .viewer{display:block;padding:0;gap:0;overflow:visible;}
+  .page{zoom:.92;margin:49px auto 0;box-shadow:none;break-after:page;page-break-after:always;}
+  .page:last-child{break-after:auto;page-break-after:auto;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<main class="viewer">
+
+<!-- ==================== PAGE 1: COVER ==================== -->
+<article class="page" aria-label="Page 1 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 1 of 8</span></header>
+  <p class="kicker">CTI Report</p>
+  <h1>Ghost in the Host Agent</h1>
+  <p class="standfirst">How a crashing agent on Azure’s storage servers took virtual machines, databases and apps offline in dozens of regions for eleven hours, told through Microsoft’s own status updates.</p>
+  <dl class="meta">
+    <div><dt>Author</dt><dd>Douglas Mun with AI assistance</dd></div>
+    <div><dt>Issued</dt><dd>14 Dec 2026</dd></div>
+    <div><dt>Version</dt><dd>1.0</dd></div>
+    <div><dt>Information cut-off</dt><dd>06:30 UTC 14 Dec (14:30 SGT)</dd></div>
+    <div><dt>Marking</dt><dd>TLP:CLEAR</dd></div>
+  </dl>
+
+  <div class="verdict">
+    <div class="vq">Was it a cyberattack?</div>
+    <div class="va">No evidence of one.</div>
+    <div class="vt">Microsoft says its initial analysis found no evidence of a cybersecurity event. New failures levelled off when Microsoft paused its own deployments, the fix restarted Microsoft’s own software, and Microsoft later said it had stopped the internal activity that triggered the failures. We judge a malicious cause <b>very unlikely</b>, with Moderate confidence (KJ-4; evidence on page 3).</div>
+  </div>
+
+  <div class="stats">
+    <div><span class="n">11 h 10 min</span><span class="l">of impact, 17:20 to 04:30 UTC, per Microsoft’s incident history</span></div>
+    <div><span class="n">2 h 51 min</span><span class="l">from first impact to a validated fix; applying it took 8 h 19 min more</span></div>
+    <div><span class="n">35–37</span><span class="l">regions on six continents, by trackers’ count; Microsoft has given no list</span></div>
+    <div><span class="n">268–293</span><span class="l">IndiGo flights cancelled on 14 Dec, about 12% of its schedule</span></div>
+  </div>
+
+  <div class="front">
+    <div class="box">
+      <h3>Disclaimer</h3>
+      <p>Preliminary. Microsoft has published no root cause. Its preliminary post-incident review (PIR) is due within 72 hours of mitigation, about 04:30 UTC 17 Dec (12:30 SGT). We read Microsoft’s closing incident-history entry at source, as excerpts; its live status-page updates we read only as relayed by the press, so their wording and times are graded Reported. Drafted with AI assistance; not independently reviewed. Times are UTC, with Singapore time (SGT) in brackets.</p>
+    </div>
+    <div class="box">
+      <h3>What Microsoft has not said</h3>
+      <ul>
+        <li>What change or activity triggered the failures, or which channel carried it.</li>
+        <li>Which regions were hit. Trackers count 35–37; Microsoft publishes no list.</li>
+        <li>Whether Southeast Asia (Singapore) was among them.</li>
+        <li>How many servers, VMs or customers were affected. Its percentages have no totals.</li>
+        <li>What limited its recovery tooling, permissions and process.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Keys</h3>
+      <div class="keyrow"><span class="lab">Confidence in a judgement</span><span class="chip k-h">High</span><span class="chip k-m">Moderate</span><span class="chip k-l">Low</span></div>
+      <div class="keyrow"><span class="lab">Status of a claim (page 8)</span><span class="chip c-ok">Confirmed</span><span class="chip c-obs">Observed</span><span class="chip c-rep">Reported</span><span class="chip c-unc">Unconfirmed</span></div>
+      <div class="keyrow"><span class="lab">Attack indicator (page 3)</span><span class="chip a-no">Not seen</span><span class="chip a-open">Open</span></div>
+      <p class="keynote">Confirmed: in Microsoft’s or an affected party’s own record. Observed: seen by us. Reported: press relay only. Unconfirmed: no primary source. Likelihood follows ICD 203: very unlikely 5–20%, unlikely 20–45%, likely 55–80%, very likely 80–95%.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Microsoft found the fix in under three hours and needed eight more to apply it</h2>
+    <p class="lead">From 17:20 UTC on 13 December (01:20 SGT, 14 December), the agent that manages Azure Storage servers began crashing or failing to start on a subset of storage clusters in many regions. Servers without a working agent stopped serving storage, and the virtual machines, databases, Key Vault vaults and apps built on them failed too. Microsoft suspected the agent at 19:15, paused deployments at 19:20 and at 20:11 validated a fix that clears the agent’s state and restarts it without a reboot. Applying it took until 04:30 UTC (12:30 SGT): tooling and permissions slowed automation, and the last 2.2% of storage nodes took four more hours. Microsoft suspects a recent software or configuration change and says it found no evidence of a cybersecurity event.</p>
+  </section>
+
+  <section>
+    <div class="ws">
+      <div><b>What</b>The Host Agent (RDAgent) on Azure Storage servers terminated or failed to start, with signs of memory corruption, so servers could not serve storage requests. Tracking ID YG6T-SK8.</div>
+      <div><b>When</b>17:20 UTC 13 Dec (01:20 SGT 14 Dec) to 04:30 UTC (12:30 SGT) 14 Dec, per Microsoft’s history entry. The live status page gave 18:00, then 17:30.</div>
+      <div><b>Who</b>Users of affected storage and of 15 services built on it, from VMs and SQL Database to Key Vault and Azure Backup. Downstream: IndiGo; Snowflake, MongoDB, Elastic and PowerSchool warned customers of Azure-related problems.</div>
+      <div><b>Where</b>Trackers count 35–37 regions on six continents; The Register saw every Azure location except China affected. Korea Central and Korea South reported by local press. Singapore not confirmed. Constituent reports to the CERT: <span class="placeholder">[N]</span>.</div>
+      <div><b>Why</b>Not established. Microsoft suspects a recent software or configuration change and later said it had stopped “the activity triggering the failures” (KJ-1, KJ-2).</div>
+      <div><b>Scale</b>Microsoft reports progress as percentages of affected units, with no totals. A Microsoft spokesperson told The Register customer data is not at risk.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where our four judgements sit on the likelihood scale</h2>
+    <figure>
+      <svg viewBox="0 0 706 112" role="img" aria-label="ICD 203 likelihood scale showing KJ-4 at very unlikely, KJ-2 at likely, and KJ-1 and KJ-3 at very likely">
+        <rect x="27" y="70" width="26" height="14" fill="#D8DCD4"/>
+        <rect x="53" y="70" width="100" height="14" fill="#E6E9E2"/>
+        <rect x="153" y="70" width="167" height="14" fill="#D8DCD4"/>
+        <rect x="320" y="70" width="66" height="14" fill="#E6E9E2"/>
+        <rect x="386" y="70" width="167" height="14" fill="#D8DCD4"/>
+        <rect x="553" y="70" width="100" height="14" fill="#E6E9E2"/>
+        <rect x="653" y="70" width="26" height="14" fill="#D8DCD4"/>
+        <text x="103" y="100" text-anchor="middle" class="m mu" font-size="8">very unlikely</text>
+        <text x="236" y="100" text-anchor="middle" class="m mu" font-size="8">unlikely</text>
+        <text x="353" y="100" text-anchor="middle" class="m mu" font-size="8">even</text>
+        <text x="470" y="100" text-anchor="middle" class="m mu" font-size="8">likely</text>
+        <text x="603" y="100" text-anchor="middle" class="m mu" font-size="8">very likely</text>
+        <text x="40" y="100" text-anchor="middle" class="m mu" font-size="6.5">remote</text>
+        <text x="666" y="100" text-anchor="middle" class="m mu" font-size="6.5">certain</text>
+        <text x="27" y="110" text-anchor="middle" class="m mu" font-size="6.5">0%</text>
+        <text x="679" y="110" text-anchor="middle" class="m mu" font-size="6.5">100%</text>
+        <line x1="103" y1="16" x2="103" y2="84" stroke="#1C2326" stroke-width="1.2"/>
+        <circle cx="103" cy="46" r="12" fill="#B8530A"/><text x="103" y="49" text-anchor="middle" class="m b wt" font-size="7.5">KJ-4</text>
+        <text x="103" y="11" text-anchor="middle" font-size="8.4">Cyberattack</text>
+        <line x1="470" y1="30" x2="470" y2="84" stroke="#1C2326" stroke-width="1.2"/>
+        <circle cx="470" cy="46" r="12" fill="#CDBA62"/><text x="470" y="49" text-anchor="middle" class="m b" font-size="7.5">KJ-2</text>
+        <text x="470" y="25" text-anchor="middle" font-size="8.4">Trigger ran outside the paused pipeline</text>
+        <line x1="582" y1="16" x2="582" y2="84" stroke="#1C2326" stroke-width="1.2"/>
+        <circle cx="582" cy="46" r="12" fill="#B8530A"/><text x="582" y="49" text-anchor="middle" class="m b wt" font-size="7.5">KJ-1</text>
+        <text x="582" y="11" text-anchor="middle" font-size="8.4">A Microsoft change set it off</text>
+        <line x1="630" y1="30" x2="630" y2="84" stroke="#1C2326" stroke-width="1.2"/>
+        <circle cx="630" cy="46" r="12" fill="#1F7A46"/><text x="630" y="49" text-anchor="middle" class="m b wt" font-size="7.5">KJ-3</text>
+        <text x="640" y="25" text-anchor="middle" font-size="8.4">Recovery set the length</text>
+      </svg>
+      <figcaption>Where each judgement sits on the ICD 203 likelihood scale. Marker colour shows confidence: green High, orange Moderate, yellow Low.</figcaption>
+    </figure>
+  </section>
+</article>
+
+<!-- ==================== PAGE 2: KEY JUDGEMENTS ==================== -->
+<article class="page" aria-label="Page 2 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 2 of 8</span></header>
+
+  <section>
+    <h2>Four judgements, all provisional until Microsoft’s post-incident review</h2>
+
+    <div class="kj">
+      <div class="id">KJ-1</div>
+      <div>
+        <div class="hd"><h4>A change Microsoft made set off the failures; neither hardware nor load fits the pattern.</h4><span class="tags">Very likely <span class="chip k-m">Moderate</span></span></div>
+        <p>Microsoft believes the failures “may be associated with a recent software or configuration change”. Pausing standard deployments at 19:20 levelled off new server failures, and at 02:40 Microsoft said it had identified and stopped the activity triggering them. A power, hardware or capacity fault does not begin on a subset of clusters in dozens of regions at once, and it does not respond to a deployment freeze. Confidence is Moderate: Microsoft is the only primary source and has not named the change. Rests on register items 6, 7 and 9.</p>
+        <p class="gap"><b>Gap:</b> a PIR tracing the corruption to a latent defect fired by date, data or load, with no change involved, would lower this to likely (Q-1).</p>
+      </div>
+    </div>
+
+    <div class="kj">
+      <div class="id">KJ-2</div>
+      <div>
+        <div class="hd"><h4>The triggering activity probably ran outside the standard deployment pipeline that Microsoft paused.</h4><span class="tags">Likely <span class="chip k-l">Low</span></span></div>
+        <p>Microsoft paused “standard deployments” at 19:20 but said it had stopped “the activity triggering the failures” only at 02:40, more than seven hours later. That gap fits a second channel, such as a configuration or data push or a fleet operation acting on the agent, that kept running after the pause. A trigger that reached 35–37 regions within hours also fits a channel faster than region-by-region rollout. Confidence is Low: the judgement rests on the wording and timing of two statements, and “levelled off” may mean new failures stopped or only stopped accelerating. Rests on register items 7 and 9.</p>
+        <p class="gap"><b>Gap:</b> the PIR must say what the activity was, which channel carried it and whether it passed safe-deployment rings (Q-1, Q-2).</p>
+      </div>
+    </div>
+
+    <div class="kj">
+      <div class="id">KJ-3</div>
+      <div>
+        <div class="hd"><h4>Recovery, not diagnosis, set the outage’s length.</h4><span class="tags">Very likely <span class="chip k-h">High</span></span></div>
+        <p>Microsoft named a suspected mechanism 1 h 55 min after impact began and validated a recovery procedure 56 minutes later. Applying it took over eight hours. At 20:11 only 7% of affected storage scale units were mitigated, and Microsoft says tooling and permissions delayed automation. By 00:28, 97.8% of affected storage nodes were back; the last 2.2% took four more hours because of “a limitation in the recovery process”. VMs and databases lagged storage, since each had to restart on top of it. Confidence is High because every figure is Microsoft’s own. Rests on register items 8, 10 and 11.</p>
+        <p class="gap"><b>Gap:</b> Microsoft has not said what the tooling, permission or process limits were (Q-4).</p>
+      </div>
+    </div>
+
+    <div class="kj">
+      <div class="id">KJ-4</div>
+      <div>
+        <div class="hd"><h4>A cyberattack is very unlikely.</h4><span class="tags">Very unlikely <span class="chip k-m">Moderate</span></span></div>
+        <p>Microsoft’s “initial analysis has found no evidence of a cybersecurity event”. New failures levelled off when Microsoft froze its own deployments, Microsoft says it later stopped the internal activity triggering them, and the fix cleared the agent’s state and restarted it. We found no claim of responsibility in coverage searched on 14 December. Confidence is Moderate: memory corruption in a privileged agent is also what exploitation produces, the analysis is “initial”, and Microsoft is the only primary source. Rests on register items 4, 5 and 20.</p>
+        <p class="gap"><b>Gap:</b> an MSRC advisory, or a PIR naming malicious input or access, would reverse this judgement (Q-3, Q-5).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Treat it as an availability incident, then close the security gaps it left</h2>
+    <table class="act">
+      <colgroup><col class="c-id"><col><col class="c-ow"><col class="c-hz"><col class="c-ck"></colgroup>
+      <thead><tr><th>ID</th><th>Action</th><th>Owner</th><th>Horizon</th><th>Check</th></tr></thead>
+      <tbody>
+        <tr><td>A-1</td><td>Pull YG6T-SK8 from Azure Service Health for every subscription and list the resources it touched. The public status page names no regions.</td><td>Cloud admins</td><td>Now</td><td>Resource list per subscription</td></tr>
+        <tr><td>A-2</td><td>Check log pipelines for gaps from 17:20 UTC 13 Dec to 04:30 UTC 14 Dec (01:20–12:30 SGT). Storage, Event Hubs and Data Explorer, common log destinations, are on Microsoft’s affected list. Compare SIEM ingestion with the same window last week.</td><td>SOC</td><td>72 h</td><td>Gaps logged; detections re-run</td></tr>
+        <tr><td>A-3</td><td>Review emergency changes made to keep services up: secrets copied out of Key Vault into settings or code, network rules opened, access exceptions granted.</td><td>Security, change</td><td>7 days</td><td>Each reverted or approved</td></tr>
+        <tr><td>A-4</td><td>For storage accounts failed over to their secondary, check Last Sync Time for lost writes and re-enable geo-redundancy; Microsoft Learn says an unplanned failover leaves the account locally redundant.</td><td>Storage owners</td><td>7 days</td><td>Replication re-enabled</td></tr>
+        <tr><td>A-5</td><td>Re-run Azure Backup jobs that failed in the window and confirm restore points exist for it.</td><td>Backup admins</td><td>72 h</td><td>Jobs succeeded</td></tr>
+        <tr><td>A-6</td><td>Route Azure Service Health alerts (aka.ms/ash-alerts) to on-call staff, as Microsoft advises in its incident record.</td><td>Cloud admins</td><td>30 days</td><td>Test alert received</td></tr>
+        <tr><td>A-7</td><td>Warn users about lures riding on the outage: fake SLA-credit or “restore your storage” emails, and refund or rebooking scams aimed at IndiGo passengers.</td><td>CERT comms</td><td>7 days</td><td>Lure reports triaged</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Reading the next Azure outage from its symptoms</h2>
+    <table class="tri">
+      <colgroup><col class="c-p"><col><col class="c-y"></colgroup>
+      <thead><tr><th>What users report (our heuristic)</th><th>Where the fault most likely sits</th><th>This outage</th></tr></thead>
+      <tbody>
+        <tr><td>VMs, databases, Key Vault and backups fail at once; sign-in works</td><td>Storage, or the host layer beneath it</td><td><span class="chip c-ok">Match</span></td></tr>
+        <tr><td>Sign-in, tokens and managed identities fail across services</td><td>Entra ID or the managed-identity service</td><td><span class="chip c-unc">No</span></td></tr>
+        <tr><td>Portals and web front ends unreachable; back ends healthy</td><td>The edge: Azure Front Door or CDN</td><td><span class="chip c-unc">No</span></td></tr>
+        <tr><td>Everything fails, but in one region only</td><td>Datacentre power or network, as in West US on 7 Feb 2026</td><td><span class="chip c-unc">No</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</article>
+
+<!-- ==================== PAGE 3: ATTACK + ARCHITECTURE ==================== -->
+<article class="page" aria-label="Page 3 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 3 of 8</span></header>
+
+  <section>
+    <h2>Was it a cyberattack? Microsoft finds no evidence, and seven of eight attack signatures are absent</h2>
+    <table class="atk">
+      <colgroup><col class="c-e"><col><col class="c-r"></colgroup>
+      <thead><tr><th>If it were an attack, we would expect</th><th>What Microsoft and others reported</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>A traffic flood (DDoS)</td><td>Nothing in Microsoft’s record mentions traffic. Servers failed because the agent on them crashed.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>Memory corruption in privileged software</td><td>Microsoft reports “indications of memory corruption within the Host Agent”. Exploitation produces the same symptom, so this row stays open.</td><td><span class="chip a-open">Open</span></td></tr>
+        <tr><td>Failures that ignore the defender’s own changes</td><td>New failures levelled off when Microsoft paused its deployments (19:20), and Microsoft says it stopped the triggering activity at 02:40. An attacker does not stand down for a deployment freeze.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>Fixes aimed at an adversary: credential resets, blocking, forensics</td><td>The fix cleared the agent’s state, restarted it and reset server health. No indicators were issued.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>Chosen targets: tenants, sectors or countries</td><td>A “subset” of storage across 35–37 regions; every Azure location except China, which runs as a separate cloud.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>Data taken or exposed</td><td>A Microsoft spokesperson told The Register customer data is not at risk.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>A credible claim of responsibility</td><td>None found in coverage searched on 14 Dec for claims and DDoS boasts. Hacktivist groups claimed earlier Azure outages in 2023 and 2024.</td><td><span class="chip a-no">Not seen</span></td></tr>
+        <tr><td>A security advisory or CVE tied to the incident</td><td>None found in coverage up to our cut-off.</td><td><span class="chip a-no">Not seen</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:6px">Memory corruption is why people ask. It is also an ordinary way for buggy code to fail, especially code parsing a configuration or input it was not written for. The timing favours the ordinary reading: corruption appeared on many servers at once, slowed when Microsoft paused its own changes and did not return after an internal activity was stopped. <b>Constituents should not attribute this outage or repeat claims about it</b> unless Microsoft’s review says otherwise.</p>
+  </section>
+
+  <section>
+    <h2>Where it broke: the agent on each storage server, which every server shares</h2>
+    <figure>
+      <svg viewBox="0 0 706 486" role="img" aria-label="Architecture diagram: a suspected change reaches the Host Agent on storage servers via Azure's management layer; crashed agents leave servers unhealthy, the storage stamp loses capacity, and services built on storage fail">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C2326"/></marker>
+          <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8322D"/></marker>
+          <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8530A"/></marker>
+        </defs>
+        <text x="0" y="12" class="m b" font-size="8.6">Control</text>
+        <text x="152" y="12" class="m b" font-size="8.6">One storage stamp (of many, in many regions)</text>
+        <text x="528" y="12" class="m b" font-size="8.6">Built on storage</text>
+        <!-- trigger -->
+        <rect x="0" y="22" width="134" height="104" fill="#F6E5D6" stroke="#B8530A" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="8" y="38" class="b" font-size="8.8">Change or activity</text>
+        <text x="8" y="52" font-size="8">“Recent software or</text>
+        <text x="8" y="63" font-size="8">configuration change”</text>
+        <text x="8" y="74" font-size="8">(suspected, unnamed)</text>
+        <text x="8" y="90" class="m" font-size="7.4" fill="#B8530A">19:20 deployments paused</text>
+        <text x="8" y="101" class="m" font-size="7.4" fill="#B8530A">02:40 activity stopped</text>
+        <text x="8" y="117" class="m" font-size="7" fill="#B8530A">KJ-1, KJ-2</text>
+        <line x1="67" y1="126" x2="67" y2="142" stroke="#B8530A" stroke-width="1.4" marker-end="url(#arO)"/>
+        <!-- fabric -->
+        <rect x="0" y="144" width="134" height="86" fill="#E3E8E8" stroke="#56615F"/>
+        <text x="8" y="160" class="b" font-size="8.8">Fabric management</text>
+        <text x="8" y="174" font-size="8">Azure’s control layer. It</text>
+        <text x="8" y="185" font-size="8">instructs each server’s</text>
+        <text x="8" y="196" font-size="8">host agent and checks</text>
+        <text x="8" y="207" font-size="8">that machines respond</text>
+        <text x="8" y="222" class="m mu" font-size="7">Microsoft Learn (classic)</text>
+        <path d="M134,187 L148,187" stroke="#1C2326" stroke-width="1.4" marker-end="url(#ar)"/>
+        <path d="M134,74 C142,74 142,240 148,240" fill="none" stroke="#B8530A" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arO)"/>
+        <!-- stamp -->
+        <rect x="150" y="22" width="356" height="318" fill="#F4F5F0" stroke="#A8322D" stroke-width="2"/>
+        <rect x="160" y="32" width="336" height="22" fill="#EEF0EA" stroke="#C3C9C3"/>
+        <text x="168" y="46" font-size="8.2"><tspan class="b">Front-end layer</tspan> receives requests</text>
+        <rect x="160" y="58" width="336" height="22" fill="#EEF0EA" stroke="#C3C9C3"/>
+        <text x="168" y="72" font-size="8.2"><tspan class="b">Partition layer</tspan> organises data</text>
+        <rect x="160" y="84" width="336" height="22" fill="#EEF0EA" stroke="#C3C9C3"/>
+        <text x="168" y="98" font-size="8.2"><tspan class="b">Stream layer</tspan> writes to disk</text>
+        <text x="488" y="72" text-anchor="end" class="m mu" font-size="7">layers per Microsoft’s 2011 design paper</text>
+        <text x="160" y="124" class="b" font-size="8.4">Storage servers, each running a Host Agent (RDAgent)</text>
+        <g id="srv">
+          <rect x="160" y="132" width="44" height="50" fill="#BFC8C9"/><rect x="164" y="166" width="36" height="12" fill="#56615F"/>
+          <rect x="210" y="132" width="44" height="50" fill="#BFC8C9"/><rect x="214" y="166" width="36" height="12" fill="#56615F"/>
+          <rect x="260" y="132" width="44" height="50" fill="#BFC8C9"/><rect x="264" y="166" width="36" height="12" fill="#56615F"/>
+          <rect x="310" y="132" width="44" height="50" fill="#BFC8C9"/><rect x="314" y="166" width="36" height="12" fill="#56615F"/>
+          <rect x="360" y="132" width="44" height="50" fill="#BFC8C9"/><rect x="364" y="166" width="36" height="12" fill="#56615F"/>
+          <rect x="410" y="132" width="44" height="50" fill="#1C2326"/><rect x="414" y="166" width="36" height="12" fill="#1F7A46"/>
+          <rect x="460" y="132" width="36" height="50" fill="#1C2326"/><rect x="463" y="166" width="30" height="12" fill="#1F7A46"/>
+        </g>
+        <g class="m" font-size="6.4" text-anchor="middle">
+          <text x="182" y="175" class="wt">agent</text><text x="232" y="175" class="wt">agent</text><text x="282" y="175" class="wt">agent</text>
+          <text x="332" y="175" class="wt">agent</text><text x="382" y="175" class="wt">agent</text><text x="432" y="175" class="wt">agent</text><text x="478" y="175" class="wt">agent</text>
+        </g>
+        <g stroke="#A8322D" stroke-width="1.8">
+          <line x1="166" y1="138" x2="198" y2="160"/><line x1="198" y1="138" x2="166" y2="160"/>
+          <line x1="216" y1="138" x2="248" y2="160"/><line x1="248" y1="138" x2="216" y2="160"/>
+          <line x1="266" y1="138" x2="298" y2="160"/><line x1="298" y1="138" x2="266" y2="160"/>
+          <line x1="316" y1="138" x2="348" y2="160"/><line x1="348" y1="138" x2="316" y2="160"/>
+          <line x1="366" y1="138" x2="398" y2="160"/><line x1="398" y1="138" x2="366" y2="160"/>
+        </g>
+        <rect x="160" y="194" width="244" height="52" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+        <text x="168" y="209" class="b" font-size="8.4">Agent terminates or fails to start</text>
+        <text x="168" y="222" font-size="8">“Indications of memory corruption”</text>
+        <text x="168" y="235" font-size="8">Server unhealthy: cannot serve storage</text>
+        <rect x="410" y="194" width="86" height="52" fill="#DCEBE0" stroke="#1F7A46" stroke-width="1.2"/>
+        <text x="418" y="209" class="b" font-size="8.2">Some servers</text>
+        <text x="418" y="222" font-size="8">unaffected; “a</text>
+        <text x="418" y="235" font-size="8">subset” failed</text>
+        <text x="160" y="262" class="m mu" font-size="7.4">Same agent, same change on every server: redundancy did not help.</text>
+        <rect x="160" y="272" width="336" height="58" fill="#DCEBE0" stroke="#1F7A46" stroke-width="1.4"/>
+        <text x="168" y="287" class="b" font-size="8.6">Recovery, validated 20:11 UTC</text>
+        <text x="168" y="301" font-size="8.2">Clear the agent’s internal state → restart the agent → reset server health,</text>
+        <text x="168" y="313" font-size="8.2">no reboot. Manual and scripted; tooling and permissions slowed automation.</text>
+        <text x="168" y="325" class="m" font-size="7" fill="#1F7A46">97.8% of affected nodes by 00:28 · remainder by 04:30 · KJ-3</text>
+        <!-- arrow to dependents -->
+        <line x1="506" y1="180" x2="524" y2="180" stroke="#A8322D" stroke-width="1.6" marker-end="url(#arR)"/>
+        <!-- dependents -->
+        <g font-size="8">
+          <rect x="528" y="22" width="178" height="52" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+          <text x="536" y="37" class="b" font-size="8.6">Disks</text>
+          <text x="536" y="50">Virtual Machines,</text><text x="536" y="62">VM Scale Sets</text>
+          <rect x="528" y="80" width="178" height="52" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+          <text x="536" y="95" class="b" font-size="8.6">Databases</text>
+          <text x="536" y="108">SQL Database, Cosmos DB,</text><text x="536" y="120">PostgreSQL, MySQL</text>
+          <rect x="528" y="138" width="178" height="40" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+          <text x="536" y="153" class="b" font-size="8.6">Secrets</text>
+          <text x="536" y="166">Key Vault</text>
+          <rect x="528" y="184" width="178" height="52" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+          <text x="536" y="199" class="b" font-size="8.6">Messaging and logs</text>
+          <text x="536" y="212">Event Hubs, Service Bus,</text><text x="536" y="224">Data Explorer</text>
+          <rect x="528" y="242" width="178" height="64" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.2"/>
+          <text x="536" y="257" class="b" font-size="8.6">Apps and tooling</text>
+          <text x="536" y="270">Web Apps, Logic Apps,</text><text x="536" y="282">Container Registry, Backup,</text><text x="536" y="294">Databricks</text>
+          <text x="528" y="320" class="m mu" font-size="7">15 services named on the status page</text>
+          <text x="528" y="331" class="m mu" font-size="7">and in relays of it (register item 13)</text>
+        </g>
+        <!-- bottom row -->
+        <line x1="617" y1="336" x2="617" y2="356" stroke="#A8322D" stroke-width="1.4" marker-end="url(#arR)"/>
+        <rect x="0" y="358" width="226" height="80" fill="#E3E8E8" stroke="#56615F"/>
+        <text x="8" y="374" class="b" font-size="8.8">Paired secondary regions</text>
+        <text x="8" y="389" font-size="8.2">Also affected, Microsoft warned. Geo-</text>
+        <text x="8" y="401" font-size="8.2">replication is asynchronous, so an unplanned</text>
+        <text x="8" y="413" font-size="8.2">failover can lose recent writes and leaves the</text>
+        <text x="8" y="425" font-size="8.2">account locally redundant (A-4).</text>
+        <rect x="238" y="358" width="214" height="80" fill="#EEF0EA" stroke="#56615F"/>
+        <text x="246" y="374" class="b" font-size="8.8">Where</text>
+        <text x="246" y="389" font-size="8.2">35–37 regions on six continents by</text>
+        <text x="246" y="401" font-size="8.2">trackers’ count; every location except</text>
+        <text x="246" y="413" font-size="8.2">China (The Register). No Microsoft list;</text>
+        <text x="246" y="425" font-size="8.2">Singapore not confirmed (A-1).</text>
+        <rect x="464" y="358" width="242" height="80" fill="#F6E5D6" stroke="#B8530A" stroke-width="1.4"/>
+        <text x="472" y="374" class="b" font-size="8.8">Downstream customers</text>
+        <text x="472" y="389" font-size="8.2">IndiGo, working with its reservation-system</text>
+        <text x="472" y="401" font-size="8.2">provider, cancelled 268–293 flights.</text>
+        <text x="472" y="413" font-size="8.2">Snowflake, MongoDB, Elastic and PowerSchool</text>
+        <text x="472" y="425" font-size="8.2">warned customers of Azure-related problems.</text>
+        <text x="0" y="458" class="m mu" font-size="7.4">The agent’s role is from Microsoft’s status text; the fabric box draws on Microsoft Learn’s description of the classic</text>
+        <text x="0" y="470" class="m mu" font-size="7.4">model, which may differ in today’s platform. Server counts are illustrative: Microsoft has published none.</text>
+      </svg>
+      <figcaption>Solid outlines: stated by Microsoft. Dashed outline: suspected by Microsoft, unnamed. Red: failed. Green: recovered or unaffected.</figcaption>
+    </figure>
+  </section>
+</article>
+
+<!-- ==================== PAGE 4: FAILURE CHAIN ==================== -->
+<article class="page" aria-label="Page 4 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 4 of 8</span></header>
+
+  <section>
+    <h2>How it spread: one fault, copied onto every server that ran the agent</h2>
+    <p>Unlike November’s Microsoft 365 outage, this one had no feedback loop. The same defect fired on many servers at once, and each failed server took its storage, then the services on that storage, with it. The figure maps Microsoft’s eight recovery measures onto the stage each one attacked.</p>
+    <figure>
+      <svg viewBox="0 0 706 272" role="img" aria-label="Failure chain: trigger, agent crash, unhealthy server, storage unavailable, dependent services fail; recovery markers R1 to R8 over each stage">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C2326"/></marker>
+        </defs>
+        <g class="m b" font-size="7.4" text-anchor="middle">
+          <circle cx="48" cy="20" r="13" fill="#1F7A46"/><text x="48" y="23" class="wt">R1</text>
+          <circle cx="76" cy="20" r="13" fill="#1F7A46"/><text x="76" y="23" class="wt">R6</text>
+          <circle cx="174" cy="20" r="13" fill="#1C2326"/><text x="174" y="23" class="wt">R2</text>
+          <circle cx="202" cy="20" r="13" fill="#1C2326"/><text x="202" y="23" class="wt">R3</text>
+          <circle cx="314" cy="20" r="13" fill="#1C2326"/><text x="314" y="23" class="wt">R4</text>
+          <circle cx="342" cy="20" r="13" fill="#1C2326"/><text x="342" y="23" class="wt">R7</text>
+          <circle cx="496" cy="20" r="13" fill="#1C2326"/><text x="496" y="23" class="wt">R8</text>
+          <circle cx="644" cy="20" r="13" fill="#56615F"/><text x="644" y="23" class="wt">R5</text>
+        </g>
+        <g stroke="#56615F" stroke-dasharray="2 2">
+          <line x1="62" y1="33" x2="62" y2="50"/><line x1="188" y1="33" x2="188" y2="50"/><line x1="328" y1="33" x2="328" y2="50"/>
+          <line x1="496" y1="33" x2="496" y2="50"/><line x1="644" y1="33" x2="644" y2="50"/>
+        </g>
+        <rect x="0" y="52" width="124" height="100" fill="#F6E5D6" stroke="#B8530A" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="8" y="68" class="m b" font-size="8.4">1 Trigger</text>
+        <text x="8" y="84" font-size="8.4">A recent software or</text><text x="8" y="96" font-size="8.4">configuration change,</text>
+        <text x="8" y="108" font-size="8.4">or an activity acting</text><text x="8" y="120" font-size="8.4">on the agent</text>
+        <text x="8" y="142" class="m" font-size="7.2" fill="#B8530A">suspected (KJ-1, KJ-2)</text>
+
+        <rect x="145" y="52" width="124" height="100" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.6"/>
+        <text x="153" y="68" class="m b" font-size="8.4">2 Crash</text>
+        <text x="153" y="84" font-size="8.4">Host Agent memory</text><text x="153" y="96" font-size="8.4">corrupts; the agent</text>
+        <text x="153" y="108" font-size="8.4">terminates or will</text><text x="153" y="120" font-size="8.4">not start</text>
+        <text x="153" y="142" class="m" font-size="7.2" fill="#A8322D">confirmed</text>
+
+        <rect x="290" y="52" width="124" height="100" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.6"/>
+        <text x="298" y="68" class="m b" font-size="8.4">3 Unhealthy</text>
+        <text x="298" y="84" font-size="8.4">Without its agent,</text><text x="298" y="96" font-size="8.4">the server is marked</text>
+        <text x="298" y="108" font-size="8.4">unhealthy and stops</text><text x="298" y="120" font-size="8.4">serving storage</text>
+        <text x="298" y="142" class="m" font-size="7.2" fill="#A8322D">confirmed</text>
+
+        <rect x="435" y="52" width="124" height="100" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.6"/>
+        <text x="443" y="68" class="m b" font-size="8.4">4 Unavailable</text>
+        <text x="443" y="84" font-size="8.4">Storage resources in</text><text x="443" y="96" font-size="8.4">affected clusters fail:</text>
+        <text x="443" y="108" font-size="8.4">errors, latency,</text><text x="443" y="120" font-size="8.4">intermittent access</text>
+        <text x="443" y="142" class="m" font-size="7.2" fill="#A8322D">confirmed</text>
+
+        <rect x="580" y="52" width="126" height="100" fill="#F2DEDB" stroke="#A8322D" stroke-width="1.6"/>
+        <text x="588" y="68" class="m b" font-size="8.4">5 Cascade</text>
+        <text x="588" y="84" font-size="8.4">VMs lose disks;</text><text x="588" y="96" font-size="8.4">databases, Key Vault</text>
+        <text x="588" y="108" font-size="8.4">and apps fail; then</text><text x="588" y="120" font-size="8.4">customers like IndiGo</text>
+        <text x="588" y="142" class="m" font-size="7.2" fill="#A8322D">confirmed</text>
+
+        <g stroke="#1C2326" stroke-width="1.4" marker-end="url(#ar2)">
+          <line x1="124" y1="102" x2="143" y2="102"/><line x1="269" y1="102" x2="288" y2="102"/>
+          <line x1="414" y1="102" x2="433" y2="102"/><line x1="559" y1="102" x2="578" y2="102"/>
+        </g>
+        <path d="M0,172 L0,180 L124,180 L124,172" fill="none" stroke="#1F7A46" stroke-width="1.6"/>
+        <text x="0" y="196" class="m b" font-size="8.2" fill="#1F7A46">Halt the spread</text>
+        <text x="0" y="209" font-size="8.2">R1 pause (19:20)</text>
+        <text x="0" y="221" font-size="8.2">R6 stop activity (02:40)</text>
+        <path d="M145,172 L145,180 L559,180 L559,172" fill="none" stroke="#1C2326" stroke-width="1.6"/>
+        <text x="145" y="196" class="m b" font-size="8.2">Repair the servers: R2–R4, R7, R8 (20:11–04:30)</text>
+        <text x="145" y="209" font-size="8.2">A fix in hand at 20:11 needed until 04:30 to reach every server.</text>
+        <text x="145" y="221" font-size="8.2">Tooling, permissions and a process limit set the pace (KJ-3).</text>
+        <path d="M580,172 L580,180 L706,180 L706,172" fill="none" stroke="#56615F" stroke-width="1.6"/>
+        <text x="580" y="196" class="m b" font-size="8.2" fill="#56615F">Follows storage</text>
+        <text x="580" y="209" font-size="8.2">R5 VMs and databases</text>
+        <text x="580" y="221" font-size="8.2">restart on recovered</text>
+        <text x="580" y="233" font-size="8.2">storage (00:50–04:21)</text>
+        <text x="0" y="258" class="m mu" font-size="7.6">Stage 3 rests on Microsoft’s words “leaving servers unhealthy”; why an agent crash removes a server from service is open (Q-3).</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Microsoft slowed new failures within two hours and spent eight more repairing servers</h2>
+    <table class="mit">
+      <colgroup><col class="c-id"><col class="c-t"><col class="c-x"><col class="c-s"><col></colgroup>
+      <thead><tr><th>ID</th><th>UTC</th><th>Microsoft’s action</th><th>Stage</th><th>Reported effect</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>19:20</td><td>Paused standard deployments to stop the incident spreading</td><td>1 Trigger</td><td>Rate of new server failures levelled off</td></tr>
+        <tr><td>R2</td><td>20:11</td><td>Validated a recovery procedure on several servers; began manual and scripted rollout</td><td>2–3</td><td>7% of affected storage scale units mitigated; tooling and permissions delayed automation</td></tr>
+        <tr><td>R3</td><td>23:46</td><td>Expanded the procedure across affected storage infrastructure, in parallel</td><td>2–3</td><td>Dependent services began to recover</td></tr>
+        <tr><td>R4</td><td>00:28</td><td>Automated recovery continued</td><td>2–3</td><td>About 97.8% of affected storage nodes restored; a process limit still open</td></tr>
+        <tr><td>R5</td><td>00:50–01:31</td><td>VMs and data services restarted on recovered storage</td><td>5 Cascade</td><td>About 50%, then 80%, of impacted VMs back; SQL Database and MySQL improving</td></tr>
+        <tr><td>R6</td><td>02:40</td><td>Identified and stopped the activity triggering the failures</td><td>1 Trigger</td><td>PostgreSQL largely recovered; SQL Database and Cosmos DB improving</td></tr>
+        <tr><td>R7</td><td>04:21</td><td>Manual recovery of the remaining storage stamps</td><td>2–3</td><td>More than 99.99% of impacted VMs recovered</td></tr>
+        <tr><td>R8</td><td>04:30</td><td>Deployed the procedure to the remaining affected infrastructure</td><td>2–5</td><td>Mitigated; “broadly mitigated”, with residual impact possible</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:6px">R1–R4 and R8 come from Microsoft’s incident-history entry; R5–R7 from status-page updates relayed by the press (Reported). The order matters for KJ-2: Microsoft repaired servers for more than six hours before it said the trigger was stopped. That it could, and that it reported repaired servers “remained healthy”, suggests the pause at 19:20 had already cut off most new failures.</p>
+  </section>
+
+  <section class="callout">
+    <h3>The lesson for constituents’ own platforms: the agent you run everywhere is one failure domain</h3>
+    <p>Every affected server ran the same agent and took the same change, so redundancy across servers, zones and paired regions did little: a fault in the software that manages a fleet reaches every copy at once. In July 2024 a faulty CrowdStrike content update taught the same lesson from the endpoint side; IndiGo cancelled about 200 flights that day too, citing Microsoft Azure.</p>
+    <p>Ask platform owners two questions this week. If your management, monitoring or security agent crashes, does the host stop serving? Can you push a fix or rollback to every host at once, with break-glass access already approved and tested at that scale? A “yes” to the first and a “no” to the second describe how a fix found at 20:11 became a recovery finished at 04:30.</p>
+  </section>
+</article>
+
+<!-- ==================== PAGE 5: TIMELINE ==================== -->
+<article class="page" aria-label="Page 5 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 5 of 8</span></header>
+
+  <section>
+    <h2>Timeline of events: eleven hours from the first crashed agent to “broadly mitigated”</h2>
+    <figure>
+<svg viewBox="0 0 706 660" role="img" aria-label="Timeline from 17:00 UTC 13 December to 07:00 UTC 14 December showing the incident window, Microsoft's recorded actions, status updates, recovery percentages and downstream impact">
+<rect x="60.0" y="26" width="363.4" height="590" fill="#E6E9E2"/>
+<text x="241.7" y="40" text-anchor="middle" class="m mu" font-size="8.2">Singapore night, 01:00–09:00 SGT</text>
+<rect x="423.4" y="26" width="272.6" height="590" fill="#DCEBE0"/>
+<text x="559.7" y="40" text-anchor="middle" class="m" font-size="8.2" fill="#1F7A46">Singapore working day</text>
+<g stroke="#C3C9C3" stroke-width="0.8">
+<line x1="60.0" y1="22" x2="60.0" y2="616"/>
+<line x1="105.4" y1="22" x2="105.4" y2="616"/>
+<line x1="150.9" y1="22" x2="150.9" y2="616"/>
+<line x1="196.3" y1="22" x2="196.3" y2="616"/>
+<line x1="241.7" y1="22" x2="241.7" y2="616"/>
+<line x1="287.1" y1="22" x2="287.1" y2="616"/>
+<line x1="332.6" y1="22" x2="332.6" y2="616"/>
+<line x1="378.0" y1="22" x2="378.0" y2="616"/>
+<line x1="423.4" y1="22" x2="423.4" y2="616"/>
+<line x1="468.9" y1="22" x2="468.9" y2="616"/>
+<line x1="514.3" y1="22" x2="514.3" y2="616"/>
+<line x1="559.7" y1="22" x2="559.7" y2="616"/>
+<line x1="605.1" y1="22" x2="605.1" y2="616"/>
+<line x1="650.6" y1="22" x2="650.6" y2="616"/>
+<line x1="696.0" y1="22" x2="696.0" y2="616"/>
+</g>
+<g class="m" font-size="7.6" text-anchor="middle">
+<text x="60.0" y="16">17</text>
+<text x="105.4" y="16">18</text>
+<text x="150.9" y="16">19</text>
+<text x="196.3" y="16">20</text>
+<text x="241.7" y="16">21</text>
+<text x="287.1" y="16">22</text>
+<text x="332.6" y="16">23</text>
+<text x="378.0" y="16">00</text>
+<text x="423.4" y="16">01</text>
+<text x="468.9" y="16">02</text>
+<text x="514.3" y="16">03</text>
+<text x="559.7" y="16">04</text>
+<text x="605.1" y="16">05</text>
+<text x="650.6" y="16">06</text>
+<text x="696.0" y="16">07</text>
+</g><text x="0" y="16" class="m b" font-size="8">UTC</text>
+<g class="m mu" font-size="7.6" text-anchor="middle">
+<text x="60.0" y="630">01</text>
+<text x="105.4" y="630">02</text>
+<text x="150.9" y="630">03</text>
+<text x="196.3" y="630">04</text>
+<text x="241.7" y="630">05</text>
+<text x="287.1" y="630">06</text>
+<text x="332.6" y="630">07</text>
+<text x="378.0" y="630">08</text>
+<text x="423.4" y="630">09</text>
+<text x="468.9" y="630">10</text>
+<text x="514.3" y="630">11</text>
+<text x="559.7" y="630">12</text>
+<text x="605.1" y="630">13</text>
+<text x="650.6" y="630">14</text>
+<text x="696.0" y="630">15</text>
+</g><text x="0" y="630" class="m b" font-size="8">SGT</text>
+<text x="60.0" y="646" class="m mu" font-size="7.8">13 Dec UTC (Singapore: 14 Dec, from 01:00)</text>
+<text x="378.0" y="646" class="m mu" font-size="7.8">14 Dec UTC (Singapore: 14 Dec)</text>
+<line x1="673.3" y1="22" x2="673.3" y2="616" stroke="#1C2326" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="670.3" y="612" text-anchor="end" class="m b" font-size="7.8">cut-off 06:30</text>
+<g class="m b" font-size="8.4"><text x="0" y="66">Incident</text><text x="0" y="112">Microsoft’s</text><text x="0" y="124">record</text><text x="0" y="228">Status</text><text x="0" y="240">updates</text><text x="0" y="350">Recovery</text><text x="0" y="518">Downstream</text></g>
+<rect x="75.1" y="54" width="507.3" height="16" fill="#A8322D"/>
+<text x="79.1" y="65.5" class="m b wt" font-size="8">YG6T-SK8  Azure Storage, 17:20–04:30 UTC (11 h 10 min)</text>
+<rect x="582.4" y="54" width="90.9" height="16" fill="#E3E8E8" stroke="#BFC8C9"/>
+<text x="586.4" y="65.5" class="m" font-size="7">residual</text>
+<text x="75.1" y="84" class="mu" font-size="7.8">Start given as 18:00, then 17:30, on the live page; the history entry moved from 17:30 to 17:20</text>
+<rect x="161.2" y="96" width="2" height="14" fill="#1C2326"/>
+<text x="160.2" y="124" text-anchor="start" font-size="7.8" class="m b">19:15</text>
+<text x="160.2" y="135" text-anchor="start" font-size="7.8">agent suspected;</text>
+<text x="160.2" y="146" text-anchor="start" font-size="7.8">19:20 deploys paused</text>
+<rect x="203.6" y="96" width="2" height="14" fill="#1C2326"/>
+<line x1="204.6" y1="110" x2="204.6" y2="158" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="202.6" y="168" text-anchor="start" font-size="7.8" class="m b">20:11</text>
+<text x="202.6" y="179" text-anchor="start" font-size="7.8">fix validated;</text>
+<text x="202.6" y="190" text-anchor="start" font-size="7.8">7% of scale units</text>
+<rect x="366.4" y="96" width="2" height="14" fill="#1C2326"/>
+<text x="367.4" y="124" text-anchor="middle" font-size="7.8" class="m b">23:46</text>
+<text x="367.4" y="135" text-anchor="middle" font-size="7.8">fix expanded</text>
+<text x="367.4" y="146" text-anchor="middle" font-size="7.8">in parallel</text>
+<rect x="398.2" y="96" width="2" height="14" fill="#1C2326"/>
+<line x1="399.2" y1="110" x2="399.2" y2="158" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="399.2" y="168" text-anchor="middle" font-size="7.8" class="m b">00:28</text>
+<text x="399.2" y="179" text-anchor="middle" font-size="7.8">97.8% of</text>
+<text x="399.2" y="190" text-anchor="middle" font-size="7.8">nodes back</text>
+<rect x="581.4" y="96" width="2" height="14" fill="#1C2326"/>
+<text x="584.4" y="124" text-anchor="end" font-size="7.8" class="m b">04:30</text>
+<text x="584.4" y="135" text-anchor="end" font-size="7.8">mitigated:</text>
+<text x="584.4" y="146" text-anchor="end" font-size="7.8">remaining infra</text>
+<rect x="208.9" y="214" width="2" height="14" fill="#1C2326"/>
+<text x="209.9" y="242" text-anchor="middle" font-size="7.8" class="m b">20:18</text>
+<text x="209.9" y="253" text-anchor="middle" font-size="7.8">mitigation</text>
+<text x="209.9" y="264" text-anchor="middle" font-size="7.8">identified</text>
+<rect x="282.4" y="214" width="2" height="14" fill="#1C2326"/>
+<line x1="283.4" y1="228" x2="283.4" y2="276" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="283.4" y="286" text-anchor="middle" font-size="7.8" class="m b">21:55</text>
+<text x="283.4" y="297" text-anchor="middle" font-size="7.8">Host Agent named;</text>
+<text x="283.4" y="308" text-anchor="middle" font-size="7.8">“at least 3 h”</text>
+<rect x="314.2" y="214" width="2" height="14" fill="#1C2326"/>
+<text x="313.2" y="242" text-anchor="start" font-size="7.8" class="m b">22:37</text>
+<text x="313.2" y="253" text-anchor="start" font-size="7.8">uneven</text>
+<text x="313.2" y="264" text-anchor="start" font-size="7.8">recovery</text>
+<rect x="414.9" y="214" width="2" height="14" fill="#1C2326"/>
+<line x1="415.9" y1="228" x2="415.9" y2="276" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="417.9" y="286" text-anchor="end" font-size="7.8" class="m b">00:50</text>
+<text x="417.9" y="297" text-anchor="end" font-size="7.8">~50% of VMs</text>
+<rect x="445.9" y="214" width="2" height="14" fill="#1C2326"/>
+<text x="446.9" y="242" text-anchor="middle" font-size="7.8" class="m b">01:31</text>
+<text x="446.9" y="253" text-anchor="middle" font-size="7.8">~80% of VMs</text>
+<rect x="498.1" y="214" width="2" height="14" fill="#1C2326"/>
+<line x1="499.1" y1="228" x2="499.1" y2="276" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="499.1" y="286" text-anchor="middle" font-size="7.8" class="m b">02:40</text>
+<text x="499.1" y="297" text-anchor="middle" font-size="7.8">trigger activity</text>
+<text x="499.1" y="308" text-anchor="middle" font-size="7.8">stopped</text>
+<rect x="574.6" y="214" width="2" height="14" fill="#1C2326"/>
+<text x="577.6" y="242" text-anchor="end" font-size="7.8" class="m b">04:21</text>
+<text x="577.6" y="253" text-anchor="end" font-size="7.8">>99.99%</text>
+<text x="577.6" y="264" text-anchor="end" font-size="7.8">of VMs</text>
+<line x1="60.0" y1="466.0" x2="696.0" y2="466.0" stroke="#1C2326" stroke-width="0.8"/>
+<line x1="60.0" y1="406.0" x2="696.0" y2="406.0" stroke="#C3C9C3" stroke-dasharray="2 2"/>
+<text x="56.0" y="409.0" text-anchor="end" class="m mu" font-size="7.4">50%</text>
+<line x1="60.0" y1="346.0" x2="696.0" y2="346.0" stroke="#C3C9C3" stroke-dasharray="2 2"/>
+<text x="56.0" y="349.0" text-anchor="end" class="m mu" font-size="7.4">100%</text>
+<text x="56.0" y="469.0" text-anchor="end" class="m mu" font-size="7.4">0</text>
+<polyline points="399.2,348.6 582.4,346.0" fill="none" stroke="#1F7A46" stroke-width="1.6" stroke-dasharray="4 3"/>
+<polyline points="415.9,406.0 446.9,370.0 575.6,346.0" fill="none" stroke="#B8530A" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="399.2" cy="348.6" r="3.6" fill="#1F7A46"/>
+<circle cx="582.4" cy="346.0" r="3.6" fill="#1F7A46"/>
+<rect x="412.5" y="402.6" width="6.8" height="6.8" fill="#B8530A"/>
+<rect x="443.5" y="366.6" width="6.8" height="6.8" fill="#B8530A"/>
+<rect x="572.2" y="342.6" width="6.8" height="6.8" fill="#B8530A"/>
+<circle cx="204.6" cy="457.6" r="3.6" fill="none" stroke="#1F7A46" stroke-width="1.4"/>
+<text x="211.6" y="460.6" font-size="7.8">7% of storage scale units (20:11)</text>
+<text x="393.2" y="342.6" text-anchor="end" font-size="7.8" fill="#1F7A46">97.8% of storage nodes</text>
+<text x="421.9" y="409.0" font-size="7.8" fill="#B8530A">~50% of VMs</text>
+<text x="452.9" y="380.0" font-size="7.8" fill="#B8530A">~80%</text>
+<text x="581.6" y="360.4" font-size="7.8" fill="#B8530A">&gt;99.99% of VMs</text>
+<text x="588.4" y="349.0" font-size="7.8" fill="#1F7A46">rest of nodes</text>
+<g font-size="7.6"><circle cx="66.0" cy="482" r="3.4" fill="#1F7A46"/><text x="74.0" y="485">storage nodes (history entry)</text><rect x="216.0" y="478.6" width="6.8" height="6.8" fill="#B8530A"/><text x="228.0" y="485">impacted VMs (status updates, Reported)</text><text x="420.0" y="485" class="mu">Points only: Microsoft gave no continuous series or totals.</text></g>
+<rect x="192.3" y="504" width="2" height="14" fill="#B8530A"/>
+<text x="193.3" y="532" text-anchor="middle" font-size="7.8" class="m b">19:56</text>
+<text x="193.3" y="543" text-anchor="middle" font-size="7.8">Downdetector</text>
+<text x="193.3" y="554" text-anchor="middle" font-size="7.8">Azure peak</text>
+<rect x="220.3" y="504" width="2" height="14" fill="#B8530A"/>
+<line x1="221.3" y1="518" x2="221.3" y2="566" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="219.3" y="576" text-anchor="start" font-size="7.8" class="m b">20:33</text>
+<text x="219.3" y="587" text-anchor="start" font-size="7.8">IndiGo cites</text>
+<text x="219.3" y="598" text-anchor="start" font-size="7.8">“global Microsoft</text>
+<text x="219.3" y="609" text-anchor="start" font-size="7.8">service outage”</text>
+<rect x="305.1" y="504" width="2" height="14" fill="#B8530A"/>
+<text x="304.1" y="532" text-anchor="start" font-size="7.8" class="m b">22:25</text>
+<text x="304.1" y="543" text-anchor="start" font-size="7.8">ministry links</text>
+<text x="304.1" y="554" text-anchor="start" font-size="7.8">IndiGo to Azure</text>
+<rect x="565.5" y="504" width="2" height="14" fill="#B8530A"/>
+<line x1="566.5" y1="518" x2="566.5" y2="566" stroke="#56615F" stroke-dasharray="2 2"/>
+<text x="568.5" y="576" text-anchor="end" font-size="7.8" class="m b">04:09</text>
+<text x="568.5" y="587" text-anchor="end" font-size="7.8">268 IndiGo</text>
+<text x="568.5" y="598" text-anchor="end" font-size="7.8">cancellations</text>
+<rect x="600.4" y="504" width="2" height="14" fill="#B8530A"/>
+<text x="599.4" y="532" text-anchor="start" font-size="7.8" class="m b">04:55</text>
+<text x="599.4" y="543" text-anchor="start" font-size="7.8">293 on</text>
+<text x="599.4" y="554" text-anchor="start" font-size="7.8">IndiGo list</text>
+</svg>
+    </figure>
+  </section>
+
+  <section>
+    <div class="three">
+      <div>
+        <h2>Singapore slept through the fault and woke to the recovery</h2>
+        <p class="small">Impact began at 01:20 SGT on Monday. When the working day opened at 09:00 SGT, 97.8% of affected storage nodes were back but only about half to four-fifths of affected VMs; Microsoft declared mitigation at 12:30 SGT. It has not said whether Southeast Asia was affected, so each constituent must check its own subscriptions (A-1). Expect residual impact and backlog work through Monday afternoon.</p>
+      </div>
+      <div>
+        <h2>Storage came back hours before the services on it</h2>
+        <p class="small">Microsoft had 97.8% of storage nodes back at 00:28 UTC, but about 50% of impacted VMs at 00:50 and 80% at 01:31. A VM or database recovers only after its storage does, and then it must restart, so what customers saw lagged the headline storage figure. Microsoft’s percentages also count affected units without saying how many there were. Judge recovery from your own resources, not from those numbers.</p>
+      </div>
+      <div>
+        <h2>Microsoft’s start time moved twice</h2>
+        <p class="small">The live status page first gave 18:00 UTC as the start of impact, then 17:30. The closing history entry said 17:30 at 05:01 UTC and 17:20 by 05:33, which matches the 22:50 IST start in Indian reports. Use 17:20 UTC (01:20 SGT) as the start of any window for log reviews, backup checks and SLA claims (A-2, A-5). A post-incident review can move it again.</p>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== PAGE 6: QUOTES 1 ==================== -->
+<article class="page" aria-label="Page 6 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 6 of 8</span></header>
+
+  <section>
+    <h2>In Microsoft’s words: thirteen quotations from its status updates, and what each one tells us</h2>
+    <p class="small">Microsoft’s status page and incident history are the only primary evidence. Times marked “history” come from the closing history entry, read at source. The rest come from live status updates that we read as relayed by the outlet named; their times are as the outlet gives them.</p>
+
+    <div class="phase">Phase 1 <span class="pt">17:20–21:55 UTC</span> Storage failed, and Microsoft found the agent</div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">17:30</span>01:30 SGT<br>status page; Register</div>
+      <div><blockquote>“a subset of Azure Storage infrastructure across multiple regions”</blockquote>
+      <p>The scope sentence. “Subset” matters: Microsoft later said some storage in the affected regions was not hit. A whole-region failure, such as a power event, takes everything; a fault in software running on some clusters takes only those.</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; Register</div>
+      <div><blockquote>“is unexpectedly terminating or failing to start”</blockquote>
+      <p>The mechanism, on the public page by about 21:55; the history entry shows engineers suspected it at 19:15. The Host Agent manages the servers behind Azure Storage, and without it they were left “unavailable to serve storage requests”.</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; Register</div>
+      <div><blockquote>“indications of memory corruption within the Host Agent”</blockquote>
+      <p>The line that made people ask about attack. Corruption on many servers at once points to shared code meeting shared input, which is what a bad change delivers (KJ-1). It does not rule out malicious input, which is why the attack table keeps one row open (KJ-4).</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; SimianX</div>
+      <div><blockquote>“may be associated with a recent software or configuration change”</blockquote>
+      <p>Microsoft’s own suspect is its own change. It has named neither the change nor its channel. “Software or configuration” spans a code release and a data push, the two paths that move at very different speeds (KJ-2).</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; Register</div>
+      <div><blockquote>“confirmed that the rate of new server failures has stabilized”</blockquote>
+      <p>This is the effect of the 19:20 deployment pause. “Stabilized” is ambiguous: it can mean new failures stopped, or only that they stopped growing. Either way the trigger reached servers through something Microsoft could pause.</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; relays</div>
+      <div><blockquote>“no evidence of a cybersecurity event”</blockquote>
+      <p>The first statement on malice, framed as “initial analysis”. It comes from the only party with the telemetry and matches every observable signature on page 3 (KJ-4).</p></div>
+    </div>
+
+    <div class="phase">Phase 2 <span class="pt">21:55–01:31 UTC</span> The fix worked; applying it was the problem</div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; Register</div>
+      <div><blockquote>“These servers have remained healthy following recovery.”</blockquote>
+      <p>The repair held. Because the procedure clears the agent’s internal state before restarting it, this suggests the agent was failing on corrupted state it had kept, not on code that fails at every start, and that the trigger was no longer reaching repaired servers.</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">~21:55</span>05:55 SGT<br>status page; Register</div>
+      <div><blockquote>“a preliminary estimate, not a confirmed restoration time”</blockquote>
+      <p>Microsoft’s floor was at least three hours. Mitigation came 6 h 35 min later, more than twice that. The estimate assumed the automation would scale; it did not, for reasons the history entry gives only in outline (KJ-3).</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">01:31</span>09:31 SGT<br>status page; Neowin, Digital Trends</div>
+      <div><blockquote>“approximately 80% of impacted VMs recovered”</blockquote>
+      <p>The figure Singapore woke to. It counts affected VMs without saying how many there were, and it dropped out of Microsoft’s next update 69 minutes later, Open magazine noted. Treat provider percentages as direction, not scale.</p></div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== PAGE 7: QUOTES 2 + PRECEDENT ==================== -->
+<article class="page" aria-label="Page 7 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 7 of 8</span></header>
+
+  <section>
+    <div class="phase" style="margin-top:0">Phase 3 <span class="pt">02:40–05:33 UTC</span> The trigger was stopped, and the record filled in</div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">02:40</span>10:40 SGT<br>status page; Open</div>
+      <div><blockquote>“identified and stopped the activity triggering the failures”</blockquote>
+      <p>The most important line in the incident and the least explained. “Activity” is not “deployment”, and it came seven hours after the deployment pause. It suggests that something other than the paused pipeline was still touching the agents, which is the basis of KJ-2.</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">05:33</span>13:33 SGT<br>history, copy read 05:33</div>
+      <div><blockquote>“Initial challenges with recovery tooling and permissions delayed broader automation”</blockquote>
+      <p>Microsoft’s own explanation of the slow first hours. Recovery tools that need permissions nobody holds at fleet scale are a familiar failure in any organisation’s incident response, and one that tabletop exercises rarely test (KJ-3, callout on page 4).</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">05:33</span>13:33 SGT<br>history, copy read 05:33</div>
+      <div><blockquote>“a limitation in the recovery process”</blockquote>
+      <p>Why 2.2% of nodes took four hours after 97.8% took seven. Microsoft does not say what the limitation was. The PIR should, because the long tail is where customers with data on those nodes spent most of their outage (Q-4).</p></div>
+    </div>
+    <div class="q">
+      <div class="qmeta"><span class="qt">05:33</span>13:33 SGT<br>history, copy read 05:33</div>
+      <div><blockquote>“investigation into the precise change and underlying mechanism”</blockquote>
+      <p>Still open at mitigation. Until the PIR names the change, KJ-1 and KJ-2 rest on Microsoft’s wording alone.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Read end to end, the updates describe a shared agent, a fast diagnosis and a slow repair</h2>
+    <p>We assess that a change reached the agent on Azure Storage servers, corrupted its memory on a subset of clusters in many regions at once, and took those servers out of service. Microsoft found the agent and slowed the spread within two hours, and had a working repair within three. What it lacked was a way to apply that repair across the fleet quickly: tooling and permissions slowed it at the start and a process limit slowed it at the end. If the PIR confirms this, the lesson is less about one bad change than about recovery paths built for one server at a time.</p>
+  </section>
+
+  <section>
+    <h2>Earlier outages with the same shape</h2>
+    <table class="prec">
+      <colgroup><col class="c-d"><col><col class="c-c"></colgroup>
+      <thead><tr><th>Date</th><th>What failed</th><th>Shared trait</th></tr></thead>
+      <tbody>
+        <tr><td>18–19 Nov 2014</td><td>Azure Storage: a configuration switch tested on Table storage front ends was enabled on Blob front ends, which entered an infinite loop in multiple regions (Microsoft’s final RCA).</td><td>A storage change reached more of production than its testing covered</td></tr>
+        <tr><td>19 Jul 2024</td><td>CrowdStrike Falcon: a content update crashed Windows hosts worldwide; IndiGo cancelled about 200 flights, citing a Microsoft Azure issue.</td><td>A privileged agent on every host, one push, simultaneous failure</td></tr>
+        <tr><td>2–3 Feb 2026</td><td>Azure: a policy change was applied by mistake to Microsoft-managed storage accounts hosting VM extension packages; VM operations and managed identities failed for about ten hours.</td><td>A change to Microsoft’s own storage, felt in many regions</td></tr>
+        <tr><td>12–13 Nov 2026</td><td>Microsoft 365: a latent Windows defect on gateway servers, spread by Microsoft’s own traffic management. See our “Ghost in the Front End” v3.0.</td><td>Microsoft’s automation widened a local fault</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Five signals to watch</h2>
+    <table class="watch">
+      <colgroup><col class="c-s"><col class="c-w"><col></colgroup>
+      <thead><tr><th>Signal</th><th>Where to look</th><th>What it would mean</th></tr></thead>
+      <tbody>
+        <tr><td>Preliminary PIR names the change and its channel (due about 04:30 UTC 17 Dec, 12:30 SGT)</td><td>Azure status history; Service Health</td><td>Settles KJ-1 and KJ-2; issue v1.1</td></tr>
+        <tr><td>Residual-impact notices for your subscriptions</td><td>Azure Service Health</td><td>Widens A-1 to A-5</td></tr>
+        <tr><td>An MSRC advisory touching the Host Agent</td><td>MSRC update guide</td><td>Reopens KJ-4 at once</td></tr>
+        <tr><td>Final PIR describes changes to safe deployment</td><td>Azure status history</td><td>Shows whether the trigger bypassed rings (Q-2)</td></tr>
+        <tr><td>Outage-themed phishing or claims reaching constituents</td><td>CERT reporting channels</td><td>Escalate A-7 from precaution to advisory</td></tr>
+      </tbody>
+    </table>
+  </section>
+</article>
+
+<!-- ==================== PAGE 8: REGISTER ==================== -->
+<article class="page" aria-label="Page 8 of 8">
+  <header class="run"><span class="tlp">TLP:CLEAR</span><span class="mid">CTI Report: Azure Storage outage, 13–14 Dec 2026</span><span>Page 8 of 8</span></header>
+
+  <section>
+    <h2>What is confirmed, what is reported, and what rests on trackers alone</h2>
+    <table class="audit reg">
+      <colgroup><col class="c-n"><col class="c-cl"><col class="c-v"><col></colgroup>
+      <thead><tr><th>#</th><th>Claim</th><th>Status</th><th>Basis (UTC)</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>Impact from 17:20 on 13 Dec to 04:30 on 14 Dec; tracking ID YG6T-SK8</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry; live page gave 18:00, then 17:30</td></tr>
+        <tr><td class="n">2</td><td>A subset of Azure Storage across multiple regions failed; dependent services disrupted</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">3</td><td>The Host Agent (RDAgent) terminated or failed to start, leaving servers unhealthy</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">4</td><td>Indications of memory corruption within the agent</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">5</td><td>Initial analysis found no evidence of a cybersecurity event</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">6</td><td>Failures “may be associated with a recent software or configuration change”</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Status page via Register and others; history says the change is under investigation</td></tr>
+        <tr><td class="n">7</td><td>Mechanism suspected 19:15; standard deployments paused 19:20; new failures levelled off</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">8</td><td>Procedure validated 20:11; 7% of scale units mitigated; tooling and permissions delayed automation</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">9</td><td>Microsoft “identified and stopped the activity triggering the failures”</td><td class="v"><span class="chip c-rep">Reported</span></td><td>02:40 update via Open; also Business Standard</td></tr>
+        <tr><td class="n">10</td><td>97.8% of affected storage nodes back by 00:28; the rest by 04:30</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+        <tr><td class="n">11</td><td>About 50% (00:50), 80% (01:31) and over 99.99% (04:21) of impacted VMs recovered</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Status updates via Digital Trends, Neowin, Nacionale</td></tr>
+        <tr><td class="n">12</td><td>Paired secondary regions also affected; unplanned failover can lose data</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Status text via Pingoru and Chip Dispatch</td></tr>
+        <tr><td class="n">13</td><td>15 services named: 12 on the status page at 22:00, plus PostgreSQL, MySQL, Databricks</td><td class="v"><span class="chip c-rep">Reported</span></td><td>The Register, Nacionale, Pingoru</td></tr>
+        <tr><td class="n">14</td><td>35–37 regions on six continents</td><td class="v"><span class="chip c-unc">Unconfirmed</span></td><td>Trackers and Digital Trends; no Microsoft list</td></tr>
+        <tr><td class="n">15</td><td>Every Azure location except China affected; Korea Central and Korea South affected</td><td class="v"><span class="chip c-rep">Reported</span></td><td>The Register at 22:00; Seoul Economic Daily</td></tr>
+        <tr><td class="n">16</td><td>IndiGo systems hit by the “global Microsoft service outage”; ministry linked it to Azure</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>IndiGo (20:33) and MoCA (22:25) posts, via Tribune, ShiftDelete</td></tr>
+        <tr><td class="n">17</td><td>268 IndiGo cancellations (04:09); 293 on its list by about 04:55; about 12% of schedule</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Tribune; ShiftDelete count; 3News</td></tr>
+        <tr><td class="n">18</td><td>Snowflake, MongoDB, Elastic and PowerSchool warned of Azure-related problems</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Windows Report</td></tr>
+        <tr><td class="n">19</td><td>Downdetector reports for Azure peaked at 19:56</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Mint, via Business Standard; no count given</td></tr>
+        <tr><td class="n">20</td><td>Customer data is not at risk</td><td class="v"><span class="chip c-rep">Reported</span></td><td>Microsoft spokesperson to The Register</td></tr>
+        <tr><td class="n">21</td><td>Preliminary PIR within 72 hours of mitigation; final PIR to follow</td><td class="v"><span class="chip c-ok">Confirmed</span></td><td>History entry</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Six questions Microsoft’s post-incident review must answer</h2>
+    <table class="pir">
+      <colgroup><col class="c-id"><col><col class="c-kj"></colgroup>
+      <thead><tr><th>ID</th><th>Question</th><th>Tests</th></tr></thead>
+      <tbody>
+        <tr><td>Q-1</td><td>What change or activity triggered the failures, and when did it start relative to 17:20?</td><td>KJ-1, KJ-2</td></tr>
+        <tr><td>Q-2</td><td>Which channel carried it, did it pass safe-deployment rings, and why did pausing standard deployments not stop it?</td><td>KJ-2</td></tr>
+        <tr><td>Q-3</td><td>What corrupted the agent’s memory, and why does an agent crash take a server out of service?</td><td>KJ-1, KJ-4</td></tr>
+        <tr><td>Q-4</td><td>What were the tooling, permission and process limits, and why did the last 2.2% of nodes take four hours?</td><td>KJ-3</td></tr>
+        <tr><td>Q-5</td><td>On what evidence are malicious input and access ruled out?</td><td>KJ-4</td></tr>
+        <tr><td>Q-6</td><td>Which regions, how many storage scale units and how many customers were affected, Southeast Asia included?</td><td>Five Ws</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="src">
+    <p><b>Sources and grades (Admiralty).</b> Microsoft Azure status history entry YG6T-SK8, read at azure.status.microsoft and a mirror (copies of 05:01 and 05:33 UTC): B2 for status and actions, B3 for cause statements. Live status-page updates relayed by The Register, Neowin, Digital Trends, SimianX, Open, Nacionale, Pingoru, Explainx and Business Standard: C2. IndiGo and Ministry of Civil Aviation posts via The Tribune, ShiftDelete and 3News: C2. Seoul Economic Daily: C2. Windows Report on third-party warnings: C3. Region counts from Digital Trends and Chip Dispatch: D3. Microsoft Learn on geo-redundant failover, via Nacionale: B2. Microsoft’s 2014 Azure Storage RCA and the Feb 2026 status-history entries: B1. Coverage of the July 2024 IndiGo cancellations (Business Standard, Asianet): C2.</p>
+  </section>
+</article>
+
+</main>
+<script>
+{
+  function fit(){
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    var s = Math.min(1, (w - 24) / 794);
+    document.documentElement.style.setProperty('--fit', s > 0.3 ? s.toFixed(3) : '0.3');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function(){ document.documentElement.style.setProperty('--fit','1'); });
+  window.addEventListener('afterprint', fit);
+}
+</script>
+</body>
+</html>
