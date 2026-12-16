@@ -674,6 +674,8 @@ I documented the full chain and wrote up the lessons learned — link in the com
 
 # **30 Best Practices That Make Claude Cowork 100x More Powerful**
 
+**v2.0 · 2026-12-16** — corrected for unified Claude (Chat + Cowork merged, 16 Sep 2026) and relabelled community conventions as such. BroadSheet HTML/PDF edition.
+
 Adapted and expanded from Nav Toor's original "17 Best Practices That Make Claude Cowork 100x More Powerful."
 
 Build on Nav's foundational work; an additional 13 practices identified through Anthropic's official documentation, community workflows, and independent research.
@@ -686,7 +688,7 @@ Build on Nav's foundational work; an additional 13 practices identified through 
 * **Part 6:** Continuity & Quality Assurance (Practices 18–22)
 * **Part 7:** Workflow Intelligence (Practices 23–30)
 
-📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/30-cowork-best-practices.pdf) · 📝 [Markdown](https://github.com/douglasmun/Douglas-Guidebook/blob/main/30-cowork-best-practices.md)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/30-cowork-best-practices.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/30-cowork-best-practices.pdf)
 
 ===========================
 
