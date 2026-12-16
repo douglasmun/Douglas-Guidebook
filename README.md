@@ -672,13 +672,13 @@ I documented the full chain and wrote up the lessons learned — link in the com
 ===========================
 
 
-# **30 Best Practices That Make Claude Cowork 100x More Powerful**
+# **Running Claude as a System: 30 Best Practices**
 
-**v2.0 · 2026-12-16** — corrected for unified Claude (Chat + Cowork merged, 16 Sep 2026) and relabelled community conventions as such. BroadSheet HTML/PDF edition.
+**v2.0 · 2026-12-16** — corrected for unified Claude (Chat + Cowork merged, 16 Sep 2026), multi-angle audited, and relabelled community conventions as such. Adds getting-started/glossary, prompt-injection defense, confidential-data hygiene, independent verification, failure-recovery triage, cost/usage, team handoff, and skill testing/versioning. BroadSheet HTML/PDF edition.
 
-Adapted and expanded from Nav Toor's original "17 Best Practices That Make Claude Cowork 100x More Powerful."
+An expanded, late-2026 update of Nav Toor's original "17 Best Practices That Make Claude Cowork 100x More Powerful."
 
-Build on Nav's foundational work; an additional 13 practices identified through Anthropic's official documentation, community workflows, and independent research.
+Practices 1–17 build on Nav's foundational work; Practices 18–30 are additional, drawn from Anthropic's official documentation, community workflows, and independent research.
 
 * **Part 1:** Context Architecture (Practices 1–5)
 * **Part 2:** Task Design (Practices 6–10)
