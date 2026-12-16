@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A practical reference and tips guide for Claude Code — verified against official docs, v2.1.287.">
+<meta name="description" content="A practical reference and tips guide for Claude Code — verified against official docs, v2.1.348.">
 <meta name="author" content="Douglas Mun">
 <title>Claude Code Cheat Sheet · v2.0 · Compiled by Douglas Mun</title>
 <style>
@@ -481,7 +481,7 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <header class="site-header">
   <div class="brand">
     Claude Code Cheat Sheet
-    <span class="brand-meta">v2.0 · Oct 2026 · CLI 2.1.287</span>
+    <span class="brand-meta">v2.1 · Dec 2026 · CLI 2.1.348</span>
   </div>
   <nav class="toc">
     <a href="#intro">Intro</a>
@@ -516,7 +516,7 @@ footer .author { font-weight: 600; color: var(--c-text); }
     <section id="intro" class="page intro-page">
       <div class="intro-banner">
         <h2>Getting the Most Out of Claude Code</h2>
-        <p class="subtle">A practical guide and reference — verified October 3 2026 against CLI v2.1.287 · Compiled by Douglas Mun</p>
+        <p class="subtle">A practical guide and reference — verified December 15 2026 against CLI v2.1.348 · Compiled by Douglas Mun</p>
 
         <p>Claude Code is an <strong>agentic coding assistant</strong> — it reads your repo, runs commands, edits files, and manages git workflows on its own, within the permission boundaries you set. The gap between casual and expert use is narrow but compounds quickly: the practitioners who get the most out of it <strong>plan before they build</strong>, give Claude <strong>durable project memory</strong>, isolate risky work in <strong>worktrees</strong>, and offload repeated thinking to <strong>skills, plugins, and subagents</strong>.</p>
 
@@ -588,8 +588,8 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry new" data-search="/workflows deterministic multi-agent orchestration"><code class="cmd cmd-purple">/workflows</code><span class="desc">Deterministic multi-agent orchestration</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/effort ultracode [on|off] ultracode toggle workflows at scale"><code class="cmd cmd-purple">/effort ultracode [on|off]</code><span class="desc">Ultracode toggle — workflows at scale</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/schedule [desc] create/run routines"><code class="cmd cmd-purple">/schedule [desc]</code><span class="desc">Create/run routines</span><span class=badge>new</span></div>
-<div class="entry new" data-search="/ultraplan &lt;prompt&gt; cloud plan editor → web ui"><code class="cmd cmd-purple">/ultraplan &lt;prompt&gt;</code><span class="desc">Cloud plan editor → web UI</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/code-review ultra [pr#] cloud multi-agent review (was /ultrareview)"><code class="cmd cmd-purple">/code-review ultra [PR#]</code><span class="desc">Cloud multi-agent review — /ultrareview is deprecated alias</span><span class=badge>new</span></div>
+<div class="entry new" data-search="/eval-builder tune /code-review on past bugs review.md"><code class="cmd cmd-purple">/eval-builder</code><span class="desc">Tune /code-review on past bugs [beta]</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/autofix-pr [prompt] web agent auto-fix pr ci/comments"><code class="cmd cmd-purple">/autofix-pr [prompt]</code><span class="desc">Web agent auto-fix PR CI/comments</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/security-review scan branch diff for vulnerabilities"><code class="cmd cmd-purple">/security-review</code><span class="desc">Scan branch diff for vulnerabilities</span><span class=badge>new</span></div>
 <div class="entry new" data-search="/team-onboarding replayable guide from 30-day history"><code class="cmd cmd-purple">/team-onboarding</code><span class="desc">Replayable guide from 30-day history</span><span class=badge>new</span></div>
@@ -615,7 +615,9 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry" data-search="/insights report on patterns + friction"><code class="cmd cmd-purple">/insights</code><span class="desc">Report on patterns + friction</span></div>
 <div class="entry" data-search="/doctor /checkup full setup checkup; f = auto-fix"><code class="cmd cmd-purple">/doctor  /checkup</code><span class="desc">Full setup checkup; f = auto-fix</span></div>
 <div class="entry new" data-search="/powerup interactive tutorials + demos"><code class="cmd cmd-purple">/powerup</code><span class="desc">Interactive tutorials + demos</span><span class=badge>new</span></div>
-<div class="entry" data-search="/release-notes changelog — version picker"><code class="cmd cmd-purple">/release-notes</code><span class="desc">Changelog — version picker</span></div>
+<div class="entry new" data-search="/changelog browse/search release notes alias /release-notes"><code class="cmd cmd-purple">/changelog</code><span class="desc">Browse/search notes (alias /release-notes)</span><span class=badge>new</span></div>
+<div class="entry new" data-search="/access verification programs read-only cyber verification"><code class="cmd cmd-purple">/access</code><span class="desc">Verification programs (read-only)</span><span class=badge>new</span></div>
+<div class="entry new" data-search="/tags enterprise cost-code tags session usage"><code class="cmd cmd-purple">/tags</code><span class="desc">Enterprise cost-code tags [beta]</span><span class=badge>new</span></div>
 <div class="entry" data-search="/feedback  /bug submit feedback"><code class="cmd cmd-purple">/feedback  /bug</code><span class="desc">Submit feedback</span></div>
 <div class="entry" data-search="/help show help and commands"><code class="cmd cmd-purple">/help</code><span class="desc">Show help and commands</span></div>
 <div class="entry" data-search="/exit  /quit exit the cli"><code class="cmd cmd-purple">/exit  /quit</code><span class="desc">Exit the CLI</span></div>
@@ -628,6 +630,7 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry removed" data-search="/review deprecated — install code-review plugin"><code class="cmd cmd-red">/review</code><span class="desc">Deprecated — install code-review plugin</span></div>
 <div class="entry removed" data-search="/tag removed in v2.1.92"><code class="cmd cmd-red">/tag</code><span class="desc">Removed in v2.1.92</span></div>
 <div class="entry removed" data-search="/ultrareview deprecated — use /code-review ultra"><code class="cmd cmd-red">/ultrareview</code><span class="desc">Deprecated alias — use /code-review ultra</span></div>
+<div class="entry removed" data-search="/ultraplan removed — use plan mode"><code class="cmd cmd-red">/ultraplan</code><span class="desc">Removed — use plan mode</span></div>
 <div class="entry removed" data-search="/agents wizard setup wizard removed v2.1.198"><code class="cmd cmd-red">/agents wizard</code><span class="desc">Setup wizard removed v2.1.198</span></div>
 </section>
 </div></section><section id="keyboard" class="page">
@@ -726,7 +729,7 @@ footer .author { font-weight: 600; color: var(--c-text); }
           <p><strong>2. Plan before you spend.</strong> Exploratory back-and-forth is the most common source of waste. Enter plan mode (<kbd>Shift+Tab</kbd> to cycle or <code>/plan</code>) for anything non-trivial — Claude researches and proposes an approach in one pass, and you approve before any editing begins. Use <code>/compact focus on &lt;topic&gt;</code> proactively rather than waiting for auto-compact at 95%. Put durable facts in <code>CLAUDE.md</code> so they survive compaction.</p>
         </div>
         <div>
-          <p><strong>3. Match the model and effort to the task.</strong> Opus 5.5 at <code>xhigh</code> effort is extraordinary for complex agentic coding, but routine edits, formatting, and lookups run fine on Sonnet 5.5 (1M-token context) at <code>medium</code>. <code>/effort low</code> is often enough for "rename this variable everywhere" work. Subscription users get a 1-hour prompt cache TTL automatically; API-key users opt in with <code>ENABLE_PROMPT_CACHING_1H=1</code>. Avoid switching models mid-conversation — the next turn re-reads the full history uncached.</p>
+          <p><strong>3. Match the model and effort to the task.</strong> Opus 5.5 at <code>xhigh</code> effort is extraordinary for complex agentic coding, but routine edits, formatting, and lookups run fine on Sonnet 5.5 (1M-token context) at <code>medium</code>, and Haiku 5.5 handles light tasks cheaply. <code>/effort low</code> is often enough for "rename this variable everywhere" work. Subscription users get a 1-hour prompt cache TTL automatically; API-key users opt in with <code>ENABLE_PROMPT_CACHING_1H=1</code>. Avoid switching models mid-conversation — the next turn re-reads the full history uncached.</p>
           <p><strong>4. Delegate — do not clutter.</strong> Spawn the <strong>Explore</strong> subagent (read-only; inherits the session model, capped at Opus) for codebase navigation instead of doing it in main context. Subagents now run in the <strong>background by default</strong> — you keep working and are notified on completion — can nest up to 5 levels deep, and background agents can auto-commit/push/PR on completion. For deterministic multi-agent orchestration, use <code>/workflows</code>. Use <code>/btw</code> for side questions — it reuses the parent prompt cache and never enters history. Prefer <code>@path/to/file.md</code> over pasting contents. For parallel work, launch separate <code>--worktree</code> sessions. If you re-explain the same workflow a third time, codify it as a skill in <code>.claude/skills/</code>.</p>
         </div>
       </div>
@@ -741,12 +744,12 @@ footer .author { font-weight: 600; color: var(--c-text); }
         <li>After a long break, prefer <code>/clear</code> over re-caching stale history</li>
         <li><code>/skills t</code> sorts by token count — prune the heaviest you rarely use</li>
       </ul>
-      <h4>Model Guide (Oct 2026)</h4>
+      <h4>Model Guide (Dec 2026)</h4>
       <ul class="grid-2-list">
         <li><code>opus</code> → <strong>Opus 5.5</strong> ★ — default model; complex agentic coding</li>
         <li><code>sonnet</code> → <strong>Sonnet 5.5</strong> ★ — daily coding · 1M-token context</li>
-        <li><code>haiku</code> → <strong>Haiku 4.5</strong> — fast, cheap; light tasks</li>
-        <li><code>fable</code> → <strong>Fable 5.1</strong> ★ — most capable; requires Fable access</li>
+        <li><code>haiku</code> → <strong>Haiku 5.5</strong> ★ — fast, cheap; light tasks</li>
+        <li><code>fable</code> → <strong>Fable 5.2</strong> ★ — most capable; requires Fable access</li>
       </ul>
     </div>
     
@@ -770,6 +773,8 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry new" data-search="claude setup-token long-lived token for ci"><code class="cmd cmd-teal">claude setup-token</code><span class="desc">Long-lived token for CI</span><span class=badge>new</span></div>
 <div class="entry new" data-search="claude remote-control start remote-control server"><code class="cmd cmd-teal">claude remote-control</code><span class="desc">Start remote-control server</span><span class=badge>new</span></div>
 <div class="entry" data-search="claude mcp configure mcp servers"><code class="cmd cmd-teal">claude mcp</code><span class="desc">Configure MCP servers</span></div>
+<div class="entry new" data-search="claude mcp add --web add remote mcp server as connector"><code class="cmd cmd-teal">claude mcp add --web &lt;n&gt; &lt;url&gt;</code><span class="desc">Add remote server as connector</span><span class=badge>new</span></div>
+<div class="entry new" data-search="claude mcp login oauth without interactive panel"><code class="cmd cmd-teal">claude mcp login &lt;n&gt;</code><span class="desc">OAuth without interactive panel</span><span class=badge>new</span></div>
 <div class="entry new" data-search="claude plugin manage plugins"><code class="cmd cmd-teal">claude plugin</code><span class="desc">Manage plugins</span><span class=badge>new</span></div>
 <div class="entry new" data-search="claude auto-mode defaults print classifier rules"><code class="cmd cmd-teal">claude auto-mode defaults</code><span class="desc">Print classifier rules</span><span class=badge>new</span></div>
 </section>
@@ -788,9 +793,13 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry new" data-search="--from-pr n resume pr-linked sessions"><code class="cmd cmd-teal">--from-pr N</code><span class="desc">Resume PR-linked sessions</span><span class=badge>new</span></div>
 <div class="entry new" data-search="--fork-session new id when resuming"><code class="cmd cmd-teal">--fork-session</code><span class="desc">New ID when resuming</span><span class=badge>new</span></div>
 <div class="entry new" data-search="--name / -n &quot;x&quot; set session display name"><code class="cmd cmd-teal">--name / -n &quot;x&quot;</code><span class="desc">Set session display name</span><span class=badge>new</span></div>
-<div class="entry" data-search="--remote &quot;task&quot; create web session"><code class="cmd cmd-teal">--remote &quot;task&quot;</code><span class="desc">Create web session</span></div>
+<div class="entry new" data-search="--cloud &quot;task&quot; create cloud session --remote is alias"><code class="cmd cmd-teal">--cloud &quot;task&quot;</code><span class="desc">Create cloud session (--remote = alias)</span><span class=badge>new</span></div>
 <div class="entry" data-search="--remote-control / --rc enable remote control"><code class="cmd cmd-teal">--remote-control / --rc</code><span class="desc">Enable Remote Control</span></div>
-<div class="entry new" data-search="--teleport pull web → local terminal"><code class="cmd cmd-teal">--teleport</code><span class="desc">Pull web → local terminal</span><span class=badge>new</span></div>
+<div class="entry new" data-search="--teleport pull cloud session → local terminal"><code class="cmd cmd-teal">--teleport</code><span class="desc">Pull cloud session → local terminal</span><span class=badge>new</span></div>
+<div class="entry new" data-search="--allow-account-switch resume cross-account on current login"><code class="cmd cmd-teal">--allow-account-switch</code><span class="desc">Resume cross-account on current login</span><span class=badge>new</span></div>
+<div class="entry new" data-search="--prompt-suggestions emit predicted next prompts stream-json"><code class="cmd cmd-teal">--prompt-suggestions</code><span class="desc">Emit predicted next prompts (stream-json)</span><span class=badge>new</span></div>
+<div class="entry new" data-search="--replay-user-messages echo stdin messages on stdout streaming"><code class="cmd cmd-teal">--replay-user-messages</code><span class="desc">Echo stdin msgs on stdout (streaming)</span><span class=badge>new</span></div>
+<div class="entry new" data-search="--correlation-id label session for orchestrator hook"><code class="cmd cmd-teal">--correlation-id</code><span class="desc">Label session for orchestrator hook</span><span class=badge>new</span></div>
 <div class="entry new" data-search="--mcp-config &lt;file&gt; load mcp from json"><code class="cmd cmd-teal">--mcp-config &lt;file&gt;</code><span class="desc">Load MCP from JSON</span><span class=badge>new</span></div>
 <div class="entry new" data-search="--strict-mcp-config only use --mcp-config"><code class="cmd cmd-teal">--strict-mcp-config</code><span class="desc">Only use --mcp-config</span><span class=badge>new</span></div>
 <div class="entry new" data-search="--settings &lt;file&gt; load extra settings"><code class="cmd cmd-teal">--settings &lt;file&gt;</code><span class="desc">Load extra settings</span><span class=badge>new</span></div>
@@ -846,6 +855,8 @@ footer .author { font-weight: 600; color: var(--c-text); }
 <div class="entry new" data-search="tool(param:value) permission rule matching tool input params"><code class="cmd cmd-orange">Tool(param:value)</code><span class="desc">Permission rule by tool input param</span><span class=badge>new</span></div>
 <div class="entry new" data-search="switchmodelsonflag auto-switch model when flagged"><code class="cmd cmd-orange">switchModelsOnFlag</code><span class="desc">Auto-switch model when flagged</span><span class=badge>new</span></div>
 <div class="entry new" data-search="automode.classifyallshell classify every shell command"><code class="cmd cmd-orange">autoMode.classifyAllShell</code><span class="desc">Classify every shell command</span><span class=badge>new</span></div>
+<div class="entry new" data-search="sandbox.allownewrepositories allow new repos in sandbox macos"><code class="cmd cmd-orange">sandbox.allowNewRepositories</code><span class="desc">Allow new repos in sandbox (macOS)</span><span class=badge>new</span></div>
+<div class="entry new" data-search="permissions.blockreadsoutsideworkingdirectories deny reads outside working dirs"><code class="cmd cmd-orange">permissions.blockReadsOutside…</code><span class="desc">Deny reads outside working dirs</span><span class=badge>new</span></div>
 </section>
 <section class="block block-red" id="hook-events"><h3> Hook Events</h3>
 <div class="entry" data-search="sessionstart session begins or resumes"><code class="cmd cmd-red">SessionStart</code><span class="desc">Session begins or resumes</span></div>
@@ -1062,7 +1073,7 @@ footer .author { font-weight: 600; color: var(--c-text); }
 /plugin install commit-commands@claude-plugins-official</code></pre>
     
 <h4>CLI Commands</h4>
-<div class="entry" data-search="claude plugin install &lt;n&gt; install from marketplace"><code class="cmd cmd-teal">claude plugin install &lt;n&gt;</code><span class="desc">Install from marketplace</span></div>
+<div class="entry" data-search="claude plugin install &lt;n&gt; install from marketplace or git url"><code class="cmd cmd-teal">claude plugin install &lt;n&gt;</code><span class="desc">Install (marketplace name or git URL)</span></div>
 <div class="entry" data-search="claude plugin uninstall &lt;n&gt; remove (--keep-data optional)"><code class="cmd cmd-teal">claude plugin uninstall &lt;n&gt;</code><span class="desc">Remove (--keep-data optional)</span></div>
 <div class="entry" data-search="claude plugin enable &lt;n&gt; re-enable disabled plugin"><code class="cmd cmd-teal">claude plugin enable &lt;n&gt;</code><span class="desc">Re-enable disabled plugin</span></div>
 <div class="entry" data-search="claude plugin disable &lt;n&gt; disable without uninstalling"><code class="cmd cmd-teal">claude plugin disable &lt;n&gt;</code><span class="desc">Disable without uninstalling</span></div>
@@ -1265,7 +1276,7 @@ tags: []
 </main>
 
 <footer>
-  <p>Compiled by <span class="author">Douglas Mun</span> · v2.0 · October 3 2026 · CLI v2.1.287</p>
+  <p>Compiled by <span class="author">Douglas Mun</span> · v2.1 · December 15 2026 · CLI v2.1.348</p>
   <p>Source: <a href="https://code.claude.com/docs" target="_blank">code.claude.com/docs</a> · Verify critical workflows in your own environment before relying on them.</p>
   <p style="margin-top:0.6rem;font-size:0.75rem;">Free to share, free to print, free to mark up.</p>
 </footer>

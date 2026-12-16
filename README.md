@@ -1,7 +1,7 @@
 # **Guidebooks and Resources in this Repository**
 
 # **Claude Code Cheat Sheet**
-**v2.0 | Verified 3 October 2026 against CLI v2.1.287**
+**v2.1 | Verified 15 December 2026 against CLI v2.1.348**
 
 A practical reference and tips guide for Claude Code — an agentic coding assistant that reads your repo, runs commands, edits files, and manages git workflows within the permission boundaries you set. Five sections: slash commands, keyboard shortcuts and interactive mode, CLI flags / config / env vars / permission modes / hooks, plugins / skills / agents, and a worked Obsidian-vault use case. The HTML version has live search and a light/dark theme toggle; the PDF is a five-page printable layout. Colour-keyed by category, with ★ markers for 2026 additions and struck-through entries for removed or deprecated features.
 
