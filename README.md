@@ -52,6 +52,18 @@ A static malware analysis of a crypto-wallet drainer distributed through a fake 
 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Fake%20Binance%20Impersonated%20KP%20Law%20Crypto-Wallet%20Drainer%20Static%20Malware%20Analysis.pdf)
 
 
+# **When the Fallback Was the Bug — Coldcard libngu Weak-Entropy Campaign**
+**TLP:CLEAR | CTI-2026-COLDCARD-RNG-001 | 2 August 2026**
+
+A two-part report on the Coldcard (Coinkite) `libngu` weak-entropy exploitation campaign: Part A is a cyber-threat-intelligence account (timeline, kill chain, exploitation methodology, impact, mitigations); Part B is a developer-facing secure-coding autopsy of the RNG bug class, with a defensive checklist and the test that would have caught it.
+
+→ A `libngu` firmware flaw present since March 2021 made affected devices generate wallet seeds with a deterministic software PRNG (MicroPython "Yasmarang") instead of the intended STM32 hardware TRNG, collapsing effective seed entropy
+→ Coinkite shipped fixed firmware for all affected models, but an update does **not** repair an already-generated seed — affected users must migrate to a new wallet
+→ Confidence: moderate-to-high on mechanism and remediation; low on attribution and final scope. Derived entirely from public reporting
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Coldcard%20Security%20Incicdent%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Coldcard%20Security%20Incicdent%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.pdf)
+
+
 # **Ghost in the Latent Space — The "JEPA Solved" Claim**
 **TLP:CLEAR | CTI Report v1.2 | 16 December 2026**
 
