@@ -567,24 +567,17 @@ Personally tested on an M5 MacBook Pro 128GB running Qwen3.6-27B-MLX-8bit at 4-b
 
 
 # **OpenClaw Security Hardening Guide**
+**TLP:CLEAR | v2.0 | 16 December 2026**
 
-#OpenClaw has quickly become a popular self-hosted tool in 2026, but it faces serious scrutiny due to multiple security issues, including over 156 security advisories. 
-•⁠  ⁠Approximately 30,000 to 42,900 instances exposed online, with around 15,200 vulnerable to remote code execution (RCE). 
-•⁠  ⁠An increase of malicious skills on ClawHub from 341 to over 800 (Koi Security). 
-•⁠  ⁠The emergence of the Vidar infostealer targeting AI agent credentials in February 2026. 
-•⁠  ⁠User reports of wiped databases and unauthorized messaging. 
+#OpenClaw (self-hosted AI agent; Clawdbot → Moltbot → OpenClaw) became one of the most actively-attacked open-source projects of 2026 within weeks of launch, and advisories have continued through the year. A v2.0 refresh of the April 2026 guide: threat data re-verified against current primary sources, scan figures re-dated as point-in-time snapshots, the minimum safe build bumped to the current `2026.12.8` release, and a threat timeline and change summary added.
 
-After testing OpenClaw on macOS, I've created this free, publicly available security-hardening guide (TLP: CLEAR). 
+→ Exposure was in the tens of thousands through early–mid 2026 — 21,639 (Censys, Jan), ~42,900 with >15,000 RCE-vulnerable (SecurityScorecard STRIKE, Feb), 60,000+ (Cyera, May); directional, not a current census
+→ ClawHub supply chain: 341 malicious skills / 335 in the ClawHavoc AMOS campaign (Koi Security, Feb 2026) — AMOS, not Vidar, is the dominant payload; higher tallies circulate unreconciled
+→ Post-launch critical cluster *Claw Chain* (CVE-2026-44112, CVSS 9.6, OpenShell sandbox escape → host backdoor; Cyera, May 2026)
 
-It’s designed for home lab enthusiasts and includes: 
-•⁠  ⁠Three deployment patterns: host, Docker, and VM-isolated. 
-•⁠  ⁠Strategies for gateway hardening and sandbox isolation. 
-•⁠  ⁠A workflow for installing ClawHub. 
-•⁠  ⁠A 15-step runbook for handling compromises. 
-•⁠  ⁠A 38-point validation checklist. 
-•⁠  ⁠References to over 15 documented OpenClaw CVEs. 
+For home-lab deployments: three patterns (host, Docker, VM-isolated), gateway hardening and sandbox isolation, a 15-step compromise runbook, a 38-point validation checklist, and a full CVE reference. Every figure is tagged to its primary source and as-of date — the OpenClaw aggregator ecosystem recycles conflicting numbers; verify load-bearing figures before relying on them.
 
-🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/OpenClaw%20Home%20Lab%20Hardening%20Guide%20v1.0_dmun_20260426.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/OpenClaw%20Home%20Lab%20Hardening%20Guide%20v1.0_dmun_20260426.pdf)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/OpenClaw%20Home%20Lab%20Hardening%20Guide.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/OpenClaw%20Home%20Lab%20Hardening%20Guide.pdf)
 
 
 # **My Ultimate Claude Code Cheat Sheet**

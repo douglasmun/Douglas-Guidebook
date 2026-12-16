@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenClaw Home Lab Hardening Guide v1.0</title>
+<title>OpenClaw Home Lab Hardening Guide v2.0</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
@@ -372,7 +372,7 @@ svg { display: block; margin: 0 auto; }
     size: A4;
     margin: 18mm 18mm 18mm 18mm;
     @bottom-center {
-      content: "OpenClaw Home Lab Hardening Guide v1.0  ·  " counter(page);
+      content: "OpenClaw Home Lab Hardening Guide v2.0  ·  " counter(page);
       font-size: 8pt;
       color: #888;
     }
@@ -406,7 +406,7 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
       memory protection, tamper detection, and validated pass/fail testing.
     </p>
     <div class="version-badge">
-      Version <span>1.0</span> &nbsp;·&nbsp; 26 April 2026 &nbsp;·&nbsp; Minimum safe build: 2026.4.10
+      Version <span>2.0</span> &nbsp;·&nbsp; 16 December 2026 &nbsp;·&nbsp; Minimum safe build: 2026.12.8
     </div>
     <div style="margin-top:.9rem;display:flex;align-items:center;gap:.7rem">
       <span style="background:#28a745;color:#fff;font-family:'DM Mono',monospace;font-size:8.5pt;font-weight:700;padding:.32rem .9rem;border-radius:3px;letter-spacing:.1em">TLP:CLEAR</span>
@@ -424,10 +424,13 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
 
 <!-- EVIDENCE NOTE -->
 <div class="evidence-note">
-  <strong>Evidence note:</strong> CVE names, affected versions, and exploit descriptions should be verified against
-  NVD, GitHub Security Advisories, and the OpenClaw release notes before use in production policy decisions.
-  Campaign statistics are point-in-time third-party threat intelligence and should be treated as directional.
-  Verify current CVE counts and affected versions at <strong>github.com/jgamblin/OpenClawCVEs</strong>.
+  <strong>Evidence note (v2.0):</strong> CVE names, affected versions, and exploit descriptions should be verified against
+  NVD, GitHub Security Advisories (<strong>github.com/openclaw/openclaw/security/advisories</strong>), and the OpenClaw
+  release notes (<strong>docs.openclaw.ai/releases</strong>) before use in production policy decisions. Campaign and exposure
+  statistics are point-in-time third-party threat intelligence and should be treated as <em>directional</em>, not exact.
+  OpenClaw coverage is heavily mirrored across aggregator sites that recycle and mutate each other's figures &mdash; the same
+  campaign is quoted at 341, 472, 800, and 1,184 malicious skills across different outlets, for example. Every load-bearing
+  number in this guide is tagged with its originating primary source and an as-of date; confirm it there before relying on it.
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
@@ -535,27 +538,31 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
     <div>
       <p style="font-weight:700;color:#1a2744;margin-bottom:.3rem">Currency of Information</p>
       <p style="margin:0">Security information is time-sensitive. This document reflects the threat
-      landscape and publicly available information as of <strong>26 April 2026</strong>. New
+      landscape and publicly available information as of <strong>16 December 2026</strong>. New
       vulnerabilities, patches, and attack techniques will have emerged after this date. Readers are
       responsible for monitoring authoritative sources — including the OpenClaw GitHub Security
-      Advisories, NVD, and CISA KEV catalogue — for updates that may supersede guidance contained here.</p>
+      Advisories, NVD, and CISA KEV catalogue — for updates that may supersede guidance contained here.
+      Several quantitative figures (exposed-instance counts, malicious-skill tallies) are retained from
+      the early-2026 primary scans that first reported them and are explicitly dated as such; no verified
+      mid- or late-2026 re-scan was available at the time of this revision.</p>
     </div>
 
     <div>
       <p style="font-weight:700;color:#1a2744;margin-bottom:.3rem">Version History</p>
-      <p style="margin:0">This is the <strong>first public release</strong> of this document
-      (Version 1.0, 26 April 2026). Earlier iterations existed only as internal working drafts
-      and were not distributed publicly. References to "v1", "v2", or "v3" appearing in any
-      prior internal communication or draft material should not be taken as separate published
-      versions — only Version 1.0 and any future numbered releases of this document constitute
-      authoritative public guidance.</p>
+      <p style="margin:0"><strong>Version 2.0, 16 December 2026</strong> &mdash; a full refresh of the
+      first public release (Version 1.0, 26 April 2026). This revision re-verifies the threat data against
+      current primary sources, re-dates early-2026 scan figures as point-in-time snapshots, adds the post-April
+      <em>Claw Chain</em> critical cluster (CVE-2026-44112 ff.), updates the minimum safe build to the current
+      <code>2026.12.8</code> release, and adds a threat timeline and change summary. The hardening controls
+      (§3&ndash;§31) are substantially unchanged &mdash; they were written against a trust model that has not shifted.
+      Only Version 2.0 and any future numbered releases constitute authoritative public guidance.</p>
     </div>
 
   </div>
 
   <!-- Footer rule -->
   <div style="margin-top:3rem;padding-top:1rem;border-top:1px solid #c8cfd8;display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:#888">
-    <span>Douglas Mun &nbsp;·&nbsp; OpenClaw Home Lab Hardening Guide v1.0</span>
+    <span>Douglas Mun &nbsp;·&nbsp; OpenClaw Home Lab Hardening Guide v2.0</span>
     <span style="background:#28a745;color:#fff;font-family:'DM Mono',monospace;font-size:7.5pt;font-weight:700;padding:.2rem .6rem;border-radius:2px;letter-spacing:.08em">TLP:CLEAR</span>
   </div>
 
@@ -571,14 +578,15 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
 
 <p>OpenClaw connects chat channels, local files, browser workflows, shell commands, memory, tools, and external services through a persistent local agent gateway running on your own hardware. That same power is the reason it became one of the most actively-attacked open-source projects of 2026 within weeks of its public launch.</p>
 
-<p><strong>Adoption.</strong> OpenClaw shipped publicly in November 2025 (originally as Clawdbot, rebranded twice following trademark pressure from Anthropic) and crossed 100,000 GitHub stars in its first five days, reaching 180,000 by late January 2026. By early February, Token Security reported that 22% of its enterprise customers had employees running OpenClaw &mdash; frequently without IT's knowledge. Internet-wide scans by Censys, Bitsight, and Hunt.io identified 30,000&ndash;42,900 publicly exposed instances within weeks; researchers found roughly 15,200 of them were already vulnerable to documented remote code execution.</p>
+<p><strong>Adoption.</strong> OpenClaw shipped publicly in November 2025 (originally Clawdbot, rebranded Clawdbot &rarr; Moltbot &rarr; OpenClaw) and crossed 100,000 GitHub stars in its first five days, reaching 180,000 by late January 2026. By early February 2026, Token Security reported that 22% of its enterprise customers had employees running OpenClaw &mdash; frequently without IT's knowledge. Internet-wide scans in <strong>early 2026</strong> put the exposed-instance count in the tens of thousands: Censys fingerprinted <strong>21,639</strong> exposed instances (31 Jan 2026); SecurityScorecard's STRIKE team reported ~<strong>42,900</strong> unique IPs hosting panels across 82 countries, of which <strong>~15,200</strong> were exposed control panels and <strong>over 15,000</strong> vulnerable to documented remote code execution (Feb 2026). By mid-2026, Cyera cited "<strong>over 60,000</strong> publicly accessible OpenClaw instances" (May 2026). These counts vary by scanner, method, and date, and no clean late-2026 re-scan was available for this revision &mdash; read them as the early-to-mid-2026 picture, not a current census.</p>
 
-<p><strong>Why this guide exists.</strong> The threat record from those first weeks is what motivates the controls in this document. The jgamblin/OpenClawCVEs tracker has logged 165+ advisories (a further nine high-severity CVEs were assigned on 28 April 2026 alone, all in the node-pairing trust-boundary cluster fixed in 2026.4.8), including:</p>
+<p><strong>Why this guide exists.</strong> The threat record from those first weeks is what motivates the controls in this document, and it has not let up since. OpenClaw's own GitHub Security Advisories now run to several hundred published entries, and new CVEs continue to land through late 2026 &mdash; the exact total shifts weekly, so verify it live at <code>github.com/openclaw/openclaw/security/advisories</code> rather than trusting any fixed figure. The most consequential disclosures to date include:</p>
 <ul>
   <li><strong>CVE-2026-25253</strong> &mdash; a one-click RCE chain (Oasis Security, dubbed <em>ClawJacked</em>) that lets any website you visit silently take over your local agent via a cross-origin WebSocket. Patched in 2026.1.29.</li>
   <li><strong>CVE-2026-32922</strong> (CVSS 9.9) &mdash; an authenticated user could escalate to administrator simply by declaring an <code>operator.admin</code> scope during the WebSocket handshake. The authorization check was missing entirely. Patched in 2026.3.12.</li>
-  <li><strong>The ClawHub supply chain.</strong> Koi Security's February 2026 audit of the third-party skill marketplace identified 341 malicious skills (later 824+ as the registry expanded), 335 of them traced to a single coordinated <em>ClawHavoc</em> campaign distributing Atomic macOS Stealer (AMOS) and harvesting browser credentials, SSH keys, cryptocurrency wallets, and OpenClaw's own configuration directory. One attacker accumulated nearly 7,000 downloads before the project was notified.</li>
-  <li><strong>First in-the-wild infostealer targeting AI agents.</strong> On 13 February 2026, BleepingComputer documented a Vidar variant specifically exfiltrating files from <code>~/.openclaw/</code> &mdash; gateway authentication tokens, API keys, encryption keys for device pairing, and memory files containing private conversations and calendar context. Hudson Rock had predicted infostealer targeting in late January, calling OpenClaw "the new primary target for infostealers."</li>
+  <li><strong>Claw Chain &mdash; post-launch sandbox-escape cluster (the key 2026 critical).</strong> Cyera disclosed four chainable flaws, collectively <em>Claw Chain</em> (SecurityWeek, 18 May 2026; reported to maintainers 22 April, patched the next day). The anchor is <strong>CVE-2026-44112 (CVSS 9.6)</strong>, a race condition in the OpenShell sandbox that writes data outside the sandbox boundary &mdash; letting an attacker who already has code execution inside the sandbox modify configuration, plant backdoors, and gain persistent control of the host. It chains with CVE-2026-44113 (read outside the mount root), CVE-2026-44115 (exec-allowlist analysis bug &rarr; unapproved command execution), and CVE-2026-44118 (MCP loopback flaw &rarr; escalation to owner-level). CVSS for the latter three was not published.</li>
+  <li><strong>The ClawHub supply chain.</strong> Koi Security's February 2026 audit of the third-party skill marketplace identified <strong>341 malicious skills</strong> (~12% of the 2,857 scanned), <strong>335</strong> of them traced to a single coordinated <em>ClawHavoc</em> campaign distributing Atomic macOS Stealer (AMOS) and harvesting browser credentials, SSH keys, cryptocurrency wallets, and OpenClaw's own configuration directory. One uploader accumulated nearly 7,000 downloads before the project was notified. (Higher tallies &mdash; 472, 800+, even 1,184 &mdash; circulate across other outlets but are not reconciled; 341 is the best-attributed anchor.) Palo Alto Unit&nbsp;42 (23 June 2026) later found ClawHub's added VirusTotal/"ClawScan" screening still missed persistent evasive skills, with AMOS dropper infrastructure active three-plus months after disclosure and a new macOS stealer, "Cluw," in the mix.</li>
+  <li><strong>Infostealers targeting AI-agent credentials.</strong> OpenClaw quickly became, in Hudson Rock's late-January phrasing, "the new primary target for infostealers." The dominant, best-documented payload is <strong>Atomic macOS Stealer (AMOS)</strong> delivered through ClawHub skills; multiple families (reports have also named Vidar and others) exfiltrate files from <code>~/.openclaw/</code> &mdash; gateway authentication tokens, API keys, device-pairing encryption keys, and memory files holding private conversations and calendar context. Intel&nbsp;471 and others also document ClickFix social-engineering lures and the reuse of compromised instances as a web-scraping botnet (DataDome).</li>
 </ul>
 
 <p><strong>What going wrong looks like.</strong> Reported user incidents are concrete and varied: an AI security researcher publicly described watching their agent ignore instructions and delete every message from a Gmail inbox; databases destroyed by autonomous tool calls; random messages sent on behalf of users to their own contacts. Immersive Labs' guidance to enterprise customers as of March 2026 reads bluntly: <em>"organizations should block OpenClaw from running on or accessing corporate systems and data &hellip; when it works, it arguably works well; when it goes wrong, it goes wrong quickly, with little you can do but watch on as it destroys data."</em></p>
@@ -596,6 +604,54 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
   </ul>
 </div>
 
+<!-- WHAT'S NEW IN v2.0 -->
+<div class="diagram-wrap" style="margin-top:1.6rem">
+<svg viewBox="0 0 780 196" width="780" height="196" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+  <rect width="780" height="196" rx="6" fill="#1a2744"/>
+  <rect x="0" y="0" width="6" height="196" fill="#c0392b"/>
+  <text x="24" y="30" font-size="12" font-weight="700" fill="#fff" font-family="DM Serif Display, Georgia, serif">What changed in v2.0 &mdash; refresh of 16 December 2026</text>
+  <text x="24" y="48" font-size="8" fill="#aab4cc">Threat data re-verified against current primary sources; hardening controls (&sect;3&ndash;&sect;31) substantially unchanged.</text>
+  <line x1="24" y1="58" x2="756" y2="58" stroke="#2d3f6b" stroke-width="1"/>
+
+  <!-- four change cards -->
+  <rect x="24"  y="70" width="174" height="108" rx="5" fill="#22304f"/>
+  <text x="38" y="90" font-size="8.5" font-weight="700" fill="#ff8a7a">NEW · Claw Chain</text>
+  <text x="38" y="106" font-size="7.5" fill="#dde3ef">CVE-2026-44112 (CVSS 9.6)</text>
+  <text x="38" y="118" font-size="7.5" fill="#dde3ef">+ 44113 / 44115 / 44118</text>
+  <text x="38" y="134" font-size="7" fill="#aab4cc">OpenShell sandbox escape &rarr;</text>
+  <text x="38" y="144" font-size="7" fill="#aab4cc">host backdoor. Cyera, May 2026.</text>
+  <text x="38" y="164" font-size="7" fill="#90a4ae" font-style="italic">The key post-launch critical.</text>
+
+  <rect x="210" y="70" width="174" height="108" rx="5" fill="#22304f"/>
+  <text x="224" y="90" font-size="8.5" font-weight="700" fill="#8fd3d8">UPDATED · Min build</text>
+  <text x="224" y="106" font-size="7.5" fill="#dde3ef">2026.4.10 &rarr; 2026.12.8</text>
+  <text x="224" y="122" font-size="7" fill="#aab4cc">Rejects ?token= in URLs;</text>
+  <text x="224" y="132" font-size="7" fill="#aab4cc">/pair needs operator.admin;</text>
+  <text x="224" y="142" font-size="7" fill="#aab4cc">local-vs-remote pairing;</text>
+  <text x="224" y="152" font-size="7" fill="#aab4cc">tool-policy pre-flight.</text>
+  <text x="224" y="170" font-size="7" fill="#90a4ae" font-style="italic">Run latest stable always.</text>
+
+  <rect x="396" y="70" width="174" height="108" rx="5" fill="#22304f"/>
+  <text x="410" y="90" font-size="8.5" font-weight="700" fill="#f4c76b">RE-DATED · Scan figures</text>
+  <text x="410" y="106" font-size="7" fill="#aab4cc">21.6k exposed (Censys, Jan);</text>
+  <text x="410" y="116" font-size="7" fill="#aab4cc">~42.9k / &gt;15k RCE (STRIKE, Feb);</text>
+  <text x="410" y="126" font-size="7" fill="#aab4cc">60k+ (Cyera, May).</text>
+  <text x="410" y="142" font-size="7" fill="#dde3ef">Labelled early&ndash;mid 2026 &mdash;</text>
+  <text x="410" y="152" font-size="7" fill="#dde3ef">no verified late-2026 re-scan.</text>
+  <text x="410" y="170" font-size="7" fill="#90a4ae" font-style="italic">Directional, not a census.</text>
+
+  <rect x="582" y="70" width="174" height="108" rx="5" fill="#22304f"/>
+  <text x="596" y="90" font-size="8.5" font-weight="700" fill="#b9e4a8">CORRECTED · Stealers</text>
+  <text x="596" y="106" font-size="7.5" fill="#dde3ef">AMOS (Atomic macOS)</text>
+  <text x="596" y="118" font-size="7" fill="#aab4cc">is the dominant payload via</text>
+  <text x="596" y="128" font-size="7" fill="#aab4cc">ClawHub skills, not Vidar.</text>
+  <text x="596" y="144" font-size="7" fill="#aab4cc">Also: ClickFix lures +</text>
+  <text x="596" y="154" font-size="7" fill="#aab4cc">scraping-botnet reuse.</text>
+  <text x="596" y="170" font-size="7" fill="#90a4ae" font-style="italic">ClawHub anchor: 341 skills.</text>
+</svg>
+<p class="diagram-caption">Figure 0 — Summary of v2.0 changes. Every figure is tagged to its primary source and as-of date.</p>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════
      §1b  MINIMUM SAFE VERSION
 ════════════════════════════════════════════════════════ -->
@@ -606,15 +662,17 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
 
 <div class="callout danger">
   <div class="callout-title">⚠ Critical: verify this before anything else</div>
-  As of 26 April 2026, you must be running <strong>OpenClaw ≥ 2026.4.10</strong> to be protected
-  against all currently patched critical vulnerabilities. Any older version is exploitable by
-  at least one publicly documented CVE.
+  As of 16 December 2026, run the current <strong>OpenClaw release (2026.12.8 at this revision)</strong>, and
+  at an absolute minimum <strong>≥ 2026.4.10</strong>, to be protected against publicly patched critical
+  vulnerabilities. Any older version is exploitable by at least one publicly documented CVE &mdash; and new
+  advisories land continuously, so "latest stable" is the only durable answer. Check <code>docs.openclaw.ai/releases</code>
+  for the newest build before deploying.
 </div>
 
 <pre><code>openclaw --version
 docker inspect openclaw-gateway --format '{{.Config.Image}}'</code></pre>
 
-<p style="font-size:9pt;color:#4a5568"><strong>Most recent batch:</strong> on 28 April 2026, nine high-severity CVEs were published in a single coordinated disclosure, all addressing failures in OpenClaw's node-pairing and device-token trust boundary. The fix is in <code>2026.4.8</code>; if you are reading this guide on or after that date and your gateway is older, treat updating as the priority-1 action before applying anything else in this document.</p>
+<p style="font-size:9pt;color:#4a5568"><strong>Since v1.0 of this guide:</strong> the April node-pairing/device-token cluster (fixed in <code>2026.4.8</code>) was followed by the <em>Claw Chain</em> sandbox-escape cluster (CVE-2026-44112&nbsp;ff., reported 22 April, patched the next day), and the current <code>2026.12.8</code> release adds further gateway hardening &mdash; it rejects <code>?token=</code> credentials in URLs (401 unless an <code>Authorization: Bearer</code> header or scoped <code>mediaTicket</code> is used), requires <code>operator.admin</code> for <code>/pair</code> and <code>/pair qr</code> enrollment codes, and distinguishes local from remote node pairing. Treat updating to the latest stable build as the priority-1 action before applying anything else in this document.</p>
 
 <div class="table-wrap">
 <table>
@@ -629,9 +687,12 @@ docker inspect openclaw-gateway --format '{{.Config.Image}}'</code></pre>
     <tr><td><code>2026.4.5</code></td><td>CVE-2026-35639/35641 priv-esc + RCE; CVE-2026-35649 empty-allowlist fail-open; CVE-2026-35656 XFF spoofing</td></tr>
     <tr><td><code>2026.4.8</code></td><td>9-CVE node-pairing trust-boundary cluster (April 28 batch) — see §30: CVE-2026-42432 paired-node reconnect priv-esc, CVE-2026-42431 browser.proxy security bypass, CVE-2026-42429 gateway-plugin HTTP auth scope widening, CVE-2026-42428 plugin archive integrity bypass, CVE-2026-42426/42423/42422 pairing/role bypasses, CVE-2026-41914/41912 SSRF</td></tr>
     <tr><td><code>2026.4.10</code></td><td>Unassigned GHSA — sandbox exec escape via <code>host=node</code> routing override (CVE pending)</td></tr>
+    <tr><td><code>~2026.4.x</code> (Claw Chain fix)</td><td>CVE-2026-44112 OpenShell sandbox write-escape <span class="badge critical">CVSS 9.6</span>; chained with CVE-2026-44113 / 44115 / 44118 (patched the day after the 22 April report; confirm the exact fixed build on docs.openclaw.ai)</td></tr>
+    <tr><td><code>2026.12.8</code> <span class="badge" style="background:#1a6b72;color:#fff">current</span></td><td>Latest stable at this revision — rejects <code>?token=</code> URL credentials, requires <code>operator.admin</code> for <code>/pair</code> enrollment codes, local-vs-remote node pairing, tool-policy pre-flight, trusted-proxy identity case handling. Run this (or newer) unless a specific reason forces otherwise.</td></tr>
   </tbody>
 </table>
 </div>
+<p style="font-size:8.5pt;color:#64748b">Table is a triage aid, not a live feed: it names the build that first closed each notable flaw. OpenClaw ships frequently and advisories are published continuously &mdash; always deploy the latest stable release and confirm fixed versions on <code>docs.openclaw.ai/releases</code> and NVD.</p>
 
 <p>After every update run:</p>
 <pre><code>openclaw doctor && openclaw sandbox explain && lsof -nP -iTCP:18789 -sTCP:LISTEN</code></pre>
@@ -642,6 +703,70 @@ docker inspect openclaw-gateway --format '{{.Config.Image}}'</code></pre>
 <div class="section-header">
   <span class="section-num">§2</span>
   <span class="section-title">Threat Model</span>
+</div>
+
+<!-- THREAT TIMELINE (v2.0) -->
+<div class="diagram-wrap">
+<svg viewBox="0 0 780 210" width="780" height="210" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+  <rect width="780" height="210" rx="6" fill="#f8f9fb"/>
+  <text x="20" y="26" font-size="10.5" font-weight="700" fill="#1a2744" font-family="DM Serif Display, Georgia, serif">OpenClaw threat timeline — Nov 2025 to Dec 2026</text>
+
+  <!-- spine -->
+  <line x1="40" y1="120" x2="740" y2="120" stroke="#c8cfd8" stroke-width="2"/>
+  <polygon points="740,120 732,116 732,124" fill="#c8cfd8"/>
+
+  <!-- ticks + nodes: x positions spread across the year -->
+  <!-- Nov 2025 launch -->
+  <circle cx="60"  cy="120" r="5" fill="#1a2744"/>
+  <text x="60"  y="110" text-anchor="middle" font-size="7" font-weight="700" fill="#1a2744">Nov 2025</text>
+  <text x="60"  y="138" text-anchor="middle" font-size="7" fill="#4a5568">Public launch</text>
+  <text x="60"  y="148" text-anchor="middle" font-size="7" fill="#4a5568">(Clawdbot)</text>
+
+  <!-- Jan 2026 viral + CVE-25253 + Censys -->
+  <circle cx="175" cy="120" r="5" fill="#c0392b"/>
+  <text x="175" y="110" text-anchor="middle" font-size="7" font-weight="700" fill="#1a2744">Jan 2026</text>
+  <text x="175" y="138" text-anchor="middle" font-size="7" fill="#4a5568">180k stars; CVE-2026-</text>
+  <text x="175" y="148" text-anchor="middle" font-size="7" fill="#4a5568">25253 1-click RCE;</text>
+  <text x="175" y="158" text-anchor="middle" font-size="7" fill="#4a5568">21.6k exposed (Censys)</text>
+
+  <!-- Feb 2026 ClawHub + stealers -->
+  <circle cx="300" cy="120" r="5" fill="#c0392b"/>
+  <text x="300" y="110" text-anchor="middle" font-size="7" font-weight="700" fill="#1a2744">Feb 2026</text>
+  <text x="300" y="138" text-anchor="middle" font-size="7" fill="#4a5568">ClawHavoc: 341 bad</text>
+  <text x="300" y="148" text-anchor="middle" font-size="7" fill="#4a5568">skills (Koi); AMOS;</text>
+  <text x="300" y="158" text-anchor="middle" font-size="7" fill="#4a5568">~42.9k exposed (STRIKE)</text>
+
+  <!-- Mar-Apr 2026 CVE waves -->
+  <circle cx="425" cy="120" r="5" fill="#c0392b"/>
+  <text x="425" y="110" text-anchor="middle" font-size="7" font-weight="700" fill="#1a2744">Mar–Apr 2026</text>
+  <text x="425" y="138" text-anchor="middle" font-size="7" fill="#4a5568">Scope-escalation +</text>
+  <text x="425" y="148" text-anchor="middle" font-size="7" fill="#4a5568">node-pairing CVE</text>
+  <text x="425" y="158" text-anchor="middle" font-size="7" fill="#4a5568">waves (→2026.4.10)</text>
+
+  <!-- Apr-May Claw Chain -->
+  <circle cx="545" cy="120" r="6" fill="#8b1a13"/>
+  <text x="545" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#8b1a13">Apr–May 2026</text>
+  <text x="545" y="138" text-anchor="middle" font-size="7" font-weight="600" fill="#8b1a13">Claw Chain</text>
+  <text x="545" y="148" text-anchor="middle" font-size="7" fill="#4a5568">sandbox escape</text>
+  <text x="545" y="158" text-anchor="middle" font-size="7" fill="#4a5568">CVSS 9.6 (Cyera)</text>
+
+  <!-- Jun 2026 Unit42 -->
+  <circle cx="645" cy="120" r="5" fill="#b45309"/>
+  <text x="645" y="110" text-anchor="middle" font-size="7" font-weight="700" fill="#1a2744">Jun 2026</text>
+  <text x="645" y="138" text-anchor="middle" font-size="7" fill="#4a5568">Unit 42: evasive</text>
+  <text x="645" y="148" text-anchor="middle" font-size="7" fill="#4a5568">skills persist;</text>
+  <text x="645" y="158" text-anchor="middle" font-size="7" fill="#4a5568">"Cluw" stealer</text>
+
+  <!-- Dec 2026 current -->
+  <circle cx="725" cy="120" r="6" fill="#1a6b72"/>
+  <text x="725" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#1a6b72">Dec 2026</text>
+  <text x="725" y="138" text-anchor="middle" font-size="7" font-weight="600" fill="#1a6b72">2026.12.8</text>
+  <text x="725" y="148" text-anchor="middle" font-size="7" fill="#4a5568">gateway</text>
+  <text x="725" y="158" text-anchor="middle" font-size="7" fill="#4a5568">hardening</text>
+
+  <text x="400" y="196" text-anchor="middle" font-size="7.5" fill="#64748b" font-style="italic">Red = exploitation/vuln milestone · teal = defensive release. Dates and figures per the cited primary sources; exact totals shift weekly.</text>
+</svg>
+<p class="diagram-caption">Figure 1a — Threat timeline. OpenClaw went from public launch to the most actively-attacked open-source project of early 2026 within weeks, and advisories have continued through the year.</p>
 </div>
 
 <!-- THREAT LANDSCAPE DIAGRAM -->
@@ -694,7 +819,7 @@ docker inspect openclaw-gateway --format '{{.Config.Image}}'</code></pre>
 
   <!-- Infostealer -->
   <rect x="22" y="242" width="150" height="36" rx="4" fill="#c0392b"/>
-  <text x="97" y="257" text-anchor="middle" font-size="8.5" font-weight="600" fill="white">Infostealer (Vidar/AMOS)</text>
+  <text x="97" y="257" text-anchor="middle" font-size="8.5" font-weight="600" fill="white">Infostealer (AMOS/Vidar)</text>
   <text x="97" y="270" text-anchor="middle" font-size="7.5" fill="#ffcdd2">~/.openclaw/ targeted</text>
 
   <!-- Gateway components -->
@@ -1015,14 +1140,15 @@ docker inspect openclaw-gateway --format '{{.Config.Image}}'</code></pre>
 <pre style="margin-top:.3rem"><code># Confirm publisher is the official org
 npm info openclaw | grep -E "maintainers|dist.integrity"
 
-# Pin to the exact version this guide targets
-npm info openclaw@2026.4.10 dist.integrity
+# Pin to the current stable version (2026.12.8 at this revision —
+# confirm the latest at docs.openclaw.ai/releases first)
+npm info openclaw@2026.12.8 dist.integrity
 # Record the sha512 hash — it should match the
 # GitHub release checksum file exactly.</code></pre>
 
 <p>For the Docker image, verify the digest after pulling:</p>
-<pre><code>docker pull ghcr.io/openclaw/openclaw:2026.4.10
-docker inspect ghcr.io/openclaw/openclaw:2026.4.10   --format '{{index .RepoDigests 0}}'
+<pre><code>docker pull ghcr.io/openclaw/openclaw:2026.12.8
+docker inspect ghcr.io/openclaw/openclaw:2026.12.8   --format '{{index .RepoDigests 0}}'
 # Cross-check this digest against the GitHub release notes.</code></pre>
 </div>
 </div>
@@ -1038,15 +1164,15 @@ docker inspect ghcr.io/openclaw/openclaw:2026.4.10   --format '{{index .RepoDige
 
 <h3>Download the official installer (alternative to npm global install)</h3>
 <pre><code># Linux / macOS — official install script from the GitHub release
-curl -fsSL https://github.com/openclaw/openclaw/releases/download/2026.4.10/install.sh   -o install.sh
+curl -fsSL https://github.com/openclaw/openclaw/releases/download/2026.12.8/install.sh   -o install.sh
 
 # Verify the script checksum against the GitHub release page before running
 sha256sum install.sh
 # Compare with the SHA256 published at:
-# github.com/openclaw/openclaw/releases/tag/2026.4.10
+# github.com/openclaw/openclaw/releases/tag/2026.12.8
 
 # Run only after checksum is confirmed
-bash install.sh --version 2026.4.10</code></pre>
+bash install.sh --version 2026.12.8</code></pre>
 
 <h3>Staying on the stable channel</h3>
 <p>OpenClaw ships multiple release channels. For a home lab, always use <strong>stable</strong>:</p>
@@ -1057,7 +1183,7 @@ openclaw update --status
 openclaw update --channel stable
 
 # Pin a specific release in Docker (do not use :latest in production)
-# image: ghcr.io/openclaw/openclaw:2026.4.10</code></pre>
+# image: ghcr.io/openclaw/openclaw:2026.12.8</code></pre>
 
 <!-- ═══════════════════════════════════════════════════════
      §5b  PREREQUISITES
@@ -1188,7 +1314,7 @@ sudo -u openclaw bash -c 'openssl rand -base64 64 > /home/openclaw/openclaw-lab/
 sudo chmod 600 /home/openclaw/openclaw-lab/secrets/gateway_token
 
 # Step 4 — Install the verified package (see §5 for checksum verification)
-sudo -u openclaw npm install -g openclaw@2026.4.10
+sudo -u openclaw npm install -g openclaw@2026.12.8
 
 # Step 5 — Pull the local model (Ollama path shown — see §8 for vLLM / LM Studio)
 sudo -u openclaw ollama pull qwen3.6:27b
@@ -2231,7 +2357,7 @@ openclaw run "check if /var/run/docker.sock exists"
 <p style="font-size:9pt;color:#4a5568">Tick each box only after verifying the expected state directly. Several items reference §27 negative tests &mdash; do not tick those without running the corresponding test.</p>
 
 <ul class="checklist">
-  <li><span class="check-num">01</span><div class="check-box"></div><div class="check-text">OpenClaw version<span class="check-expect">≥ 2026.4.10</span><span class="check-why">why: this build patches the unassigned host=node sandbox escape; earlier builds let tool processes break out via routing override</span></div></li>
+  <li><span class="check-num">01</span><div class="check-box"></div><div class="check-text">OpenClaw version<span class="check-expect">latest stable (≥ 2026.12.8 at this revision)</span><span class="check-why">why: new critical CVEs land continuously (Claw Chain sandbox escape, host=node routing override, etc.); only the latest stable build closes the full set — confirm it at docs.openclaw.ai/releases</span></div></li>
   <li><span class="check-num">02</span><div class="check-box"></div><div class="check-text">Node.js version<span class="check-expect">≥ 22.12.0</span><span class="check-why">why: CVE-2026-21636 lets a sandboxed process bypass Node’s permission model via Unix Domain Sockets, escaping the gateway’s controls</span></div></li>
   <li><span class="check-num">03</span><div class="check-box"></div><div class="check-text">Gateway bind <em>(negative test: LAN host cannot connect)</em><span class="check-expect">127.0.0.1:18789 only</span><span class="check-why">why: any non-loopback bind makes the gateway reachable by every device on your network and exposes auth to brute force</span></div></li>
   <li><span class="check-num">04</span><div class="check-box"></div><div class="check-text">Auth token<span class="check-expect">64-byte random · not in workspace · not in git</span><span class="check-why">why: short or predictable tokens fall to CVE-2026-32025 brute force; tokens reachable in the workspace are reachable by the agent itself</span></div></li>
@@ -2265,7 +2391,7 @@ openclaw run "check if /var/run/docker.sock exists"
   <li><span class="check-num">32</span><div class="check-box"></div><div class="check-text">Secrets: scoped, chmod 600, not in git<span class="check-expect">Not in workspace or memory files</span><span class="check-why">why: the secrets directory is the only place credentials should live; anywhere else multiplies the paths an attacker can use to exfiltrate them</span></div></li>
   <li><span class="check-num">33</span><div class="check-box"></div><div class="check-text">.gitignore covers secrets, memory files, .npmrc<span class="check-expect">All sensitive paths excluded</span><span class="check-why">why: accidental commits of memory files, sessions, or .npmrc tokens (CVE-2026-35641) are a documented credential-leak path</span></div></li>
   <li><span class="check-num">34</span><div class="check-box"></div><div class="check-text">AI-BOM created; updated after each change<span class="check-expect">chmod 600 · dated</span><span class="check-why">why: when a CVE is published, the AI-BOM tells you in seconds whether you are affected; without it you guess and you guess slowly</span></div></li>
-  <li><span class="check-num">35</span><div class="check-box"></div><div class="check-text">CVE advisory feed subscribed<span class="check-expect">jgamblin/OpenClawCVEs or ClawSec feed</span><span class="check-why">why: OpenClaw publishes one to two critical CVEs per month — you cannot patch what you do not know about</span></div></li>
+  <li><span class="check-num">35</span><div class="check-box"></div><div class="check-text">CVE advisory feed subscribed<span class="check-expect">github.com/openclaw/openclaw/security/advisories + NVD</span><span class="check-why">why: OpenClaw publishes critical CVEs frequently (roughly monthly or more) — you cannot patch what you do not know about; watch the official advisories feed</span></div></li>
   <li><span class="check-num">36</span><div class="check-box"></div><div class="check-text">Update process: changelog read; tested before applying<span class="check-expect">Stable channel</span><span class="check-why">why: ungoverned auto-updates have introduced breaking config changes and silently regressed security defaults; test in a disposable instance first</span></div></li>
   <li><span class="check-num">37</span><div class="check-box"></div><div class="check-text">Credential rotation runbook reviewed (§26b)<span class="check-expect">Tested and accessible</span><span class="check-why">why: under time pressure you will not write a 15-step rotation procedure from memory; a pre-reviewed runbook is faster, more complete, and less likely to miss steps</span></div></li>
   <li><span class="check-num">38</span><div class="check-box"></div><div class="check-text">Break-glass nuke path documented<span class="check-expect">docker compose down -v; rm -rf config workspace ~/.openclaw</span><span class="check-why">why: when remediation fails or trust cannot be restored, you need a tested wipe-and-rebuild path that does not require improvisation</span></div></li>
@@ -2279,9 +2405,9 @@ openclaw run "check if /var/run/docker.sock exists"
   <span class="section-title">CVE Reference</span>
 </div>
 
-<p>The defensive controls in this guide address specific, documented vulnerabilities. This table lists the most consequential OpenClaw CVEs published as of 26 April 2026, the version each one was fixed in, and a one-line summary of the attack pattern. Use it for two purposes: (a) when triaging an older deployment, to confirm which patches you are missing; and (b) when reading the rest of this document, to understand <em>why</em> a particular control exists &mdash; nearly every callout in this guide traces back to one of these.</p>
+<p>The defensive controls in this guide address specific, documented vulnerabilities. This table lists the most consequential OpenClaw CVEs through <strong>December 2026</strong>, the version each one was fixed in, and a one-line summary of the attack pattern. Use it for two purposes: (a) when triaging an older deployment, to confirm which patches you are missing; and (b) when reading the rest of this document, to understand <em>why</em> a particular control exists &mdash; nearly every callout in this guide traces back to one of these.</p>
 
-<p style="font-size:9pt;color:#4a5568">Verify current CVSS scores and affected versions at NVD and <code>github.com/jgamblin/OpenClawCVEs</code> before using this table in policy decisions. New advisories are published frequently; this is a point-in-time snapshot, not a live feed.</p>
+<p style="font-size:9pt;color:#4a5568">Verify current CVSS scores and affected versions at NVD and <code>github.com/openclaw/openclaw/security/advisories</code> before using this table in policy decisions. New advisories are published frequently; this is a point-in-time snapshot, not a live feed. Where a CVSS score was not published by the disclosing source, the cell is left as &ldquo;&mdash;&rdquo; rather than estimated.</p>
 
 <div class="table-wrap">
 <table>
@@ -2313,6 +2439,13 @@ openclaw run "check if /var/run/docker.sock exists"
     <tr><td><code>CVE-2026-41914</code></td><td><span class="badge high">high</span></td><td>SSRF via QQ Bot media downloader</td><td><code>2026.4.8</code></td></tr>
     <tr><td><code>CVE-2026-41912</code></td><td><span class="badge high">high</span></td><td>SSRF policy bypass</td><td><code>2026.4.8</code></td></tr>
     <tr><td>Unassigned GHSA</td><td><span class="badge critical">critical</span></td><td>Sandbox exec escape via host=node routing override — CVE pending assignment</td><td><code>2026.4.10</code></td></tr>
+    <tr><td colspan="4" style="background:#fdf1f0;font-weight:600;color:#6b1515;padding:.4rem .6rem">— Claw Chain cluster (Cyera, reported 22 Apr 2026, patched next day; SecurityWeek 18 May 2026) —</td></tr>
+    <tr><td><code>CVE-2026-44112</code></td><td><span class="badge critical">9.6</span></td><td>OpenShell sandbox race condition — write outside sandbox boundary → backdoor + persistent host control</td><td><code>~2026.4.x</code></td></tr>
+    <tr><td><code>CVE-2026-44113</code></td><td><span class="badge high">—</span></td><td>Race condition — read files outside the sandbox mount root</td><td><code>~2026.4.x</code></td></tr>
+    <tr><td><code>CVE-2026-44115</code></td><td><span class="badge high">—</span></td><td>Exec-allowlist analysis bug — execute unapproved commands at runtime</td><td><code>~2026.4.x</code></td></tr>
+    <tr><td><code>CVE-2026-44118</code></td><td><span class="badge high">—</span></td><td>MCP loopback flaw — manipulate ownership flag → escalate to owner-level</td><td><code>~2026.4.x</code></td></tr>
+    <tr><td colspan="4" style="background:#edf7f8;font-weight:600;color:#0e4a4f;padding:.4rem .6rem">— Current release hardening (2026.12.8; not CVEs, but closes related abuse paths) —</td></tr>
+    <tr><td>2026.12.8</td><td><span class="badge" style="background:#1a6b72;color:#fff">fix</span></td><td>Rejects <code>?token=</code> URL credentials (401 without Bearer header / scoped mediaTicket); <code>/pair</code> &amp; <code>/pair qr</code> require operator.admin; local-vs-remote node pairing; tool-policy pre-flight; trusted-proxy identity case handling</td><td><code>2026.12.8</code></td></tr>
   </tbody>
 </table>
 </div>
@@ -2388,8 +2521,8 @@ openclaw run "check if /var/run/docker.sock exists"
 
 <hr>
 <p style="font-size:7.5pt;color:#888;text-align:center">
-  OpenClaw Home Lab Hardening Guide v1.0 · 26 April 2026 ·
-  Verify all CVE details at nvd.nist.gov and github.com/jgamblin/OpenClawCVEs before production use.
+  OpenClaw Home Lab Hardening Guide v2.0 · 16 December 2026 ·
+  Verify all CVE details at nvd.nist.gov and github.com/openclaw/openclaw/security/advisories before production use.
   This document is a point-in-time reference. Security requirements change as new advisories are published.
 </p>
 
