@@ -5,6 +5,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--surround)}
 #sheet{max-width:820px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;padding:52px 60px 60px;box-shadow:0 1px 6px rgba(16,38,45,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cls{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.14em;font-size:11px;color:var(--accent);text-align:center;text-transform:uppercase}
+.cls.top{margin:0 0 14px}
+.cls.bot{display:flex;justify-content:space-between;color:var(--muted);margin-top:26px;border-top:1px solid var(--rule);padding-top:8px}
+.cls.bot .mk{color:var(--accent)}
 .rh{display:flex;justify-content:space-between;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:8px}
 .part{text-align:center;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.3em;color:var(--muted);margin:22px 0 4px;text-transform:uppercase}
 .mast{margin:4px 0 0;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:46px;line-height:1.03;letter-spacing:-.035em;text-align:center}
@@ -45,9 +49,10 @@ table.t code{white-space:nowrap}
 /* masthead rule under lead */
 .foothint{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:34px;border-top:1px solid var(--rule);padding-top:10px}
 @page{size:A4;margin:0}
-@media print{html,body{background:#fff} #sheet{box-shadow:none;max-width:none;width:auto;margin:0;padding:3mm 14mm 0} .rh{display:none} .part{margin-top:4px}
+@media print{html,body{background:#fff} #sheet{box-shadow:none;max-width:none;width:auto;margin:0;padding:3mm 14mm 0} .rh,.cls{display:none} .part{margin-top:4px}
   #body h2,#body h3,#body h4{break-after:avoid} table.t,#body pre,#body blockquote,#body li{break-inside:avoid} #body tr{break-inside:avoid}}
 </style></head><body><main id="sheet">
+<div class="cls top">PUBLIC</div>
 <div class="rh"><span>Claude · Knowledge Work</span><span>Version 2.0</span><span>Best-Practice Guide</span></div>
 <div class="part">Field Guide · Unified Claude</div>
 <h1 class="mast">30 BEST PRACTICES THAT MAKE CLAUDE COWORK 100× MORE POWERFUL</h1>
@@ -1062,4 +1067,5 @@ rather than guessing at content.&quot;
 
 </div>
 <div class="foothint">End of guide · Version 2.0 · 16 December 2026 · Douglas Mun with AI assistance</div>
+<div class="cls bot"><span class="mk">PUBLIC</span><span>16 December 2026</span></div>
 </main></body></html>
