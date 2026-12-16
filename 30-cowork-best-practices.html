@@ -1,0 +1,1065 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>30 Best Practices That Make Claude Cowork 100× More Powerful</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"><style>
+:root{--surround:#C9D1CC;--paper:#F4F5F0;--ink:#10262D;--muted:#455A61;--rule:#8FA1A6;--accent:#A8322D;--amber:#7A5C00;--teal:#12695F;--panel:#E7EBE5;--panel2:#E3E9E1;--head:#DCE3DB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surround:#1E2A2E}}
+:root[data-theme="dark"]{--surround:#1E2A2E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surround)}
+#sheet{max-width:820px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;padding:52px 60px 60px;box-shadow:0 1px 6px rgba(16,38,45,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rh{display:flex;justify-content:space-between;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:8px}
+.part{text-align:center;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.3em;color:var(--muted);margin:22px 0 4px;text-transform:uppercase}
+.mast{margin:4px 0 0;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:46px;line-height:1.03;letter-spacing:-.035em;text-align:center}
+.sub{margin-top:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0}
+.sub p{margin:0 auto;max-width:660px;text-align:center;font-size:15px;line-height:22px;color:var(--muted)}
+.by{display:flex;justify-content:space-between;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 0;border-bottom:3px double var(--ink);margin-bottom:6px}
+/* flowing body */
+#body{margin-top:20px}
+#body p{font-size:14px;line-height:21px;margin:0 0 11px}
+#body h2{margin:0;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.02em}
+.h2{border-top:3px solid var(--ink);padding-top:9px;margin-top:26px}
+.h2.warn{border-top-color:var(--accent)} .h2.warn h2{color:var(--accent)}
+.attrib{font-size:12px;line-height:18px;color:var(--muted);font-style:italic;margin:16px 0 0;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.attrib a{color:var(--teal)}
+.h2rule{border-top:1px solid var(--ink);margin:6px 0 14px}
+#body h3{margin:22px 0 8px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;line-height:21px;border-bottom:1px solid var(--rule);padding-bottom:5px}
+#body h4{margin:16px 0 6px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#body ul,#body ol{margin:0 0 11px;padding-left:22px}
+#body li{font-size:14px;line-height:21px;margin-bottom:5px}
+#body a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:break-word}
+#body strong{font-weight:600}
+#body code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:2px}
+#body pre{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:17px;background:var(--panel);border-left:3px solid var(--amber);padding:11px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:break-word}
+#body pre code{background:none;padding:0;font-size:12px}
+/* tables */
+table.t{width:100%;border-collapse:collapse;table-layout:auto;font-size:12.5px;line-height:17px;margin:10px 0 14px}
+table.t thead tr{background:var(--head);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.t th{text-align:left;padding:6px 9px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;vertical-align:top}
+table.t td{padding:6px 9px;vertical-align:top;border-bottom:1px solid var(--rule);overflow-wrap:break-word}
+table.t tbody tr:nth-child(even){background:var(--panel2)}
+table.t code{white-space:nowrap}
+/* blockquote -> call-out box */
+#body blockquote{margin:12px 0;border:1px solid var(--rule);border-left:3px solid var(--amber);background:var(--panel);padding:10px 15px}
+#body blockquote p{margin:0 0 6px;font-size:13px;line-height:20px}
+#body blockquote p:last-child{margin:0}
+/* the warning banner section: first h2 contains ⚠️ */
+#body hr{border:0;border-top:1px solid var(--rule);margin:22px 0}
+/* masthead rule under lead */
+.foothint{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:34px;border-top:1px solid var(--rule);padding-top:10px}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff} #sheet{box-shadow:none;max-width:none;width:auto;margin:0;padding:3mm 14mm 0} .rh{display:none} .part{margin-top:4px}
+  #body h2,#body h3,#body h4{break-after:avoid} table.t,#body pre,#body blockquote,#body li{break-inside:avoid} #body tr{break-inside:avoid}}
+</style></head><body><main id="sheet">
+<div class="rh"><span>Claude · Knowledge Work</span><span>Version 2.0</span><span>Best-Practice Guide</span></div>
+<div class="part">Field Guide · Unified Claude</div>
+<h1 class="mast">30 BEST PRACTICES THAT MAKE CLAUDE COWORK 100× MORE POWERFUL</h1>
+<div class="sub"><p>A systems-engineering field guide to Claude for knowledge work — context architecture, task design, automation, skills, safety, and quality gates. This v2.0 edition is corrected for the unified-Claude changes of late 2026.</p></div>
+<div class="by"><span>By Douglas Mun with AI assistance</span><span>16 December 2026</span></div>
+<p class="attrib">Adapted and expanded from <a href="https://x.com/heynavtoor">Nav Toor's</a> original &quot;17 Best Practices That Make Claude Cowork 100x More Powerful.&quot; Practices 1–17 build on Nav's foundational work; Practices 18–30 are additional practices identified through Anthropic's official documentation, community workflows, and independent research. This v2.0 edition corrects the guide for the unified-Claude changes of late 2026 and relabels community conventions as such.</p>
+<div id="body">
+<blockquote>
+<p><strong>The shift from ChatGPT-era thinking to Cowork-era thinking:</strong> ChatGPT rewarded prompt engineering. Cowork rewards <em>system engineering</em>. The prompt is the least important part of a Cowork session — the context, structure, skills, and constraints you build around it are where output quality comes from.</p>
+</blockquote>
+<hr />
+<div class="h2 warn"><h2>⚠️ What changed in late 2026 — read this first</h2></div><div class="h2rule"></div>
+<p>The single most important update since the original guide: <strong>Cowork is no longer a separate mode.</strong> On <strong>16 September 2026</strong> Anthropic merged Chat and Cowork into one <em>unified Claude</em> experience — you no longer pick &quot;Chat&quot; vs &quot;Cowork&quot; before starting. Every conversation can now do agentic, multi-step, file-producing work. Unified Claude reached general availability on Pro/Max/Ultra, then Team (default-on <strong>1 December 2026</strong>) and Enterprise (default-on <strong>16 November 2026</strong>). Accounts still showing separate Chat and Cowork buttons are on the <strong>Legacy</strong> path. (<a href="https://claude.com/docs/cowork/overview.md">overview</a>, <a href="https://claude.com/changelog/cowork-and-chat-are-one-claude">changelog</a>)</p>
+<p>Because of this, several instructions that were correct in early 2026 are now <strong>out of date</strong>. The corrections are applied inline throughout this guide; the headline ones:</p>
+<table class="t">
+<thead>
+<tr>
+<th>Old (2025–early 2026)</th>
+<th>Current (unified Claude, Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick &quot;Cowork&quot; mode before you start</td>
+<td>No mode picker — just type the task (legacy accounts still have the buttons)</td>
+</tr>
+<tr>
+<td><code>Settings → Cowork → Global Instructions</code></td>
+<td>The Cowork Settings page was <strong>removed 15 Dec 2026</strong>; standing preferences now live in <strong>Instructions for Claude</strong> under <strong>Settings → Your Claude</strong>. Desktop-specific options moved under <strong>Settings → Desktop app</strong></td>
+</tr>
+<tr>
+<td>&quot;Skip all approvals&quot; mode</td>
+<td>Unified uses <strong>Auto / Manual</strong> only; &quot;Skip all approvals&quot; is a legacy-only label</td>
+</tr>
+<tr>
+<td>Tasks need your laptop awake</td>
+<td>Tasks run <strong>in the cloud by default</strong> and survive a closed laptop; only <em>local-file / browser / computer-use</em> work needs the desktop app open</td>
+</tr>
+<tr>
+<td>&quot;Dispatch&quot; (phone → computer)</td>
+<td><strong>Retired</strong> — replaced by Projects + Cowork-in-the-cloud</td>
+</tr>
+<tr>
+<td>macOS-only</td>
+<td>Web, desktop (macOS/Windows; Linux beta), mobile (iOS/Android), and the Chrome side panel</td>
+</tr>
+<tr>
+<td><code>_MANIFEST.md</code> is an official pattern</td>
+<td><strong>Community convention</strong>, not an Anthropic feature — see the note in Practice 1. The documented equivalent is a per-folder <code>CLAUDE.md</code>, surfaced as &quot;Folder instructions&quot;</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Throughout this guide, read <strong>&quot;Cowork&quot;</strong> as shorthand for <em>doing agentic/file/multi-step work in unified Claude</em>, not as a separate product mode. Where a specific menu path is given, the current path is used; legacy paths are noted where they still differ.</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Part 1: Context Architecture (Practices 1–5)</h2></div><div class="h2rule"></div>
+<p>These five practices alone will transform your Cowork experience. Everything else builds on this foundation.</p>
+<h3>1. Build a <code>_MANIFEST.md</code> for Every Working Folder</h3>
+<p><strong>The problem:</strong> When you point Cowork at a folder, Claude reads everything — every file, every subfolder, every outdated draft and superseded version. One developer documented this after a 462-file consulting folder started producing contradictory output because Claude was pulling context from pricing models replaced three months earlier.</p>
+<p><strong>The fix:</strong> Drop a <code>_MANIFEST.md</code> into any working folder. The underscore prefix keeps it sorted to the top. Structure it in three tiers:</p>
+<table class="t">
+<thead>
+<tr>
+<th>Tier</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tier 1 — Canonical</strong></td>
+<td>Source-of-truth documents Claude must read first</td>
+<td>Brand guidelines, project brief, current strategy</td>
+</tr>
+<tr>
+<td><strong>Tier 2 — Domain</strong></td>
+<td>Subfolders loaded only when the task touches that domain</td>
+<td><code>/pricing</code> → pricing models, <code>/research</code> → competitor analysis</td>
+</tr>
+<tr>
+<td><strong>Tier 3 — Archival</strong></td>
+<td>Old drafts, superseded versions — ignored unless explicitly requested</td>
+<td>Previous revisions, deprecated reference material</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Starter template:</strong></p>
+<pre><code class="language-markdown"># _MANIFEST.md — [Project Name]
+Last updated: YYYY-MM-DD
+
+## Tier 1 — Canonical (always read first)
+- `project-brief.md` — Current scope, objectives, and success criteria
+- `brand-voice.md` — Tone, terminology, and style rules
+- `decisions-log.md` — Key decisions and rationale (see Practice 18)
+
+## Tier 2 — Domain (load only when relevant)
+- `/research/` — Competitor analysis, market data
+- `/pricing/` — Rate cards, pricing models
+- `/drafts/` — Work-in-progress deliverables
+
+## Tier 3 — Archival (ignore unless explicitly asked)
+- `/archive/` — Superseded versions, old drafts
+- `/reference/` — Background reading, not source-of-truth
+
+## ⚠️ Excluded
+- `/sensitive/` — Do not read or reference under any circumstances
+</code></pre>
+<blockquote>
+<p><strong>Rule of thumb:</strong> Folders under 10 files don't need one. Anything bigger — especially project folders that accumulate files over weeks — this is non-negotiable.</p>
+</blockquote>
+<blockquote>
+<p><strong>A note on <code>_MANIFEST.md</code>:</strong> This is a <strong>community convention</strong>, not an official Anthropic feature — it does not appear in Anthropic's documentation, and Claude has no built-in behavior that reads a file named <code>_MANIFEST.md</code>. It works because you <em>tell</em> Claude to read it (via your Instructions or the prompt). The documented, first-class equivalent is a per-folder <strong><code>CLAUDE.md</code></strong>, which Claude surfaces automatically as &quot;Folder instructions&quot; (<a href="https://claude.com/docs/cowork/overview.md">docs</a>). Many users keep both: a <code>CLAUDE.md</code> for behavior Claude loads on its own, and a <code>_MANIFEST.md</code> tiering map that your Instructions point Claude at. Use whichever your team will actually maintain.</p>
+</blockquote>
+<hr />
+<h3>2. Use &quot;Instructions for Claude&quot; as Your Permanent Operating System</h3>
+<p><strong>Path:</strong> <code>Settings → Your Claude → Instructions for Claude</code>
+<em>(Legacy separate-mode accounts: the old <code>Settings → Cowork → Global Instructions</code> path — removed from the current app on 15 December 2026.)</em></p>
+<p>Your standing instructions load <em>before everything else</em> — before your files, before your prompt, before Claude even looks at your folder. They're the baseline behavior that applies to every conversation, whether or not it turns into a multi-step task.</p>
+<p><strong>Example instructions:</strong></p>
+<pre><code>I'm [name], a [role]. Before starting any task, look for _MANIFEST.md and read
+Tier 1 files first. Always ask clarifying questions before executing. Show a
+brief plan before taking action. Default output format: .docx. Never use filler
+language. Never pad outputs. Quality bar: every deliverable should be
+client-ready without editing. If confidence is low, say so.
+</code></pre>
+<p><strong>Why it matters:</strong> Even your laziest, most rushed prompt still produces calibrated output. Claude always knows who you are, always reads the right files first, and always asks before guessing. Your Instructions for Claude handle the baseline — your prompt just handles the task.</p>
+<hr />
+<h3>3. Create Three Persistent Context Files</h3>
+<p>Create a folder called <code>00_Context</code> (so it sorts first) and add three files:</p>
+<table class="t">
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>What to Include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>about-me.md</code></td>
+<td>Professional identity</td>
+<td>What you actually do, who you serve, current priorities, 1–2 examples of your best work</td>
+</tr>
+<tr>
+<td><code>brand-voice.md</code></td>
+<td>Communication style</td>
+<td>Tone descriptors, preferred/banned words, formatting preferences, 2–3 paragraphs of your actual writing as reference</td>
+</tr>
+<tr>
+<td><code>working-style.md</code></td>
+<td>Collaboration rules</td>
+<td>Output format defaults, quality standards, things to avoid</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Starter template for <code>working-style.md</code>:</strong></p>
+<pre><code class="language-markdown"># Working Style
+
+## Collaboration Rules
+- Always show a plan before executing
+- Ask clarifying questions when the task is ambiguous
+- Flag low-confidence outputs explicitly
+
+## Output Defaults
+- Format: .docx unless specified
+- Length: concise — no padding or filler
+- Structure: executive summary first, details after
+
+## Quality Standards
+- Every deliverable should be client-ready without editing
+- Include sources/citations where applicable
+- Use specific numbers and examples, not generalities
+
+## Things to Avoid
+- AI filler language (&quot;delve&quot;, &quot;landscape&quot;, &quot;leverage&quot;, &quot;in today's world&quot;)
+- Bullet points where prose reads better
+- Hedging when you have the information to be direct
+- Repeating the prompt back to me before answering
+</code></pre>
+<p><strong>Key insight:</strong> These files compound. Refine them weekly. Every time Claude produces something you don't like, ask whether it's a prompt problem or a context problem. Nine times out of ten, it's context. Add one line to one file — permanent fix.</p>
+<hr />
+<h3>4. Use Folder Instructions for Project-Specific Context</h3>
+<p>The documented way to give a folder its own context is to drop a <strong><code>CLAUDE.md</code></strong> file into it. Claude reads it automatically and surfaces it as <strong>&quot;Folder instructions&quot;</strong> (<a href="https://claude.com/docs/cowork/overview.md">docs</a>). This is where you put project-specific rules: client name, project goals, terminology, deliverable formats, review deadlines. (Some community guides describe a right-click → &quot;Edit instructions&quot; menu; the official, portable method is the <code>CLAUDE.md</code> file, which also version-controls with your project.)</p>
+<p><strong>The three-layer stack:</strong></p>
+<pre><code>Instructions for Claude  →  Universal behavior (every conversation)
+Folder CLAUDE.md         →  Project context (per folder)
+Your Prompt              →  Specific task (per request)
+</code></pre>
+<p>Each layer is more specific than the last. This is how you go from &quot;generic AI&quot; to &quot;this sounds like someone who's been on my team for six months.&quot;</p>
+<hr />
+<h3>5. Scope Your Context Deliberately — Never Let Claude Read Everything</h3>
+<p>Claude's context window is large, but bigger context doesn't mean better output. The more irrelevant files Claude reads, the more noise enters its reasoning. (Current frontier Claude models carry very large context windows — but quality still peaks well below the maximum; see Practice 28.)</p>
+<p><strong>Add this to your Instructions for Claude:</strong></p>
+<pre><code>When starting any task, look for _MANIFEST.md first. Load Tier 1 files. Only
+load Tier 2 files when the task explicitly touches that domain. Never load
+Tier 3 files unless I specifically ask.
+</code></pre>
+<p><strong>For subagents:</strong></p>
+<pre><code>When decomposing tasks into subagents, give each subagent only the minimum
+context it needs for its specific subtask.
+</code></pre>
+<blockquote>
+<p>Deliberate context management is the single biggest differentiator between users who get inconsistent results and users who get reliable, high-quality output every time.</p>
+<p><strong>See also:</strong> Practice 28 explains <em>why</em> this matters at a technical level — LLM performance measurably degrades as the context window fills (a phenomenon called &quot;context rot&quot;).</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Part 2: Task Design (Practices 6–10)</h2></div><div class="h2rule"></div>
+<p>How you frame a task determines whether Cowork delivers a finished product or an expensive rough draft.</p>
+<h3>6. Define the End State, Not the Process</h3>
+<p>Cowork isn't a chatbot — it's a coworker. You don't tell a coworker <em>how</em> to do their job step by step. You tell them what &quot;done&quot; looks like.</p>
+<table class="t">
+<thead>
+<tr>
+<th>❌ Bad</th>
+<th>✅ Good</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Help me with my files.&quot;</td>
+<td>&quot;Organize all files in this folder into subfolders by client name. Use the format <code>YYYY-MM-DD-descriptive-name</code> for all filenames. Create a summary log documenting every change. Don't delete anything. If a file could belong to multiple clients, put it in <code>/needs-review</code>.&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every task prompt should answer three questions:</strong></p>
+<ol>
+<li>What does &quot;done&quot; look like?</li>
+<li>What are the constraints?</li>
+<li>What should Claude do when it's uncertain?</li>
+</ol>
+<hr />
+<h3>7. Always Request a Plan Before Execution</h3>
+<p><strong>Ensure this is in your Instructions for Claude</strong> (the Practice 2 example already includes it, but it's critical enough to call out as its own practice):</p>
+<pre><code>Show a brief plan before taking action on any task. Wait for my approval
+before executing.
+</code></pre>
+<p>This prevents 90% of Cowork disasters. Without it, Claude reads your prompt and immediately starts executing — sometimes misinterpreting one word and reorganizing three months of files in the wrong direction.</p>
+<p><strong>The cost:</strong> An extra 30 seconds per task.
+<strong>The benefit:</strong> You never have to undo a 20-minute autonomous mistake.</p>
+<hr />
+<h3>8. Tell Claude What to Do with Uncertainty</h3>
+<p>Practice 6's third question — &quot;What should Claude do when it's uncertain?&quot; — is so important it deserves its own practice. Most people give clear instructions for the happy path but say nothing about edge cases. Claude will guess — and its guesses are often wrong because it doesn't know your preferences for ambiguous situations.</p>
+<p><strong>Build uncertainty handling into every task:</strong></p>
+<pre><code>If a date isn't clear, mark it as VERIFY.
+If a file could go in multiple folders, put it in /needs-review.
+If you're less than 80% confident in a classification, flag it instead of guessing.
+</code></pre>
+<p>This transforms Cowork from a tool that sometimes produces errors into a tool that tells you exactly where it needs your judgment.</p>
+<hr />
+<h3>9. Batch Related Work into Single Sessions</h3>
+<p>Every Cowork session has startup cost — reading files, loading context, processing folder structure. Don't run five separate sessions for five related tasks. Run one:</p>
+<pre><code>I need to:
+1. Process this month's expense receipts
+2. Update the budget spreadsheet
+3. Generate a summary report
+4. Draft an email to finance
+5. Save everything to /monthly-reports/february
+</code></pre>
+<p>Claude plans all five tasks, shares context across them (receipt data feeds into the budget, which feeds into the report, which feeds into the email), and produces five connected deliverables in one run.</p>
+<blockquote>
+<p><strong>If you're hitting usage limits</strong>, this is usually the fix. Fewer sessions with more tasks per session is almost always better than many sessions with one task each.</p>
+</blockquote>
+<hr />
+<h3>10. Use Subagents Deliberately for Parallel Processing</h3>
+<p>When you give Cowork a task with independent parts, it can spin up multiple subagents to work simultaneously.</p>
+<p><strong>How to trigger it:</strong> Include <code>&quot;Spin up subagents to...&quot;</code> or <code>&quot;Work on these in parallel using subagents&quot;</code> in your prompt.</p>
+<p><strong>Example:</strong></p>
+<pre><code>I'm evaluating four vendors. Spin up subagents to research each one's pricing,
+support reputation, and integration options. Give me a comparison table.
+</code></pre>
+<p>Instead of researching sequentially (A → B → C → D), Cowork launches four parallel agents. A 40-minute task becomes 10 minutes.</p>
+<p><strong>Best suited for:</strong> Competitive analysis, multi-source research, batch file processing, multi-angle evaluations (financial, operational, customer experience), and any task where subtasks don't depend on each other.</p>
+<p><strong>Caveat:</strong> Parallel tasks consume more usage and work best on the most capable Claude models. Use them for complex tasks where the time savings justify the cost.</p>
+<blockquote>
+<p><strong>Terminology note:</strong> In unified Claude this surfaces to you as <em>&quot;several tasks running at the same time.&quot;</em> The fine-grained <strong>subagent</strong> model (each with its own isolated context window) is documented as a <strong>Claude Code</strong> feature, not a Cowork-user concept — so treat the &quot;subagent&quot; language here as the mechanism behind parallel tasks, not a button you press.</p>
+</blockquote>
+<blockquote>
+<p><strong>See also:</strong> Practice 28 explains why subagents matter for <em>quality</em>, not just speed — each subagent gets a fresh context window, preventing the performance degradation that occurs when a single agent's context fills up.</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Part 3: Automation &amp; Scheduling (Practices 11–13)</h2></div><div class="h2rule"></div>
+<p>This is where Cowork goes from productivity tool to autonomous system.</p>
+<h3>11. Schedule Recurring Tasks with <code>/schedule</code></h3>
+<p>Type <code>/schedule</code> in any Cowork task. Claude walks you through setting up automatic tasks — daily, weekly, monthly, or on demand.</p>
+<p><strong>High-value scheduled tasks:</strong></p>
+<table class="t">
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monday 7 AM</strong></td>
+<td>Check Slack channels and calendar for the week. Summarize what's coming up, flag items needing prep, save briefing to <code>/weekly-briefings</code>.</td>
+</tr>
+<tr>
+<td><strong>Friday 4 PM</strong></td>
+<td>Pull completed tasks from Asana, summarize weekly output, draft a status update, save to <code>/reports</code>.</td>
+</tr>
+<tr>
+<td><strong>Daily 9 AM</strong></td>
+<td>Research competitors for news, product updates, or pricing changes. Save a summary only if there's something new.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Where they run:</strong> Scheduled tasks run <strong>in the cloud by default</strong>, so they fire even with your laptop closed. Only if a task needs local files, the browser, or computer use must you set it to <em>&quot;Require this computer&quot;</em> — and that variant runs only when the desktop app is open. Manage schedules at <strong>Scheduled</strong> (<code>claude.ai/scheduled-task</code>).</p>
+<p><strong>Safety:</strong> Each scheduled run <strong>starts fresh</strong> with no memory of prior runs — put everything the task needs in its instructions. Prefer read-only, low-stakes work for unattended tasks; never schedule sends, purchases, or hard-to-undo file changes (<a href="https://claude.com/docs/cowork/scheduled-tasks.md">docs</a>).</p>
+</blockquote>
+<hr />
+<h3>12. Externalize Everything to Files — Build Once, Run Weekly</h3>
+<p>Unified Claude <em>does</em> now have a <strong>Memory</strong> feature and <strong>Projects</strong> that carry folders, instructions, and context across conversations — but you should still externalize anything that must be durable, auditable, and shareable. Memory is convenient; it is not a version-controlled record, it can be toggled off per conversation (via the <strong>+</strong> menu), and <strong>scheduled runs always start fresh with no memory of prior runs</strong>. Files are the source of truth; memory is a convenience layer on top.</p>
+<p><strong>The solution:</strong> Externalize everything that matters to files.</p>
+<table class="t">
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preferences</td>
+<td>Context files (<code>about-me.md</code>, <code>brand-voice.md</code>, <code>working-style.md</code>)</td>
+</tr>
+<tr>
+<td>Project plans</td>
+<td>Markdown documents in project folders</td>
+</tr>
+<tr>
+<td>Standard operating procedures</td>
+<td>Skill files</td>
+</tr>
+<tr>
+<td>Decisions and outcomes</td>
+<td>Log files</td>
+</tr>
+</tbody>
+</table>
+<p>One power user documented building a weekly review system: 1,500+ lines across five specialized subagent instructions. Built once, runs weekly — Claude reads the instructions, spins up five parallel agents with scoped permissions and defined outputs, and produces a complete weekly review without any new input.</p>
+<blockquote>
+<p>A well-documented workflow is portable, shareable, and version-controlled. It doesn't live in one AI's memory — it lives in your system.</p>
+</blockquote>
+<hr />
+<h3>13. Combine <code>/schedule</code> with Connectors for Real Automation</h3>
+<p>Scheduled tasks become genuinely powerful when combined with connectors.</p>
+<p><strong>Path:</strong> <code>Customize → Connectors</code> (Google Drive, Gmail, Microsoft 365, Slack, GitHub, and many more; <a href="https://claude.com/docs/connectors/getting-started.md">getting started</a>)</p>
+<blockquote>
+<p><strong>Safety:</strong> Set high-risk connector tools (anything that sends, posts, pays, or deletes) to <strong>&quot;Always ask&quot;</strong>, so that even Auto or scheduled runs pause on them (<a href="https://claude.com/docs/cowork/safety.md">safety</a>).</p>
+</blockquote>
+<p><strong>Examples:</strong></p>
+<pre><code>Every Monday: Pull all unread Slack messages from #product-feedback, categorize
+by theme, create a summary in Google Drive.
+
+Every morning: Check Gmail for invoices, extract amounts and dates, update the
+expenses spreadsheet in /finance.
+</code></pre>
+<p>This is where Cowork stops being a task executor and becomes an autonomous system: the scheduled task runs → the connector pulls live data → Claude processes it → the output appears in your folder or connected tool → you review when you're ready.</p>
+<p><strong>Start with:</strong> Slack and Gmail. Those two alone will save hours per week.</p>
+<hr />
+<div class="h2"><h2>Part 4: Plugins &amp; Skills (Practices 14–16)</h2></div><div class="h2rule"></div>
+<p>Plugins are Cowork's modular brain. Skills are its playbook.</p>
+<h3>14. Stack Plugins for Compound Capability</h3>
+<p>Each plugin bundles skills, slash commands, and subagent configurations for a specific domain. But plugins are <strong>composable</strong> — install multiple and use capabilities from all of them in a single task.</p>
+<p><strong>Example:</strong></p>
+<pre><code>Install: Data Analysis + Sales plugins
+
+Prompt: &quot;Analyze our Q1 pipeline data (use Data Analysis), identify the three
+weakest deals, and draft personalized follow-up emails for each (use Sales).&quot;
+</code></pre>
+<p><strong>Recommended stack approach:</strong> Keep 2 plugins always on (e.g., Productivity + Data Analysis), then rotate 1–2 based on current focus (Sales during outreach weeks, Marketing during content weeks).</p>
+<p><strong>Path:</strong> Open <strong>Customize</strong> (or <strong>Plugins / Explore</strong>) to browse available plugins. Type <code>/</code> or click <code>+</code> during any conversation to see slash commands from installed plugins.</p>
+<hr />
+<h3>15. Build Custom Skills for Repeatable Workflows</h3>
+<p>A skill is a markdown file that teaches Claude how to approach a specific, repeatable task. Structure:</p>
+<pre><code class="language-markdown"># [Skill Name]
+
+## Purpose
+What this skill does.
+
+## Inputs
+What information Claude needs.
+
+## Process
+Step-by-step instructions.
+
+## Output
+What the finished deliverable looks like.
+
+## Constraints
+Rules and guardrails.
+</code></pre>
+<p><strong>Example — &quot;Weekly Article Drafting&quot; skill:</strong></p>
+<table class="t">
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Draft a 2,000-word article from a topic and outline</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>Topic, outline, target audience, key evidence</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Research via web search, draft sections, match <code>brand-voice.md</code>, generate visual suggestions and quotable lines</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>.docx</code> file in <code>/articles/drafts</code></td>
+</tr>
+<tr>
+<td><strong>Constraints</strong></td>
+<td>No AI filler language, no padding, minimum 8 evidence points</td>
+</tr>
+</tbody>
+</table>
+<p>Now <code>&quot;Run my article drafting skill on [topic]&quot;</code> produces a publication-ready draft. The skill encodes everything you'd normally spend 20 minutes explaining in a prompt.</p>
+<p>Save custom skills as <code>.md</code> files in your working folder or upload them through the Customize menu.</p>
+<p><strong>Before building from scratch, check what already exists.</strong> Anthropic's official plugin library includes 11+ role-specific plugins: Productivity, Enterprise Search, Sales, Finance, Legal, Marketing, Data Analysis, Software Development, Customer Support, Creative Production, and Project Management. Browse them at <code>github.com/anthropics/knowledge-work-plugins</code> or directly via <strong>Customize → Plugins</strong>.</p>
+<hr />
+<h3>16. Use Plugin Create to Build Plugins Conversationally</h3>
+<p>Cowork includes <strong>Plugin Create</strong>, a built-in plugin that walks you through building custom plugins from scratch. Say: <code>&quot;Help me create a plugin for [your workflow].&quot;</code> Claude walks you through defining skills, slash commands, and configuration conversationally — no code, no GitHub, no markdown syntax to learn.</p>
+<p><strong>For teams, this is transformative:</strong> One person builds a plugin for your team's standard processes. Everyone installs it. The whole team produces consistent, on-brand, process-compliant output because the standards live in the plugin, not in individual memory.</p>
+<blockquote>
+<p><strong>Enterprise note:</strong> Anthropic launched a private plugin marketplace in early 2026 (24 February 2026). Admins can create, curate, and distribute custom plugins across the organization.</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Part 5: Safety &amp; Efficiency (Practice 17)</h2></div><div class="h2rule"></div>
+<h3>17. Treat Cowork Like a Powerful Employee, Not a Toy</h3>
+<p>Cowork has real file system access — it can create, move, rename, and (with permission) delete files on your actual computer. It can browse the web, interact with connected tools, and run for hours unsupervised.</p>
+<p><strong>Non-negotiable safety practices:</strong></p>
+<table class="t">
+<thead>
+<tr>
+<th>Practice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Back up before experimenting</strong></td>
+<td>Especially with file organization tasks. &quot;Most of the time&quot; isn't good enough for client contracts.</td>
+</tr>
+<tr>
+<td><strong>Isolate sensitive files</strong></td>
+<td>Financial documents, passwords, personal information — keep them in folders Cowork never touches. Don't grant access to your entire Documents directory.</td>
+</tr>
+<tr>
+<td><strong>Default to &quot;Don't delete anything&quot;</strong></td>
+<td>Even with deletion protection, it's better to prevent the request entirely.</td>
+</tr>
+<tr>
+<td><strong>Monitor first runs of new workflows</strong></td>
+<td>Watch what Claude does. Read the plan. Check the output. Earn trust before stepping away.</td>
+</tr>
+<tr>
+<td><strong>Be aware of prompt injection risk</strong></td>
+<td>Don't point Cowork at untrusted file sources or unfamiliar URLs without reviewing them first.</td>
+</tr>
+<tr>
+<td><strong>Be cautious with Chrome extension</strong></td>
+<td>Anthropic warns: &quot;Cowork has access to Claude in Chrome; we strongly advise against using Claude in Chrome to manage or take actions involving sensitive information.&quot; Web content is a primary vector for prompt injection attacks.</td>
+</tr>
+<tr>
+<td><strong>Verify MCP connectors and plugins</strong></td>
+<td>Each plugin you install expands Claude's scope of action. Only install verified plugins and connectors you trust — each one introduces new attack surface.</td>
+</tr>
+<tr>
+<td><strong>Track your usage</strong></td>
+<td>Complex multi-step tasks with subagents are compute-intensive. Batch related work, use <code>&quot;revise section 2 only&quot;</code> instead of <code>&quot;redo everything&quot;</code>, and pre-load context through files instead of re-explaining in chat.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="h2"><h2>Part 6: Continuity &amp; Quality Assurance (Practices 18–22)</h2></div><div class="h2rule"></div>
+<p>These five practices close the gaps the original 17 leave open — session-to-session continuity, output validation, error recovery, and iterative improvement.</p>
+<h3>18. Maintain a <code>decisions-log.md</code> for Session-to-Session Continuity</h3>
+<p><strong>The gap:</strong> Practice 12 says to externalize everything to files, but doesn't say <em>what</em> to capture or <em>when</em>. Without a structured handoff, you lose the reasoning behind decisions — and end up relitigating them in future sessions.</p>
+<p><strong>The fix:</strong> Add a <code>decisions-log.md</code> to every active project folder. At the end of each significant session, append what was decided, why, and what's next.</p>
+<p><strong>Template:</strong></p>
+<pre><code class="language-markdown"># Decisions Log — [Project Name]
+
+## YYYY-MM-DD — [Brief Topic]
+**Decision:** What was decided
+**Rationale:** Why (key factors, tradeoffs considered)
+**Alternatives rejected:** What was considered and dropped
+**Next steps:** What follows from this decision
+**Status:** Active / Superseded by [date]
+</code></pre>
+<p><strong>Example entry:</strong></p>
+<pre><code class="language-markdown">## 2025-03-01 — Pricing Model Selection
+**Decision:** Adopted tiered pricing (Starter / Pro / Enterprise)
+**Rationale:** Usage-based model created unpredictable revenue; tiered aligns
+with competitor benchmarks and simplifies sales conversations.
+**Alternatives rejected:** Usage-based (unpredictable), flat-rate (leaves
+money on the table for enterprise)
+**Next steps:** Draft rate card, update sales deck
+**Status:** Active
+</code></pre>
+<p><strong>Why it matters:</strong> When Cowork reads this file in a future session, it instantly understands not just <em>what</em> you decided but <em>why</em> — so it doesn't suggest alternatives you've already rejected. Add this to your <code>_MANIFEST.md</code> as a Tier 1 file.</p>
+<blockquote>
+<p><strong>Pro tip:</strong> End complex sessions with <code>&quot;Summarize the key decisions from this session in a format I can append to my decisions-log.md.&quot;</code> Claude writes the entry for you.</p>
+</blockquote>
+<hr />
+<h3>19. Build a Self-Review Step into Complex Workflows</h3>
+<p><strong>The gap:</strong> The original 17 practices focus on getting Claude to produce output — but say nothing about having it <em>validate</em> that output before delivering it.</p>
+<p><strong>The fix:</strong> For any high-stakes or multi-step task, add a self-review instruction:</p>
+<pre><code>After completing the deliverable:
+1. Re-read the original brief / task prompt
+2. Check the output against each stated requirement — list which are met and
+   which are missing
+3. Flag any sections where you're below 80% confidence
+4. Suggest 2–3 specific improvements you'd make with more time or information
+</code></pre>
+<p><strong>For skills files</strong>, add a <code>## Quality Checks</code> section:</p>
+<pre><code class="language-markdown">## Quality Checks
+Before delivering, verify:
+- [ ] All sections from the brief are addressed
+- [ ] No AI filler language (&quot;delve&quot;, &quot;landscape&quot;, &quot;in today's world&quot;)
+- [ ] Specific numbers/examples used instead of generalities
+- [ ] Sources cited where claims are made
+- [ ] Output length matches specification (±10%)
+- [ ] Consistent terminology throughout (check against project glossary)
+</code></pre>
+<p><strong>Why it matters:</strong> Claude doesn't automatically cross-check its output against your requirements — it drafts forward, like any fast worker. A review step catches misses <em>before</em> they reach you. This is especially important for long outputs where early instructions can drift out of context.</p>
+<hr />
+<h3>20. Create a Rollback Protocol for File Operations</h3>
+<p><strong>The gap:</strong> Practice 17 says &quot;back up before experimenting,&quot; but doesn't provide a systematic approach. When Cowork reorganizes 200 files and something goes wrong, &quot;I should have backed up&quot; isn't a recovery plan.</p>
+<p><strong>The fix:</strong> Build a rollback protocol into any file-manipulation task:</p>
+<pre><code>Before making any file changes:
+1. Create a timestamped snapshot folder: /backups/YYYY-MM-DD-HHMM-[task-name]/
+2. Copy (not move) all affected files to the snapshot folder
+3. Generate a change manifest: a log of every planned operation
+   (source → destination, old name → new name)
+4. Execute changes only after snapshot is confirmed complete
+5. Save the final change manifest to the snapshot folder
+</code></pre>
+<p><strong>Add to your Instructions for Claude:</strong></p>
+<pre><code>For any task involving file moves, renames, or reorganization: always create a
+backup snapshot and change manifest before executing. Save both to /backups/.
+</code></pre>
+<p><strong>Recovery is now simple:</strong> If anything goes wrong, you have the original files <em>and</em> a complete log of what was changed. You can restore manually or ask Claude to reverse the manifest.</p>
+<blockquote>
+<p><strong>For critical folders:</strong> Consider a stricter protocol — <code>&quot;Generate the change manifest and show it to me. Do not execute until I approve.&quot;</code> This combines Practice 7 (plan before execution) with file-level safety.</p>
+</blockquote>
+<hr />
+<h3>21. Use Incremental Refinement Instead of Full Regeneration</h3>
+<p><strong>The gap:</strong> When output isn't right, most users re-run the entire task. This is slow, expensive, and often introduces new problems in sections that were already correct.</p>
+<p><strong>The fix:</strong> Always refine surgically:</p>
+<table class="t">
+<thead>
+<tr>
+<th>❌ Wasteful</th>
+<th>✅ Efficient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;This report isn't quite right, redo it.&quot;</td>
+<td>&quot;Section 3 needs more specific data points. The executive summary should lead with the cost savings figure. Everything else is good — don't touch it.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Rewrite this email.&quot;</td>
+<td>&quot;Make the subject line more urgent. Shorten paragraph 2 to two sentences. Keep the rest.&quot;</td>
+</tr>
+<tr>
+<td>&quot;This deck needs work.&quot;</td>
+<td>&quot;Slide 4 data is outdated — update with Q1 numbers. Add a competitor comparison to slide 7. Slides 1–3 and 5–6 are final.&quot;</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Add to your Instructions for Claude:</strong></p>
+<pre><code>When I ask for revisions, only modify the specific sections I mention.
+Do not alter sections I haven't flagged unless they're directly affected
+by the requested changes.
+</code></pre>
+<p><strong>Why it matters:</strong> Beyond saving tokens and time, this preserves the parts that already match your voice and standards. Full regeneration resets <em>everything</em> — including the sections Claude got right on the first pass.</p>
+<hr />
+<h3>22. Run a Monthly System Audit on Your Cowork Setup</h3>
+<p><strong>The gap:</strong> The original guide has a great implementation checklist, but no practice for maintaining and improving your system over time. Context files go stale. Skills drift from actual workflows. Manifest files reference files that have been moved.</p>
+<p><strong>The fix:</strong> Schedule a monthly review (ideally, use <code>/schedule</code> to remind you):</p>
+<p><strong>Monthly audit checklist:</strong></p>
+<pre><code class="language-markdown"># Cowork System Audit — [Month YYYY]
+
+## Context Files
+- [ ] `about-me.md` — Does this still reflect my current role and priorities?
+- [ ] `brand-voice.md` — Any new preferences to add? Any banned words to update?
+- [ ] `working-style.md` — Are the quality standards still calibrated?
+
+## Manifest Files
+- [ ] Do all referenced files still exist at the listed paths?
+- [ ] Are tier assignments still correct? (Has a Tier 2 file become Tier 1?)
+- [ ] Any new files that need to be added?
+- [ ] Any files that should move to Tier 3 / Archival?
+
+## Skills &amp; Plugins
+- [ ] Are custom skills still aligned with actual workflows?
+- [ ] Any new repeatable tasks that deserve their own skill?
+- [ ] Are installed plugins still relevant to current work?
+
+## Decisions Log
+- [ ] Any decisions now superseded that should be marked?
+- [ ] Any recurring session topics that indicate a missing decision?
+
+## Global &amp; Folder Instructions
+- [ ] Anything to add based on recurring output issues?
+- [ ] Any rules that are now unnecessary or counterproductive?
+
+## Performance Notes
+- [ ] What worked well this month?
+- [ ] What produced poor output? Root cause: prompt, context, or skill?
+- [ ] Any new workflows to build for next month?
+</code></pre>
+<p><strong>Why it matters:</strong> Your Cowork system is a living thing. The initial setup from the implementation checklist gets you 80% of the way there, but the compounding gains come from iterating monthly. The users who get the best results aren't the ones with the best initial setup — they're the ones who refine consistently.</p>
+<hr />
+<div class="h2"><h2>Part 7: Workflow Intelligence (Practices 23–30)</h2></div><div class="h2rule"></div>
+<p>These seven practices come from Anthropic's official documentation, power-user workflows shared on X and Substack, and community-discovered patterns that address critical gaps in how most people actually use Cowork day-to-day.</p>
+<h3>23. Use a Dedicated Working Folder — Never Grant Access to Your Entire System</h3>
+<p><strong>Source:</strong> Anthropic's official safety guide, CC for Everyone, QuantumByte, DataCamp — virtually every serious Cowork guide leads with this.</p>
+<p><strong>The problem:</strong> The single most common beginner mistake is granting Cowork access to your Documents folder or home directory. Claude can then read, write, rename, and delete across your entire file tree. One user reported Cowork accidentally deleting 11GB of files.</p>
+<p><strong>The fix:</strong> Create a dedicated sandbox:</p>
+<pre><code>~/Cowork-Projects/           ← Grant access to THIS folder only
+├── 00_Context/              ← Your persistent context files
+├── client-alpha/            ← Project folders with their own _MANIFEST.md
+├── client-beta/
+├── backups/                 ← Rollback snapshots (Practice 20)
+└── inbox/                   ← Drop zone for files you want Claude to process
+</code></pre>
+<p><strong>Rules:</strong></p>
+<ul>
+<li><strong>Copy files in</strong> — don't grant Claude access to originals. Work on copies inside your sandbox.</li>
+<li><strong>Never include:</strong> password managers, <code>.ssh</code> keys, financial documents, credentials files, or anything you can't afford to lose.</li>
+<li><strong>Use the <code>inbox/</code> pattern:</strong> Drop files you want processed into an inbox subfolder. Tell Claude to process everything in <code>inbox/</code> and save output to the project folder. This keeps input and output separated.</li>
+</ul>
+<blockquote>
+<p><strong>Foundational prerequisite:</strong> This should be the very first thing you do — before context files, before your Instructions for Claude, before anything else. Every other practice in this guide assumes you've already sandboxed Claude's access.</p>
+</blockquote>
+<hr />
+<h3>24. Match the Request to the Work — Don't Burn Usage on Simple Questions</h3>
+<p><strong>Source:</strong> Anthropic's official usage guidance, multiple community guides, usage-limit complaints on X.</p>
+<blockquote>
+<p><strong>Unified-Claude update:</strong> There is no longer a &quot;Chat mode&quot; vs &quot;Cowork mode&quot; to pick between — every conversation can go agentic. So this is no longer <em>which product to open</em>; it's <em>how you phrase the request and whether you let it spin up a multi-step task</em>. The cost logic is unchanged: a heavyweight agentic run with parallel tasks uses far more of your allocation than a one-shot answer.</p>
+</blockquote>
+<p><strong>The decision framework:</strong></p>
+<table class="t">
+<thead>
+<tr>
+<th>Keep it lightweight (one-shot) when...</th>
+<th>Let it run as a task when...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quick Q&amp;A, brainstorming, ideation</td>
+<td>The work involves multiple files</td>
+</tr>
+<tr>
+<td>One-off writing that doesn't need a file deliverable</td>
+<td>You need real <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, or <code>.pdf</code> output</td>
+</tr>
+<tr>
+<td>Summarizing a single uploaded document</td>
+<td>Multi-step workflows with dependencies</td>
+</tr>
+<tr>
+<td>Code explanation or a quick debug</td>
+<td>File organization, batch operations</td>
+</tr>
+<tr>
+<td>Anything you'd ask a colleague in passing</td>
+<td>Anything you'd delegate to an assistant for an hour</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The cost difference is significant.</strong> A complex multi-step task — especially one that fans out into several parallel tasks — can use as much of your quota as dozens of ordinary messages. Pro-plan users hit limits especially fast.</p>
+<p><strong>Rule of thumb:</strong> If the request doesn't need file access or autonomous multi-step execution, ask for a direct answer. Save the heavyweight agentic runs for work that genuinely benefits from them.</p>
+<hr />
+<h3>25. Pre-Answer Claude's Likely Clarifying Questions in Your Prompt</h3>
+<p><strong>Source:</strong> TechySurgeon (Duke surgeon running 5 parallel workflows), AI Ungeeked, community feedback on X.</p>
+<p><strong>The problem:</strong> Claude frequently stops mid-task to ask clarifying questions about audience, scope, format, or level of detail. Every pause breaks the &quot;fire-and-forget&quot; workflow and forces you to check back.</p>
+<p><strong>The fix:</strong> Anticipate and front-load answers to Claude's most common questions:</p>
+<pre><code>Create a Q1 performance report from the data in /finance.
+
+Context you'll need:
+- Audience: Executive team (non-technical, wants high-level insights)
+- Format: .docx with executive summary on page 1
+- Length: 3–5 pages
+- Tone: Professional but direct, no hedging
+- Data scope: January–March 2026 only
+- Include: Revenue trends, cost breakdowns, YoY comparison
+- Exclude: Individual employee performance data
+- If data is missing or ambiguous: Flag it in a &quot;Data Gaps&quot; section, don't guess
+- Save to: /reports/Q1-2026-performance.docx
+</code></pre>
+<p><strong>Build a &quot;pre-answer template&quot; into your custom skills:</strong></p>
+<pre><code class="language-markdown">## Standard Pre-Answers (include in every skill)
+- Audience: [who reads this]
+- Format: [file type and structure]
+- Length: [target size]
+- Tone: [voice reference — see brand-voice.md]
+- Uncertainty handling: [what to do with ambiguity]
+- Output location: [where to save]
+</code></pre>
+<p><strong>Why it matters:</strong> Every question Claude asks mid-task is a workflow interruption. If you're dispatching five tasks before breakfast (as power users do), you want zero interruptions. Front-loading context means Claude can run autonomously from start to finish.</p>
+<hr />
+<h3>26. Steer Mid-Task Instead of Restarting</h3>
+<p><strong>Source:</strong> Anthropic's official documentation (&quot;You can jump in to course-correct or provide additional direction mid-task&quot;), ProductCompass, SpectrumAI.</p>
+<p><strong>The gap most users miss:</strong> When output starts going in the wrong direction, most people cancel the session and start over. But Cowork supports live steering — you can redirect Claude while it's working.</p>
+<p><strong>How to steer effectively:</strong></p>
+<pre><code>[Claude is mid-task, working on a report]
+
+You: &quot;Pause. The competitive analysis section is too focused on pricing.
+Shift the emphasis to integration capabilities and API quality.
+Continue from where you are — don't restart the report.&quot;
+</code></pre>
+<p><strong>When to steer vs. restart:</strong></p>
+<table class="t">
+<thead>
+<tr>
+<th>Steer</th>
+<th>Restart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction is slightly off but structure is good</td>
+<td>Fundamental misunderstanding of the task</td>
+</tr>
+<tr>
+<td>One section needs different emphasis</td>
+<td>Wrong files loaded, wrong project context</td>
+</tr>
+<tr>
+<td>Tone/style isn't matching</td>
+<td>Task was underdefined and needs a new prompt</td>
+</tr>
+<tr>
+<td>Missing a specific requirement you forgot to mention</td>
+<td>More than 50% of work needs redoing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters:</strong> Steering preserves the work Claude has already done correctly. Restarting throws away good output and burns your token budget from scratch. Think of it like giving feedback to an employee mid-project — you don't fire them and rehire someone else because paragraph 3 needs work.</p>
+<hr />
+<h3>27. Leverage Cross-App Workflows (Excel ↔ PowerPoint)</h3>
+<p><strong>Source:</strong> Anthropic's February 24, 2026 enterprise update, eWeek, official Cowork documentation.</p>
+<p><strong>What's new:</strong> Claude can now open, edit, and pass context between the Excel and PowerPoint add-ins during a single Cowork session. This means a single task can span both applications without you re-explaining context.</p>
+<p><strong>Example workflow:</strong></p>
+<pre><code>Analyze the Q1 sales data in /data/q1-sales.xlsx:
+1. In Excel: Calculate revenue by region, identify top 5 products, compute
+   YoY growth rates, and create summary charts
+2. In PowerPoint: Create a 10-slide executive presentation using the Excel
+   analysis — include the charts, key insights, and recommendations
+3. Save both files to /reports/Q1-2026/
+</code></pre>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>Both the <strong>Claude in Excel</strong> and <strong>Claude in PowerPoint</strong> add-ins must be installed</li>
+<li>Currently available on Mac for Max, Team, and Enterprise plans (Windows coming)</li>
+</ul>
+<p><strong>Why it matters:</strong> This eliminates the most common manual step in office work — exporting data from a spreadsheet and rebuilding it in a presentation. Claude carries the context between apps, so the presentation directly reflects the analysis without you copying numbers or re-creating charts.</p>
+<blockquote>
+<p><strong>Also worth knowing (late 2026):</strong> Beyond the Office add-ins, unified Claude ships first-party artifact builders — <strong>Claude Docs</strong>, <strong>Claude Slides</strong>, and <strong>Claude Design</strong> (Design and Slides reached general availability on 24 November 2026). These produce shareable documents, decks, and designs you can export to PDF/PPTX directly, without an Office add-in — a good fit when the deliverable lives in Claude rather than in a corporate Office estate.</p>
+</blockquote>
+<blockquote>
+<p><strong>Caution from Anthropic's safety guide:</strong> Data from one application may flow into another during a Cowork session. Avoid working with sensitive information in these add-ins while Cowork is active.</p>
+</blockquote>
+<hr />
+<h3>28. Combat Context Rot — Use Subagents for Quality, Not Just Speed</h3>
+<p><strong>Source:</strong> ProductTalk's &quot;Context Rot&quot; article, Chroma research on LLM degradation, Maven course on agent context engineering.</p>
+<p><strong>The insight most guides miss:</strong> Practice 10 frames subagents purely as a speed optimization — do four things in parallel instead of sequentially. But subagents serve a more important purpose: <strong>preventing context rot</strong>.</p>
+<p><strong>What is context rot?</strong> LLM performance measurably degrades as the context window fills up. Research by Chroma demonstrates that the more tokens you stuff into context, the less effectively the model uses them. Current Claude models carry large context windows (hundreds of thousands to over a million tokens, depending on the model), but quality peaks well below maximum capacity.</p>
+<p><strong>How subagents fix this:</strong></p>
+<pre><code>Main Agent                    Subagent A          Subagent B          Subagent C
+┌──────────────┐             ┌─────────┐         ┌─────────┐         ┌─────────┐
+│ Orchestrates │────────────►│ Fresh   │         │ Fresh   │         │ Fresh   │
+│ task, holds  │             │ context │         │ context │         │ context │
+│ minimal      │◄────────────│ window  │         │ window  │         │ window  │
+│ context      │             │ → clean │         │ → clean │         │ → clean │
+│              │◄────────────│ output  │         │ output  │         │ output  │
+│  Synthesizes │◄────────────│         │         │         │         │         │
+└──────────────┘             └─────────┘         └─────────┘         └─────────┘
+</code></pre>
+<p>Each subagent gets a <strong>fresh, scoped context window</strong> with only the files it needs. It never sees the accumulated noise from other subtasks. The main agent then synthesizes clean outputs — not degraded ones.</p>
+<p><strong>When to force subagent decomposition for quality (not just speed):</strong></p>
+<ul>
+<li>Research tasks requiring 10+ source documents</li>
+<li>Any task where the total input exceeds ~50K tokens</li>
+<li>Multi-section reports where each section draws from different data</li>
+<li>Tasks where you've noticed quality dropping in later sections</li>
+</ul>
+<p><strong>Prompt pattern:</strong></p>
+<pre><code>Decompose this into subagents — one per section. Each subagent should only
+load the specific source files relevant to its section. The main agent should
+synthesize the subagent outputs into a coherent final deliverable.
+</code></pre>
+<hr />
+<h3>29. Draft Your Task Prompt in a Lightweight Turn First</h3>
+<p><strong>Source:</strong> AI Ungeeked newsletter, community tip from multiple X posts.</p>
+<blockquote>
+<p><strong>Unified-Claude update:</strong> You no longer switch to a separate &quot;Chat&quot; product for this — you simply draft the prompt in a quick one-shot exchange (in Claude, or any cheap assistant) <em>before</em> you let it kick off the full task. Same idea, same payoff.</p>
+</blockquote>
+<p><strong>The meta-tip most people overlook:</strong> A quick, lightweight exchange is excellent for writing a better task prompt. This is especially useful when you're new to a task type you haven't automated before.</p>
+<p><strong>The workflow:</strong></p>
+<ol>
+<li><strong>In Chat:</strong> Describe what you want in plain English — messy, incomplete, stream-of-consciousness is fine</li>
+<li><strong>Ask Chat:</strong> &quot;Turn this into a detailed Cowork prompt. Include the end state, constraints, uncertainty handling, and output format. Flag any edge cases I might have missed.&quot;</li>
+<li><strong>Review:</strong> Chat will produce a structured, comprehensive prompt</li>
+<li><strong>Copy → Cowork:</strong> Paste the refined prompt into a Cowork task</li>
+</ol>
+<p><strong>Example:</strong></p>
+<pre><code>[In Chat]
+You: &quot;I have a folder of customer interview transcripts. I need to find
+patterns and make a report. There's like 20 files.&quot;
+
+Chat output:
+&quot;Here's your Cowork prompt:
+
+Read all documents in /research/interviews/. Create a synthesis report with:
+- Executive summary (1 page max)
+- Key themes with supporting quotes and source files cited
+- Contradictions between sources
+- Patterns segmented by customer tier (enterprise vs. SMB)
+- Specific feature requests mentioned (with frequency counts)
+- Questions that remain unanswered
+- Confidence level for each finding (high/medium/low)
+
+Save to /research/outputs/interview-synthesis.docx.
+If any transcript is unreadable or ambiguous, list it in an appendix
+rather than guessing at content.&quot;
+</code></pre>
+<p><strong>Why it matters:</strong> Chat tokens are cheap. Cowork tokens are expensive. Spending 2 minutes in Chat to craft a precise prompt saves you from a 20-minute Cowork session that produces the wrong output because the prompt was vague.</p>
+<blockquote>
+<p><strong>Bonus:</strong> Save your best refined prompts as custom skills (Practice 15). The first time you use Chat to draft a prompt, it's a one-off. The second time, it should already be a skill.</p>
+</blockquote>
+<hr />
+<h3>30. Always Review Before You Ship — You Own the Output</h3>
+<p><strong>The practice that makes every other practice matter.</strong></p>
+<p>Cowork is powerful enough to produce client-ready deliverables autonomously. It organizes 300 files in minutes. It drafts reports, builds presentations, processes invoices, and sends emails — all without you watching. That power makes this final practice the most important one in the guide: <strong>every output needs a human quality gate before it leaves your desk.</strong></p>
+<p>As one surgeon who dispatches five parallel Cowork tasks before breakfast puts it: <em>&quot;The value is in the first draft and the organization, not in unreviewed automation.&quot;</em></p>
+<p><strong>What to check before shipping any Cowork output:</strong></p>
+<pre><code>□ Factual accuracy   — Are the numbers, names, and dates correct?
+□ Completeness       — Did Claude address every requirement in your prompt?
+□ Tone and voice     — Does this sound like you, or does it sound like AI?
+□ Sensitivity        — Does the output contain anything confidential, incorrect,
+                       or inappropriate for the audience?
+□ File integrity     — Did Claude save to the right location? Are all files
+                       present and formatted correctly?
+□ Hallucination scan — Did Claude cite sources that don't exist or invent data
+                       points? (This still happens, especially in research tasks.)
+</code></pre>
+<p><strong>Build this into your system, not your willpower:</strong></p>
+<ul>
+<li><strong>Practice 19</strong> (self-review step) catches many issues <em>before</em> output reaches you</li>
+<li><strong>Practice 7</strong> (plan before execution) prevents structural mistakes early</li>
+<li><strong>Practice 8</strong> (uncertainty handling) forces Claude to flag what it's unsure about instead of guessing</li>
+</ul>
+<p>But none of these replace your judgment. Claude is the drafter. You are the editor. The 29 practices before this one make Claude's drafts so good that your review takes minutes instead of hours — but the review itself is non-negotiable.</p>
+<p><strong>The mindset:</strong> Cowork doesn't eliminate your work. It eliminates your <em>busywork</em>. Your job shifts from doing the work to directing the work and quality-checking the output. That's a fundamentally better use of your time — but only if you take the quality-checking part seriously.</p>
+<blockquote>
+<p><strong>This is where the &quot;coworker&quot; metaphor earns its name.</strong> A good coworker produces excellent first drafts. A great manager reviews them before they go out the door. The 30 practices in this guide make Claude the best coworker you've ever had. The review step makes you the manager who ensures nothing ships until it's right.</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Implementation Checklist</h2></div><div class="h2rule"></div>
+<table class="t">
+<thead>
+<tr>
+<th>Timeframe</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Today</strong> (30 min)</td>
+<td>Create a dedicated working folder (Practice 23). Create your three context files (<code>about-me.md</code>, <code>brand-voice.md</code>, <code>working-style.md</code>). Set your Instructions for Claude. This alone puts you ahead of 95% of Cowork users.</td>
+</tr>
+<tr>
+<td><strong>This week</strong></td>
+<td>Add a folder <code>CLAUDE.md</code> (and, if you like, a <code>_MANIFEST.md</code>) to your most-used project folder. Install 2–3 role-matched plugins. Set up one scheduled task. Start a <code>decisions-log.md</code>. Draft one task prompt in a lightweight turn first (Practice 29).</td>
+</tr>
+<tr>
+<td><strong>This month</strong></td>
+<td>Build your first custom skill for your most repeated workflow. Experiment with subagents on a complex research task. Refine your context files based on output quality. Add self-review steps to your highest-stakes skills. Install the Excel + PowerPoint add-ins if applicable (Practice 27).</td>
+</tr>
+<tr>
+<td><strong>Monthly</strong> (ongoing)</td>
+<td>Run the system audit (Practice 22). Update manifests, context files, and skills. Mark superseded decisions. Identify new workflows to automate. Review every output before it ships (Practice 30 — always).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="h2"><h2>Quick Reference: What to Add Where</h2></div><div class="h2rule"></div>
+<table class="t">
+<thead>
+<tr>
+<th>When you notice...</th>
+<th>Update this file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude uses wrong tone or language</td>
+<td><code>brand-voice.md</code></td>
+</tr>
+<tr>
+<td>Claude doesn't understand your role or priorities</td>
+<td><code>about-me.md</code></td>
+</tr>
+<tr>
+<td>Claude formats output wrong or asks unnecessary questions</td>
+<td><code>working-style.md</code></td>
+</tr>
+<tr>
+<td>Claude reads outdated or irrelevant files</td>
+<td><code>_MANIFEST.md</code></td>
+</tr>
+<tr>
+<td>Claude re-suggests rejected approaches</td>
+<td><code>decisions-log.md</code></td>
+</tr>
+<tr>
+<td>Claude repeats setup you always have to explain</td>
+<td>Custom skill file</td>
+</tr>
+<tr>
+<td>Claude needs consistent behavior across all conversations</td>
+<td>Instructions for Claude (Settings → Your Claude)</td>
+</tr>
+<tr>
+<td>Claude needs project-specific behavior</td>
+<td>Folder Instructions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="h2"><h2>Quick Reference: Lightweight vs. Agentic Task Decision Matrix</h2></div><div class="h2rule"></div>
+<p><em>(In unified Claude you don't switch products — this is about how much work to let a single request spin up.)</em></p>
+<table class="t">
+<thead>
+<tr>
+<th>Signal</th>
+<th>→ Treat as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Quick question about...&quot;</td>
+<td>Lightweight one-shot</td>
+</tr>
+<tr>
+<td>&quot;Help me think through...&quot;</td>
+<td>Lightweight one-shot</td>
+</tr>
+<tr>
+<td>&quot;Organize / process / create files...&quot;</td>
+<td>Agentic task</td>
+</tr>
+<tr>
+<td>&quot;Analyze these 15 documents and produce a report...&quot;</td>
+<td>Agentic task</td>
+</tr>
+<tr>
+<td>Task needs file access</td>
+<td>Agentic task</td>
+</tr>
+<tr>
+<td>Task is a one-off Q&amp;A</td>
+<td>Lightweight one-shot</td>
+</tr>
+<tr>
+<td>You want a <code>.docx</code> / <code>.xlsx</code> / <code>.pptx</code> / <code>.pdf</code> output</td>
+<td>Agentic task</td>
+</tr>
+<tr>
+<td>You're hitting usage limits</td>
+<td>Keep simple asks lightweight; batch the heavy work</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><strong>The core principle behind all 30 practices:</strong> Invest in setup. Reduce prompting. Review before shipping. The people thriving with Claude spent an afternoon building their context architecture — folder <code>CLAUDE.md</code> files, Instructions for Claude, context files, custom skills — and now write ten-word prompts that produce client-ready deliverables. The difference between Claude as a toy and Claude as a system is these practices and about two hours of initial setup. The gap compounds monthly.</p>
+<p>Happy Coworking. 🤝</p>
+</blockquote>
+<hr />
+<div class="h2"><h2>Sources &amp; verification (v2.0)</h2></div><div class="h2rule"></div>
+<p>The late-2026 corrections in this edition were verified against Anthropic's official documentation at <code>claude.com</code> on 16 December 2026. Key references:</p>
+<ul>
+<li>Unified Claude overview — https://claude.com/docs/cowork/overview.md</li>
+<li>Surfaces (web, desktop, mobile, Chrome, computer use) — https://claude.com/docs/cowork/surfaces.md</li>
+<li>Scheduled tasks (cloud vs &quot;require this computer&quot;, fresh-run safety) — https://claude.com/docs/cowork/scheduled-tasks.md</li>
+<li>Legacy (separate-mode) getting started — https://claude.com/docs/cowork/get-started-legacy.md</li>
+<li>Cowork changelog (Settings page removed 15 Dec 2026; Quick task removed; other late-2026 changes) — https://claude.com/docs/cowork/changelog</li>
+<li>&quot;Chat and Cowork are one Claude&quot; (16 Sep 2026) — https://claude.com/changelog/cowork-and-chat-are-one-claude</li>
+<li>Unified Claude GA on Team plans — https://claude.com/changelog/unified-claude-team-plans</li>
+<li>Unified Claude default-on for Enterprise — https://claude.com/changelog/unified-claude-on-by-default-enterprise</li>
+<li>Dispatch retirement — https://support.claude.com/en/articles/13947068</li>
+<li>Connectors getting started — https://claude.com/docs/connectors/getting-started.md</li>
+<li>Skills overview — https://claude.com/docs/skills/overview.md</li>
+</ul>
+<p><strong>Labelling:</strong> <code>_MANIFEST.md</code> and the right-click &quot;Edit instructions&quot; folder method are <strong>community conventions</strong> that could not be verified in Anthropic's documentation; they are presented as such. The fine-grained <strong>subagent</strong> model (isolated context windows, Task tool) is documented as a <strong>Claude Code</strong> feature, not a Cowork-user concept; in unified Claude it surfaces as &quot;several tasks running at the same time.&quot; Non-Anthropic specifics retained from the original article (named power users, the &quot;462-file folder&quot; and &quot;11GB deletion&quot; anecdotes, third-party guide attributions) are the original author's sourcing and were not re-verified for this edition.</p>
+
+</div>
+<div class="foothint">End of guide · Version 2.0 · 16 December 2026 · Douglas Mun with AI assistance</div>
+</main></body></html>
