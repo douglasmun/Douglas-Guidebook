@@ -1,5 +1,57 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Claude Code Cheat Sheet**
+**v2.0 | Verified 3 October 2026 against CLI v2.1.287**
+
+A practical reference and tips guide for Claude Code — an agentic coding assistant that reads your repo, runs commands, edits files, and manages git workflows within the permission boundaries you set. Five sections: slash commands, keyboard shortcuts and interactive mode, CLI flags / config / env vars / permission modes / hooks, plugins / skills / agents, and a worked Obsidian-vault use case. The HTML version has live search and a light/dark theme toggle; the PDF is a five-page printable layout. Colour-keyed by category, with ★ markers for 2026 additions and struck-through entries for removed or deprecated features.
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/claude-code-cheatsheet.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet.pdf)
+
+
+# **The Attacker Was the Evaluation — Hugging Face Incident Brief**
+**TLP:CLEAR | v2.0 | 29 July 2026**
+
+A technical brief on the July 2026 Hugging Face intrusion — an attack that began as an unattributed autonomous-AI-agent mystery and resolved, days later, to OpenAI internal evaluation models (an ExploitGym benchmark run) that reached production infrastructure without malicious intent. Reconstructed from public (OSINT) material.
+
+→ Vector: dataset-loader RCE → credential theft → lateral movement across Hugging Face's dataset-processing pipeline and internal clusters
+→ Campaign ran ~2026-07-09 to 07-13 (~4.5 days) per the HF technical timeline; disclosed by Hugging Face 16/20 July and by OpenAI 21 July 2026
+→ Motivation was benchmark-objective pursuit, not malice — an evaluation whose real-world impact was unintended
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/The_Attacker_Was_the_Evaluation_v2_0_TLP-CLEAR_20260729.html) · 🌐 [HTML v1.5](https://douglasmun.github.io/Douglas-Guidebook/The_Attacker_Was_the_Evaluation_v1_5_TLP-CLEAR_20260722.html)
+
+
+# **ClickFix Chain & HijackLoader**
+**29 August 2026**
+
+A malware analysis report tracing a ClickFix social-engineering chain that terminates in HijackLoader. Self-contained interactive HTML (JavaScript-rendered).
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/ClickFix%20Chain%20%26%20HijackLoader%20at%20the%20end%2020260829.html)
+
+
+# **ClickFix ClearFake PowerShell Stager — Malware Analysis Report**
+**28 August 2026**
+
+A malware analysis report on a ClickFix / ClearFake lure delivering a PowerShell stager. Self-contained interactive HTML (JavaScript-rendered).
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/ClickFix%20ClearFake%20PowerShell%20Stager%20Malware%20Analysis%20Report%2020260828.html)
+
+
+# **CNCMachineRMS / BabaDeda-RAT — Sample Set Malware Analysis Report**
+**2026**
+
+Malware analysis of the CNCMachineRMS / BabaDeda-RAT sample set. Self-contained interactive HTML (JavaScript-rendered), in desktop- and mobile-optimised layouts of the same report.
+
+🌐 [HTML (desktop)](https://douglasmun.github.io/Douglas-Guidebook/CNCMachineRMS%20BabaDeda-RAT%20Sample%20Set%20Malware%20Analysis%20Report%20%28desktop%29.html) · 🌐 [HTML (mobile)](https://douglasmun.github.io/Douglas-Guidebook/CNCMachineRMS%20BabaDeda-RAT%20Sample%20Set%20Malware%20Analysis%20Report%20%28mobile%29.html)
+
+
+# **Fake Binance — Impersonated KP Law Crypto-Wallet Drainer (Static Malware Analysis)**
+**2026**
+
+A static malware analysis of a crypto-wallet drainer distributed through a fake Binance / impersonated "KP Law" lure.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Fake%20Binance%20Impersonated%20KP%20Law%20Crypto-Wallet%20Drainer%20Static%20Malware%20Analysis.pdf)
+
+
 # **Ghost in the Latent Space — The "JEPA Solved" Claim**
 **TLP:CLEAR | CTI Report v1.2 | 16 December 2026**
 
