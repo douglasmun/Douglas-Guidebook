@@ -584,7 +584,7 @@ It’s designed for home lab enthusiasts and includes:
 •⁠  ⁠A 38-point validation checklist. 
 •⁠  ⁠References to over 15 documented OpenClaw CVEs. 
 
-Also available at: https://douglasmun.github.io/openclaw_guide_v1.html
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/OpenClaw%20Home%20Lab%20Hardening%20Guide%20v1.0_dmun_20260426.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/OpenClaw%20Home%20Lab%20Hardening%20Guide%20v1.0_dmun_20260426.pdf)
 
 
 # **My Ultimate Claude Code Cheat Sheet**
