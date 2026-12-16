@@ -1,5 +1,19 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Latent Space — The "JEPA Solved" Claim**
+**TLP:CLEAR | CTI Report v1.2 | 16 December 2026**
+
+On 13 December 2026 a Zhejiang University PhD student posted that he had "completely solved JEPA", the Joint Embedding Predictive Architecture that Yann LeCun backs as the alternative to large language models. Fifty hours on, nothing that would let anyone check the claim — no paper, code, or model weights — had been published. A strategic assessment that separates the viral claim from the narrower, published work it most likely rests on.
+
+→ **Treat the claim as unverified** (KJ-1): at the 15 December cut-off there was no paper, code repository, or model for it — only two leaked clips and a related robot paper; the 13 December post had 10.2M views
+→ What has surfaced is narrower (KJ-3): the student's 18M-parameter INTACT reaches 80.7% real-robot success (71 of 88) after simulation-only training but falls to 43% under new lighting, where a 3.3B-parameter pretrained model holds 80–89% — an advance in robot control, not the multimodal era announced
+→ Nothing here changes a security decision today (KJ-5); plan instead for impersonation of the promised release and for scams riding the hype, such as stock tips
+
+Likelihood and confidence are kept separate; every judgement is typed as reporting, observation, or assessment. Information cut-off 16:30 UTC, 15 December 2026.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Latent_Space_JEPA_Claim_CTI.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Latent_Space_JEPA_Claim_CTI.html)
+
+
 # **Ghost in the Czech Kill Switch — Czech Interior Ministry Network Shutdown**
 **TLP:CLEAR | Management Brief v1.0 | 12 December 2026**
 
