@@ -521,7 +521,7 @@ The course is free, runs entirely in the browser (single HTML file), and has bee
 
 Course link: https://douglasmun.github.io/claude-code-course.html
 Companion code repo: https://github.com/douglasmun/claude-code-course-starter
-Companion cheat sheet: https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet-v1.0-2026-04-24.pdf
+Companion cheat sheet: https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet.pdf
 
 The course covers both surfaces — Claude Code for engineering and Cowork for non-technical roles (marketing, legal, finance, ops. It includes a progressive project, scored assessments, and a capstone that produces a reusable team setup
 
@@ -603,7 +603,7 @@ Many users end up spending far more tokens than necessary, often because they la
 
 Try these tips, set yourself apart as a skilled user, transforming from competence to true expertise. Happy vibing!
 
-📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet-v1.0-2026-04-24.pdf)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/claude-code-cheatsheet.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/claude-code-cheatsheet.pdf)
 
 
 # **Anthropic #Mythos is the signal, not the threat.**
