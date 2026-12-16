@@ -17,7 +17,7 @@ A technical brief on the July 2026 Hugging Face intrusion — an attack that beg
 → Campaign ran ~2026-07-09 to 07-13 (~4.5 days) per the HF technical timeline; disclosed by Hugging Face 16/20 July and by OpenAI 21 July 2026
 → Motivation was benchmark-objective pursuit, not malice — an evaluation whose real-world impact was unintended
 
-🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/The_Attacker_Was_the_Evaluation_v2_0_TLP-CLEAR_20260729.html) · 🌐 [HTML v1.5](https://douglasmun.github.io/Douglas-Guidebook/The_Attacker_Was_the_Evaluation_v1_5_TLP-CLEAR_20260722.html)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/The_Attacker_Was_the_Evaluation_v2_0_TLP-CLEAR_20260729.html)
 
 
 # **ClickFix Chain & HijackLoader**
@@ -61,7 +61,7 @@ A two-part report on the Coldcard (Coinkite) `libngu` weak-entropy exploitation 
 → Coinkite shipped fixed firmware for all affected models, but an update does **not** repair an already-generated seed — affected users must migrate to a new wallet
 → Confidence: moderate-to-high on mechanism and remediation; low on attribution and final scope. Derived entirely from public reporting
 
-🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Coldcard%20Security%20Incicdent%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Coldcard%20Security%20Incicdent%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.pdf)
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Coldcard%20Security%20Incident%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Coldcard%20Security%20Incident%20-%20CTI%20report%20%26%20Firmware%20libngu%20RNG%20weakness.pdf)
 
 
 # **Ghost in the Latent Space — The "JEPA Solved" Claim**
