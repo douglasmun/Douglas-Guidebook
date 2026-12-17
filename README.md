@@ -1,5 +1,17 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Foothold — Oktos Agentic C2 and MCP Server**
+**TLP:CLEAR | v1.0 | 17 December 2026**
+
+A cyber-threat-intelligence report on **Oktos**, a public, closed-source command-and-control framework whose built-in MCP server lets an AI agent — or a short script — drive post-exploitation after the initial breach, where AI attack frameworks typically stop. AI-built, with a Go teamserver and Vue web UI (v0.3.0).
+
+→ Two operators observed tasking Oktos in real intrusions since late September 2026 — a Hermes AI agent (intrusion one) and a Python HTTP client (intrusion two), against payment, e-commerce and gambling sites
+→ Capability suite: HTTP/S · WebSocket · HTTP.sys listeners, ASPX downloaders, Windows BOF beacons running in-memory, and a Linux ELF (VShell)
+→ Assessed likely to recur against Southeast Asian payment and web operators; report includes hunting guidance
+
+🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost%20in%20the%20Foothold%20-%20Oktos%20Agentic%20C2%20and%20MCP%20Server%20CTI%20Report%20v1.0.html) · 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost%20in%20the%20Foothold%20-%20Oktos%20Agentic%20C2%20and%20MCP%20Server%20CTI%20Report%20v1.0.pdf)
+
+
 # **Claude Code Cheat Sheet**
 **v2.1 | Verified 15 December 2026 against CLI v2.1.348**
 
