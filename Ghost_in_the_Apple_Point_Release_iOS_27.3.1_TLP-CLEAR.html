@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost in the Apple Point Release — iOS/iPadOS 27.3.1</title>
+<meta name="claude:search" content="A cyber threat intelligence vulnerability and secure-coding report on Apple iOS/iPadOS 27.3.1 (21 Dec 2026): CVE-2026-145459 MobileBackup SQLite zero-day exploited against targeted individuals, CVE-2026-114015 BoringSSL certificate-validation MITM, CVE-2026-145443 WebKit Private Relay IP leak. Illustrated A4 broadsheet with a kill-chain hero, severity gauges, platform-exposure bars, status tiles, a vertical timeline, a claims register, a secure-coding lecture, an ATT&CK matrix and detection actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#F4F5F0; --ink:#1b1d1a; --muted:#53574f; --line:#d4d7cc; --rule:#b9bdb0;
+    --red:#A8322D; --orange:#B8530A; --yellow:#CDBA62; --grey:#BFC8C9; --green:#1F7A46;
+    --panel:#ebece4; --panel2:#e3e5da; --ink-soft:#2c2f29;
+    --blue:#1F5F8B; --blue-bg:#E7EFF6; --blue-br:#BCD0E4;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --body:'IBM Plex Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#2a2b28;color:var(--ink);font-family:var(--body)}
+  .page{position:relative;width:794px;min-height:1123px;margin:22px auto;background:var(--ground);
+    padding:38px 54px 54px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+  @media print{
+    html,body{background:#fff}
+    .page{margin:0 auto;box-shadow:none;transform:scale(.92);transform-origin:top center;page-break-after:always}
+  }
+  .rh{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);
+    font-size:10px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--ink);
+    padding-bottom:6px;margin-bottom:18px;text-transform:uppercase}
+  .rh .tlp{color:var(--green);font-weight:700}
+  h1,h2,h3,h4{font-family:var(--mono);line-height:1.08;margin:0}
+  h2.sec{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 0 3px}
+  .kic{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:9px}
+  .lead-rule{height:3px;background:var(--ink);width:56px;margin:7px 0 11px}
+  p{font-size:13px;line-height:1.5;margin:0 0 10px;color:var(--ink-soft)}
+  .small{font-size:11.5px;line-height:1.46;color:var(--muted)}
+  b,strong{font-weight:600;color:var(--ink)}
+  .mono{font-family:var(--mono)}
+  code{font-family:var(--mono);font-size:11.5px;background:var(--panel2);padding:1px 5px;border-radius:3px;color:#33261f}
+  a{color:var(--red);text-decoration:none}
+  .chip{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;padding:2px 7px;border-radius:3px;color:#fff;vertical-align:middle}
+  .c-red{background:var(--red)} .c-org{background:var(--orange)} .c-yel{background:var(--yellow);color:#4a4420}
+  .c-grey{background:var(--grey);color:#2d3433} .c-grn{background:var(--green)} .c-blu{background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin:3px 0 9px}
+  th,td{text-align:left;padding:5px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--ground);border-bottom:none}
+  tbody tr:nth-child(even){background:var(--panel)}
+  td.mono,th.mono{font-family:var(--mono)}
+  .kj{border-left:3px solid var(--rule);padding:3px 0 3px 14px;margin:0 0 8px}
+  .kj.red{border-color:var(--red)} .kj.org{border-color:var(--orange)} .kj.grn{border-color:var(--green)}
+  .kj:last-of-type{margin-bottom:0}
+  .kj h4{font-size:13.5px;margin-bottom:4px}
+  .kj .tags{margin:3px 0 5px}
+  .rests{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+  .gap{font-size:11.5px;color:#5a4a2a;background:#f3eecf;border:1px solid #e3d79a;padding:5px 9px;border-radius:4px;margin-top:6px}
+  .takeaway{background:var(--blue-bg);border:1px solid var(--blue-br);border-left:4px solid var(--blue);border-radius:6px;padding:11px 15px;margin:12px 0 2px}
+  .takeaway .tl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+  .takeaway .tl svg{display:block}
+  .takeaway p{margin:0;font-size:12.5px;line-height:1.46;color:#223842}
+  .takeaway b{color:var(--blue)}
+  .cover-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .cover-title{font-family:var(--mono);font-weight:700;font-size:54px;line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
+  .cover-sub{font-size:15px;line-height:1.35;color:var(--ink-soft);margin:13px 0 0;max-width:660px;font-weight:400}
+  .cover-sub b{font-weight:600}
+  .hero{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px 9px;margin:16px 0 0}
+  .herocap{font-size:10.5px;color:var(--muted);font-family:var(--mono);margin-top:6px;line-height:1.4}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;margin:16px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:11px 0}
+  .meta div{font-size:11px;line-height:1.4}
+  .meta .k{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0 0}
+  .num{background:var(--ink);color:var(--ground);padding:11px 12px 10px;border-radius:5px}
+  .num .n{font-family:var(--mono);font-size:25px;font-weight:700;line-height:1}
+  .num .l{font-size:9px;line-height:1.25;margin-top:5px;color:#cfd2c7;text-transform:uppercase;letter-spacing:.04em}
+  .num.red{background:var(--red)} .num.red .l{color:#f3cdca}
+  .verdict{margin:14px 0 0;background:var(--panel2);border-left:4px solid var(--red);padding:10px 14px;font-size:12px;line-height:1.45}
+  .verdict b{color:var(--red)}
+  .qa{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:14px 0 0}
+  .qa .q{font-family:var(--mono);font-weight:600;font-size:11px;margin-bottom:2px}
+  .qa .a{font-size:10.5px;line-height:1.38;color:var(--ink-soft)}
+  .qa .pg{color:var(--red);font-family:var(--mono);font-size:9px}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:6px 0 4px}
+  .keybox h4{font-size:11px;margin-bottom:6px;letter-spacing:.03em}
+  .keyrow{font-size:10.5px;line-height:1.5;margin-bottom:3px}
+  .fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin:5px 0 8px}
+  .figttl{font-family:var(--mono);font-size:12px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+  .figcap{font-size:10.5px;color:var(--muted);font-family:var(--mono);margin-top:5px;line-height:1.4}
+  .callout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 13px;margin:2px 0 12px}
+  .callout h4{font-size:11.5px;margin-bottom:5px}
+  ul.tight{margin:2px 0 7px;padding-left:17px}
+  ul.tight li{font-size:12px;line-height:1.46;margin-bottom:4px}
+  .codeblock{background:#1f211d;color:#e6e8df;font-family:var(--mono);font-size:11px;line-height:1.5;
+    border-radius:6px;padding:12px 14px;margin:4px 0 10px;overflow-x:auto;white-space:pre}
+  .codeblock .cm{color:#8a9a7e} .codeblock .bad{color:#e88a84} .codeblock .ok{color:#8fd3a6} .codeblock .hl{color:#e6c07b}
+  /* severity gauges */
+  .sevrow{margin:9px 0}
+  .sevrow .sh{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;margin-bottom:5px}
+  .sevrow .sh .sn{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .sevrow .sh .sx{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .sevrow .sh .sc{font-family:var(--mono);font-weight:700}
+  .gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,#1F7A46 0%,#CDBA62 42%,#B8530A 70%,#A8322D 100%);position:relative}
+  .gauge .mk{position:absolute;top:-4px;height:22px;width:3px;background:#111;border-radius:2px}
+  .gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+  .pill{font-family:var(--mono);font-size:10px;border-radius:4px;padding:3px 8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink-soft)}
+  .pill.hot{background:#f2d9d6;border-color:#e0b4af;color:#7a241f;font-weight:600}
+  .vbar{margin:9px 0}
+  .vbar .vh{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+  .vbar .vh .vn{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .vbar .vh .vs{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .track{position:relative;height:24px;border-radius:5px;background:#e6e7df;overflow:hidden;border:1px solid var(--line);display:flex}
+  .seg{display:flex;align-items:center;font-family:var(--mono);font-size:9.5px;color:#fff;padding:0 8px;white-space:nowrap}
+  .seg.aff{background:var(--red)} .seg.fix{background:var(--green);justify-content:flex-end}
+  .stiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0}
+  .stile{border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff}
+  .stile .sl{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stile .sv{font-family:var(--mono);font-size:15px;font-weight:700;margin-top:4px;line-height:1.1}
+  .stile .sv.g{color:var(--green)} .stile .sv.r{color:var(--red)} .stile .sv.o{color:var(--orange)} .stile .sv.b{color:var(--blue)}
+  .stile .sx{font-size:9.5px;color:var(--muted);margin-top:2px}
+  /* vertical timeline */
+  .vtl{position:relative;margin:4px 0 2px}
+  .vtl::before{content:'';position:absolute;left:100px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+  .tli{display:grid;grid-template-columns:92px 22px 1fr;gap:0 12px;align-items:start;margin-bottom:12px;position:relative}
+  .tli .d{font-family:var(--mono);font-size:11px;font-weight:600;text-align:right;color:var(--ink)}
+  .tli .dc{position:relative;display:flex;justify-content:center}
+  .tli .dc i{width:13px;height:13px;border-radius:50%;background:#aeb4a6;border:2px solid var(--ground);box-shadow:0 0 0 1.5px var(--rule);margin-top:1px;z-index:1}
+  .tli.key .dc i{background:var(--red);box-shadow:0 0 0 1.5px var(--red)}
+  .tli.fix .dc i{background:var(--green);box-shadow:0 0 0 1.5px var(--green)}
+  .tli .ev{font-size:11.5px;line-height:1.4;color:var(--ink-soft)}
+  .tli .ev b{display:block;font-size:12px;color:var(--ink)}
+  .tli .ev .src{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .refs{font-size:11px;line-height:1.5;counter-reset:r}
+  .refs div{margin-bottom:1px;padding-left:24px;position:relative}
+  .refs div::before{counter-increment:r;content:"["counter(r)"]";position:absolute;left:0;font-family:var(--mono);color:var(--red);font-weight:600}
+  .attck{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:6px 0}
+  .attck .col h4{font-size:9.5px;background:var(--ink);color:var(--ground);padding:5px 6px;border-radius:3px;text-align:center;letter-spacing:.02em;min-height:34px;display:flex;align-items:center;justify-content:center}
+  .attck .cell{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:5px 6px;margin-top:5px;font-size:9.5px;line-height:1.3}
+  .attck .cell .tid{font-family:var(--mono);color:var(--red);font-weight:600;display:block;font-size:9px}
+  .foothint{font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:4px}
+  .stagewrap{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+  .stage{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+  .stage .sn{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--red);border-right:2px solid var(--rule);padding-right:8px;text-align:right}
+  .stage h4{font-size:12.5px;margin-bottom:3px}
+  .stage p{font-size:11.5px;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1 — COVER ===== -->
+<section class="page">
+  <div class="cover-top">
+    <div class="brand">Cyber Threat Intelligence · Ghost in the&nbsp;… series</div>
+    <div class="brand tlp" style="color:var(--green)">TLP:CLEAR</div>
+  </div>
+
+  <div class="kic" style="margin-top:18px">CTI Report · Vulnerability &amp; Secure-Coding · iOS Security Update</div>
+  <h1 class="cover-title">Ghost in the Apple<br>Point Release</h1>
+  <p class="cover-sub">Apple's out-of-band <b>iOS/iPadOS 27.3.1</b> (21 Dec 2026) closes three unrelated
+  flaws: a <b>MobileBackup</b> zero-day (CVE-2026-145459) used against specific targeted individuals, a
+  <b>BoringSSL</b> certificate-validation bypass (CVE-2026-114015), and a <b>Private Relay</b> IP leak
+  (CVE-2026-145443) — with the secure-coding lesson behind each.</p>
+
+  <div class="hero">
+    <div class="figttl">The one that was used — an assessed, zero-click backup chain</div>
+    <svg viewBox="0 38 700 80" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#A8322D"/></marker></defs>
+      <rect x="6" y="46" width="150" height="58" rx="7" fill="#fff" stroke="#b9bdb0"/>
+      <text x="81" y="70" fill="#2c2f29" font-size="10.5" font-weight="700" text-anchor="middle">Crafted attachment</text>
+      <text x="81" y="86" fill="#6a6f64" font-size="9" text-anchor="middle">zero-click delivery</text>
+      <rect x="186" y="46" width="150" height="58" rx="7" fill="#fff" stroke="#b9bdb0"/>
+      <text x="261" y="66" fill="#2c2f29" font-size="10" font-weight="700" text-anchor="middle">Messages</text>
+      <text x="261" y="79" fill="#2c2f29" font-size="10" font-weight="700" text-anchor="middle">attachment store</text>
+      <text x="261" y="94" fill="#6a6f64" font-size="8.5" text-anchor="middle">attacker-influenced path</text>
+      <rect x="366" y="46" width="150" height="58" rx="7" fill="#fff" stroke="#b9bdb0"/>
+      <text x="441" y="66" fill="#2c2f29" font-size="10" font-weight="700" text-anchor="middle">Device backup</text>
+      <text x="441" y="79" fill="#2c2f29" font-size="10" font-weight="700" text-anchor="middle">processes SQLite</text>
+      <text x="441" y="94" fill="#6a6f64" font-size="8.5" text-anchor="middle">unattended, while charging</text>
+      <rect x="546" y="44" width="150" height="62" rx="7" fill="#A8322D"/>
+      <text x="621" y="70" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Code execution</text>
+      <text x="621" y="88" fill="#f3cdca" font-size="9" text-anchor="middle">privileged backup context</text>
+      <line x1="156" y1="75" x2="184" y2="75" stroke="#A8322D" stroke-width="2" marker-end="url(#ah)"/>
+      <line x1="336" y1="75" x2="364" y2="75" stroke="#A8322D" stroke-width="2" marker-end="url(#ah)"/>
+      <line x1="516" y1="75" x2="544" y2="75" stroke="#A8322D" stroke-width="2" marker-end="url(#ah)"/>
+    </svg>
+    <div class="herocap">Assessed stage-level chain for CVE-2026-145459, grounded in the 27.3 → 27.3.1
+    <code>backupd</code> diff; Apple has not confirmed the delivery route. Weaponisation detail is
+    omitted. The fix restricts the folders the backup service will process.</div>
+  </div>
+
+  <div class="meta">
+    <div><span class="k">Author</span>Douglas Mun, with AI assistance</div>
+    <div><span class="k">Issued</span>23 Dec 2026</div>
+    <div><span class="k">Version</span>v1.0</div>
+    <div><span class="k">Patch released</span>21 Dec 2026 (out-of-band)</div>
+    <div><span class="k">Marking</span>TLP:CLEAR — public sources only</div>
+    <div><span class="k">Product</span>CTI Report · <span class="pc">—</span> pages</div>
+  </div>
+
+  <div class="nums">
+    <div class="num"><div class="n">3</div><div class="l">CVEs fixed in 27.3.1</div></div>
+    <div class="num red"><div class="n">1</div><div class="l">Exploited — targeted individuals</div></div>
+    <div class="num"><div class="n">0</div><div class="l">Clicks — zero-click backup path</div></div>
+    <div class="num"><div class="n">27.3.1</div><div class="l">Out-of-band · 21 Dec 2026</div></div>
+  </div>
+
+  <div class="verdict">
+    <b>Verdict.</b> Update to iOS/iPadOS 27.3.1 now, high-risk users first. Only CVE-2026-145459
+    (MobileBackup) is reported exploited, and only against specific targeted individuals — a
+    mercenary-spyware signature. The other two matter but are not exploited: the BoringSSL bug is a
+    silent network man-in-the-middle, not code execution, and the WebKit bug leaks an IP through
+    Private Relay. Do not wipe a suspected target before preserving a backup.
+  </div>
+
+  <div class="qa">
+    <div><div class="q">What is it? <span class="pg">▸ Vulnerabilities</span></div><div class="a">Three unrelated flaws in one point release: a MobileBackup SQLite code-execution bug, a BoringSSL certificate-validation MITM, and a WebKit Private Relay IP leak.</div></div>
+    <div><div class="q">Am I affected? <span class="pg">▸ At a glance</span></div><div class="a">All current Apple platforms for the BoringSSL fix; iOS/iPadOS 27.x devices (iPhone 11+) for the backup and Private Relay fixes.</div></div>
+    <div><div class="q">How bad? <span class="pg">▸ At a glance</span></div><div class="a">The backup bug is the operational risk: arbitrary code execution, actively used, zero-click. CVSS 7.0 / 8.1 / 6.5 (NVD).</div></div>
+    <div><div class="q">Exploited yet? <span class="pg">▸ Key judgements</span></div><div class="a">Only CVE-2026-145459, on versions before iOS 27.3, against specific targeted individuals. The other two: no report of exploitation.</div></div>
+    <div><div class="q">What's the fix? <span class="pg">▸ Response</span></div><div class="a">Install iOS/iPadOS 27.3.1 and the matching updates for macOS, watchOS, tvOS and visionOS released the same day.</div></div>
+    <div><div class="q">What's NOT in it? <span class="pg">▸ Claims register</span></div><div class="a">No macOS syslogd root LPE (that shipped in 27.3) and no RCE in the TLS bug — two errors circulating in community notes.</div></div>
+  </div>
+</section>
+
+<!-- ===== PAGE 2 — DISCLAIMER / KEYS / LEAD / FIVE Ws ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Ghost in the Apple Point Release · iOS/iPadOS 27.3.1</span><span class="pgnum">Page</span></div>
+
+  <h2 class="sec">Disclaimer, scope and method</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Built only from public sources — Apple's security advisories (150281 for iOS/iPadOS 27.3.1;
+  150284 for older iPads, iPadOS 17.7.12; macOS, watchOS, tvOS and visionOS in their own same-day
+  advisories), NVD/third-party CVE records, a public proof-of-concept repository, the
+  <code>ipsw-diffs</code> binary diff of <code>backupd</code>, and reputable secondary coverage
+  (Macworld, SANS ISC, securityonline.info) — and marked <b>TLP:CLEAR</b> on that basis. We hold no
+  private telemetry and no victim data, and did not run the vulnerability against any system. The
+  public PoC was read for root-cause and detection detail only; weaponisation specifics — exploit
+  construction, certificate-forging and interception steps, and malicious-database crafting — are
+  deliberately omitted. Every claim was checked against Apple's own advisory and independently
+  audited before release.</p>
+
+  <div class="keys">
+    <div class="keybox">
+      <h4>Claim status</h4>
+      <div class="keyrow"><span class="chip c-grn">Confirmed</span> &nbsp;stated on record by Apple or the credited reporter.</div>
+      <div class="keyrow"><span class="chip c-grey">Observed</span> &nbsp;seen in an artefact a reader can check (the binary diff, a public repo).</div>
+      <div class="keyrow"><span class="chip c-org">Reported</span> &nbsp;a named outlet or single source; not confirmed by Apple.</div>
+    </div>
+    <div class="keybox">
+      <h4>Confidence &amp; exposure keys</h4>
+      <div class="keyrow"><span class="chip c-grn">High</span> consistent, corroborated, few assumptions.</div>
+      <div class="keyrow"><span class="chip c-org">Moderate</span> credible but single-sourced or partly gapped.</div>
+      <div class="keyrow"><span class="chip c-red">Exposure</span> drives priority: high-risk, targetable users first.</div>
+    </div>
+  </div>
+
+  <h2 class="sec" style="margin-top:8px">Lead</h2>
+  <div class="lead-rule"></div>
+  <p>On <b>21 December 2026</b> Apple shipped an out-of-band update, <b>iOS/iPadOS 27.3.1</b>, closing
+  three unrelated flaws. One, <b>CVE-2026-145459</b> in <b>MobileBackup</b>, Apple says may have been
+  exploited in "an extremely sophisticated attack against specific targeted individuals" on versions
+  <b>before iOS 27.3</b>. Processing a maliciously crafted SQLite database can lead to arbitrary code
+  execution; Apple's fix restricts the folders where the backup service processes such databases. It
+  was reported by Maddie Stone (OpenAI) and Bill Marczak (The Citizen Lab) — a pairing associated with
+  mercenary-spyware investigations.</p>
+  <p>The other two were not exploited. <b>CVE-2026-114015</b> (BoringSSL) lets an attacker in a
+  privileged network position intercept traffic — a silent TLS man-in-the-middle, <b>not</b> code
+  execution. <b>CVE-2026-145443</b> (WebKit) can reveal a user's IP address even with iCloud Private
+  Relay on. Because BoringSSL is shared, that fix spans nearly every Apple platform; the backup and
+  Private Relay fixes reach 27.x devices only.</p>
+
+  <h2 class="sec" style="margin-top:4px">The five Ws</h2>
+  <div class="lead-rule"></div>
+  <table>
+    <tbody>
+      <tr><td class="mono" style="width:76px"><b>What</b></td><td>Three CVEs in iOS/iPadOS 27.3.1: MobileBackup SQLite code execution (145459, exploited), BoringSSL certificate-validation MITM (114015), WebKit Private Relay IP leak (145443). <span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono"><b>Who</b></td><td>145459 — Maddie Stone (OpenAI) &amp; Bill Marczak (Citizen Lab). 114015 — Substrate, then OpenAI Codex Security (Crowell, Nighswander with Anthropic Research, Leaver). 145443 — Talal Haj Bakry &amp; Tommy Mysk (Mysk Inc.). No threat actor named. <span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono"><b>When</b></td><td>Reported attacks on versions before iOS 27.3; fix released 21 Dec 2026 as an out-of-band update. <span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono"><b>Where</b></td><td>MobileBackup &amp; WebKit — iOS/iPadOS 27.x (iPhone 11 and later; recent iPad lines). BoringSSL — all current Apple platforms (macOS, watchOS, tvOS, visionOS, older iOS/iPadOS). <span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono"><b>Why it matters</b></td><td>A zero-click, high-privilege backup path actively used against individuals; a silent transport bypass that defeats TLS authentication; and a privacy guarantee that regressed. <span class="chip c-org">Assessment</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="takeaway">
+    <div class="tl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 3.9L12 4.6 8.9 7.5 9.7 12 6 9.8 2.3 12l.8-4.5L0 4.6l4.4-.7z" fill="#1F5F8B"/></svg>Takeaway</div>
+    <p>Of the three, only the backup bug is an active threat, and it targets people, not infrastructure.
+    <b>Patch everyone, but treat journalists, officials and executives as priority one — and preserve a
+    backup before wiping any device you think was targeted.</b></p>
+  </div>
+</section>
+
+<!-- ===== PAGE 3 — AT A GLANCE ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Ghost in the Apple Point Release · iOS/iPadOS 27.3.1</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">At a glance</h2>
+  <div class="lead-rule"></div>
+
+  <div class="fig">
+    <div class="figttl">Severity — third-party base scores (Apple assigns none)</div>
+    <div class="sevrow"><div class="sh"><span class="sn">CVE-2026-145459 · MobileBackup</span><span class="sc" style="color:var(--red)">7.0 High · CWE-89</span></div>
+      <div class="gauge"><div class="mk" style="left:70%"></div></div></div>
+    <div class="sevrow"><div class="sh"><span class="sn">CVE-2026-114015 · BoringSSL</span><span class="sc" style="color:var(--orange)">8.1 High · CWE-295</span></div>
+      <div class="gauge"><div class="mk" style="left:81%"></div></div></div>
+    <div class="sevrow"><div class="sh"><span class="sn">CVE-2026-145443 · WebKit</span><span class="sc" style="color:#8a7a2a">6.5 Medium · CWE-693</span></div>
+      <div class="gauge"><div class="mk" style="left:65%"></div></div>
+      <div class="gscale"><span>0</span><span>4.0 Medium</span><span>7.0 High</span><span>9.0 Critical</span><span>10</span></div></div>
+    <div class="figcap">Scores and CWEs are NVD/third-party classifications. Severity does not equal urgency here:
+    the 7.0 backup bug is the priority because it is the one actually exploited, not the 8.1 TLS bug.
+    NVD tags 145459 as CWE-89 (SQL injection) — a questionable fit for a crafted-database-file RCE; see the secure-coding lecture.</div>
+  </div>
+
+  <div class="fig">
+    <div class="figttl">The three fixes — status board (as of 23 Dec 2026)</div>
+    <table style="margin:0">
+      <thead><tr><th style="width:150px">CVE · component</th><th>Impact (Apple)</th><th style="width:96px">Exploited</th><th style="width:150px">Fix</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">145459 · MobileBackup</td><td>Crafted SQLite database → arbitrary code execution</td><td><span class="chip c-red">Yes · targeted</span></td><td>Restrict folders processed during backup</td></tr>
+        <tr><td class="mono">114015 · BoringSSL</td><td>Privileged-network attacker may intercept traffic (MITM)</td><td><span class="chip c-grn">No report</span></td><td>Improved certificate validation</td></tr>
+        <tr><td class="mono">145443 · WebKit</td><td>Website may determine IP with Private Relay on</td><td><span class="chip c-grn">No report</span></td><td>Improved state management</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fig">
+    <div class="figttl">Platform reach — which fix lands where</div>
+    <div class="vbar"><div class="vh"><span class="vn">BoringSSL · 114015</span><span class="vs">shared library — broad reach</span></div>
+      <div class="track"><div class="seg aff" style="flex:0 0 100%">All current Apple platforms — iOS/iPadOS, macOS, tvOS, watchOS, visionOS (15+ builds, 21 Dec)</div></div></div>
+    <div class="vbar"><div class="vh"><span class="vn">MobileBackup · 145459</span><span class="vs">27.x devices only</span></div>
+      <div class="track"><div class="seg aff" style="flex:0 0 58%">iOS/iPadOS 27.x (iPhone 11+)</div><div class="seg fix" style="flex:1">27.3.1</div></div></div>
+    <div class="vbar"><div class="vh"><span class="vn">Private Relay · 145443</span><span class="vs">27.x devices only</span></div>
+      <div class="track"><div class="seg aff" style="flex:0 0 58%">iOS/iPadOS 27.x</div><div class="seg fix" style="flex:1">27.3.1</div></div></div>
+    <div class="figcap">Device list for 27.3.1: iPhone 11 and later; iPad Pro 12.9-inch 4th-gen and 11-inch 2nd-gen and later; iPad Air 4th-gen and later; iPad 9th-gen and later; iPad mini 6th-gen and later. Bars are schematic.</div>
+  </div>
+
+  <div class="fig">
+    <div class="figttl">Patch triage — in this order</div>
+    <div class="stiles" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stile" style="border-left:4px solid var(--red)"><div class="sl">Priority 1 — now</div><div class="sv r" style="font-size:12.5px">High-risk users</div><div class="sx">Journalists, officials, executives, activists — plausible spyware targets. Enable Lockdown Mode.</div></div>
+      <div class="stile" style="border-left:4px solid var(--orange)"><div class="sl">Priority 2 — 72 h</div><div class="sv o" style="font-size:12.5px">All other devices</div><div class="sx">Every eligible iPhone/iPad, plus Macs, Watches, Apple TVs for the shared TLS fix.</div></div>
+      <div class="stile" style="border-left:4px solid var(--grey)"><div class="sl">Priority 3 — verify</div><div class="sv" style="font-size:12.5px;color:var(--muted)">Private Relay &amp; TLS</div><div class="sx">Confirm web logs show no client IPs for Private Relay sessions; monitor for TLS interception anomalies.</div></div>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="tl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 3.9L12 4.6 8.9 7.5 9.7 12 6 9.8 2.3 12l.8-4.5L0 4.6l4.4-.7z" fill="#1F5F8B"/></svg>Takeaway</div>
+    <p>The highest CVSS is not the highest risk. <b>Rank by exploitation, not score: the 7.0 MobileBackup
+    bug is the one being used, so it leads the queue — ahead of the 8.1 BoringSSL bug that no one has
+    been reported using.</b></p>
+  </div>
+</section>
+
+<!-- ===== PAGE 4 — KEY JUDGEMENTS ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Ghost in the Apple Point Release · iOS/iPadOS 27.3.1</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">Key judgements</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Each judgement carries a confidence tag; confidence (how much we trust it) is kept separate from likelihood.</p>
+
+  <div class="kj red">
+    <h4>KJ-1 — MobileBackup is the only operationally urgent item, and it points at mercenary spyware.</h4>
+    <div class="tags"><span class="chip c-grn">Confirmed basis</span> <span class="chip c-grn">Confidence: High</span></div>
+    <p>It is the single flaw Apple attributes to in-the-wild use, the only one described as targeting
+    "specific targeted individuals," and it is reported by the Stone / Marczak pairing associated with
+    commercial-spyware cases. The signature — zero-click, high-privilege, individual targeting — is
+    mercenary spyware, not commodity crime. Prioritise high-risk users above the other two fixes.</p>
+    <div class="rests">Rests on: claims C-01, C-02, C-08.</div>
+  </div>
+
+  <div class="kj grn">
+    <h4>KJ-2 — CVE-2026-114015 is a transport-security bypass, not remote code execution.</h4>
+    <div class="tags"><span class="chip c-grn">Confirmed basis</span> <span class="chip c-grn">Confidence: High</span></div>
+    <p>Apple's impact text is confined to a privileged-network attacker intercepting traffic. Notes
+    circulating it as an "RCE 0-day" are wrong and should not drive triage. Its danger is that the
+    interception is silent and defeats TLS authentication — not that it runs code.</p>
+    <div class="rests">Rests on: claims C-04, C-05.</div>
+  </div>
+
+  <div class="kj org">
+    <h4>KJ-3 — The detailed TLS root cause and the AirDrop claim are single-sourced; treat as credible but unconfirmed.</h4>
+    <div class="tags"><span class="chip c-org">Single-sourced</span> <span class="chip c-org">Confidence: Moderate</span></div>
+    <p>The "skip-on-parse-fail" mechanism — a certificate that fails to parse is silently dropped, so
+    the handshake and the chain validator bind to different certificates — comes only from a public PoC;
+    Apple states just "improved certificate validation." A secondary claim that the same bypass lets
+    AirDrop auto-accept and open a forged file is single-sourced to one social post. The fail-closed
+    fix principle holds regardless of whether the mechanism is exactly as described.</p>
+    <div class="rests">Rests on: claims C-06, C-07.</div>
+    <div class="gap">Gap: no second source confirms the mechanism or the AirDrop behaviour; Apple has not published root-cause detail. If Apple or an independent analysis corroborates, raise confidence.</div>
+  </div>
+
+  <div class="kj org">
+    <h4>KJ-4 — The MobileBackup delivery vector is assessed, not confirmed.</h4>
+    <div class="tags"><span class="chip c-org">Assessment</span> <span class="chip c-org">Confidence: Moderate</span></div>
+    <p>We assess a zero-click attachment staged into the Messages store and then processed by the backup
+    service, grounded in the 27.3 → 27.3.1 <code>backupd</code> diff, which adds
+    <code>Library/SMS/Attachments</code> and related path strings and a <code>CompactMediaAttachments</code>
+    label. The diff shows new path handling, not the parser, and Apple has not described the chain.</p>
+    <div class="rests">Rests on: claims C-03, C-09.</div>
+    <div class="gap">Gap: the exact delivery route and SQLite processing path are not public; a technical write-up or Apple detail would confirm or revise the chain.</div>
+  </div>
+
+  <div class="kj grn">
+    <h4>KJ-5 — The "macOS syslogd root LPE" in circulating notes is not part of this patch.</h4>
+    <div class="tags"><span class="chip c-grn">Confirmed basis</span> <span class="chip c-grn">Confidence: High</span></div>
+    <p>That bug (CVE-2026-113929, a syslogd authentication-bypass-by-spoofing giving root) shipped in the
+    earlier <b>macOS Golden Gate 27.3</b> regular release. iOS/iPadOS 27.3.1 contains exactly three
+    CVEs — no syslogd fix, no fourth bug.</p>
+    <div class="rests">Rests on: claims C-10.</div>
+  </div>
+</section>
+
+<!-- ===== PAGE 5 — CLAIMS REGISTER / FACT-CHECK ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Ghost in the Apple Point Release · iOS/iPadOS 27.3.1</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">What is reported — claims register &amp; fact-check</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Every claim in circulation, what it rests on, and its status against Apple's own
+  advisory. The lower block corrects errors propagating through community notes.</p>
+  <table>
+    <thead><tr><th style="width:42px">ID</th><th>Claim</th><th style="width:150px">Source</th><th style="width:84px">Status</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">C-01</td><td>Processing a crafted SQLite database in MobileBackup may lead to arbitrary code execution.</td><td>Apple 150281</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono">C-02</td><td>CVE-2026-145459 may have been exploited in an extremely sophisticated attack against specific targeted individuals, on versions before iOS 27.3.</td><td>Apple 150281</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono">C-03</td><td>Fix restricts the folders where SQLite databases are processed during backup.</td><td>Apple 150281</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono">C-04</td><td>CVE-2026-114015: an attacker in a privileged network position may intercept traffic (MITM); fix is improved certificate validation.</td><td>Apple 150281 / 150284</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono">C-05</td><td>The TLS bug is not reported exploited and is not in CISA KEV.</td><td>NVD / cvefeed; Macworld</td><td><span class="chip c-org">Reported</span></td></tr>
+      <tr><td class="mono">C-06</td><td>Root cause is a certificate that fails to parse being silently skipped, so the handshake key and chain validator disagree.</td><td>Public PoC repo only</td><td><span class="chip c-org">Single-sourced</span></td></tr>
+      <tr><td class="mono">C-07</td><td>The same bypass lets AirDrop auto-accept and open a forged file.</td><td>One social-media post</td><td><span class="chip c-org">Single-sourced</span></td></tr>
+      <tr><td class="mono">C-08</td><td>Reported by Maddie Stone (OpenAI) and Bill Marczak (Citizen Lab).</td><td>Apple 150281</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+      <tr><td class="mono">C-09</td><td>The <code>backupd</code> diff adds <code>Library/SMS/Attachments</code> paths and a <code>CompactMediaAttachments</code> string between 27.3 and 27.3.1.</td><td>ipsw-diffs</td><td><span class="chip c-grey">Observed</span></td></tr>
+      <tr><td class="mono">C-10</td><td>The macOS syslogd root flaw (CVE-2026-113929) was fixed in macOS 27.3, not 27.3.1.</td><td>securityonline.info; SANS ISC</td><td><span class="chip c-grn">Confirmed</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <h4>Corrections to circulating notes</h4>
+    <table style="margin:4px 0 0">
+      <thead><tr><th style="width:40%">Claim in circulation</th><th>Finding</th></tr></thead>
+      <tbody>
+        <tr><td>CVE-2026-114015 is an "RCE 0-day"</td><td>Incorrect. Network-position MITM (CWE-295); no report of exploitation (C-04, C-05).</td></tr>
+        <tr><td>Patch includes a macOS syslogd root LPE</td><td>Incorrect. CVE-2026-113929 shipped in macOS 27.3, not 27.3.1 (C-10).</td></tr>
+        <tr><td>TLS bug credited to the PoC author</td><td>Apple credits Substrate, then OpenAI Codex Security (Crowell, Nighswander with Anthropic Research, Leaver). The PoC names no discoverer.</td></tr>
+        <tr><td>AirDrop auto-opens a forged file</td><td>Single-sourced; no second source found. Low confidence (C-07).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== PAGE 6 — KILL CHAIN ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Kill chain · CVE-2026-145459</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">Kill chain 1 of 3 — MobileBackup (exploited)</h2>
+  <div class="lead-rule"></div>
+  <p class="small">An assessed, stage-level view of the one exploited bug, CVE-2026-145459 (KJ-4, moderate confidence). The BoringSSL and Private Relay chains follow on the next page. Construction detail is omitted by design.</p>
+
+  <div class="fig">
+    <div class="figttl">The chain, and where 27.3.1 cuts it</div>
+    <svg viewBox="0 0 660 206" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <defs>
+        <marker id="kh" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#A8322D"/></marker>
+      </defs>
+      <rect x="2" y="80" width="256" height="72" rx="8" fill="#faeceb" stroke="#e8cfcc"/>
+      <rect x="272" y="80" width="126" height="72" rx="8" fill="#edefe9" stroke="#d4d7cc"/>
+      <rect x="404" y="80" width="254" height="72" rx="8" fill="#f3dedb" stroke="#e3c4c0"/>
+      <text x="130" y="70" font-size="9" font-weight="700" letter-spacing="1" fill="#7a241f" text-anchor="middle">ATTACKER-CONTROLLED</text>
+      <text x="335" y="70" font-size="9" font-weight="700" letter-spacing="1" fill="#53574f" text-anchor="middle">OS ROUTINE · UNATTENDED</text>
+      <text x="531" y="70" font-size="9" font-weight="700" letter-spacing="1" fill="#7a241f" text-anchor="middle">PRIVILEGED BACKUP CONTEXT</text>
+      <rect x="10" y="92" width="116" height="48" rx="6" fill="#fff" stroke="#A8322D"/>
+      <text x="68" y="112" font-size="10.5" font-weight="700" fill="#2c2f29" text-anchor="middle">1 · Delivery</text>
+      <text x="68" y="127" font-size="8.5" fill="#6a6f64" text-anchor="middle">zero-click attachment</text>
+      <rect x="136" y="92" width="116" height="48" rx="6" fill="#fff" stroke="#A8322D"/>
+      <text x="194" y="112" font-size="10.5" font-weight="700" fill="#2c2f29" text-anchor="middle">2 · Staging</text>
+      <text x="194" y="127" font-size="8.5" fill="#6a6f64" text-anchor="middle">Messages store (writable)</text>
+      <rect x="282" y="92" width="112" height="48" rx="6" fill="#fff" stroke="#9aa08f"/>
+      <text x="338" y="112" font-size="10.5" font-weight="700" fill="#2c2f29" text-anchor="middle">3 · Trigger</text>
+      <text x="338" y="127" font-size="8.5" fill="#6a6f64" text-anchor="middle">runs unattended</text>
+      <rect x="408" y="92" width="116" height="48" rx="6" fill="#A8322D"/>
+      <text x="466" y="112" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">4 · Execution</text>
+      <text x="466" y="127" font-size="8.5" fill="#f3cdca" text-anchor="middle">crafted SQLite → RCE</text>
+      <rect x="538" y="92" width="116" height="48" rx="6" fill="#1b1d1a"/>
+      <text x="596" y="112" font-size="10.5" font-weight="700" fill="#F4F5F0" text-anchor="middle">5 · Objective</text>
+      <text x="596" y="127" font-size="8.5" fill="#cfd2c7" text-anchor="middle">targeted surveillance</text>
+      <line x1="126" y1="116" x2="134" y2="116" stroke="#A8322D" stroke-width="2" marker-end="url(#kh)"/>
+      <line x1="252" y1="116" x2="280" y2="116" stroke="#A8322D" stroke-width="2" marker-end="url(#kh)"/>
+      <line x1="394" y1="116" x2="406" y2="116" stroke="#A8322D" stroke-width="2" marker-end="url(#kh)"/>
+      <line x1="524" y1="116" x2="536" y2="116" stroke="#A8322D" stroke-width="2" marker-end="url(#kh)"/>
+      <line x1="401" y1="58" x2="401" y2="166" stroke="#A8322D" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <circle cx="401" cy="116" r="7.5" fill="#fff" stroke="#A8322D" stroke-width="1.5"/>
+      <path d="M398,113 l6,6 M404,113 l-6,6" stroke="#A8322D" stroke-width="1.3"/>
+      <rect x="366" y="170" width="70" height="17" rx="3" fill="#A8322D"/>
+      <text x="401" y="182" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">27.3.1 FIX</text>
+      <text x="401" y="200" font-size="8.5" fill="#6a6f64" text-anchor="middle">backup no longer processes the attacker-writable folder</text>
+    </svg>
+    <div class="figcap">Zones mark who controls each step. The attacker only writes a file into the Messages store (stages 1–2); an unattended OS routine does the rest (stage 3). The fix stops that routine from processing the attacker-writable folder, cutting the feed into the privileged parser (stages 4–5). Weaponisation detail is omitted.</div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:29%">Stage</th><th style="width:13%">ATT&amp;CK</th><th style="width:16%">Evidence basis</th><th>Defender signal</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Delivery</b><div class="small" style="margin:1px 0 0">Crafted attachment, zero interaction</div></td><td class="mono" style="color:var(--red)">T1660</td><td><span class="chip c-org">Assessed</span></td><td>No reliable pre-delivery signal; reduce the surface with Lockdown Mode for high-risk users.</td></tr>
+      <tr><td><b>2 · Staging</b><div class="small" style="margin:1px 0 0">Lands in the Messages store</div></td><td class="mono">—</td><td><span class="chip c-grey">Observed</span><div class="small" style="margin:1px 0 0"><code>backupd</code> diff paths</div></td><td>Anomalous or malformed files under <code>Library/SMS/Attachments</code>.</td></tr>
+      <tr><td><b>3 · Trigger</b><div class="small" style="margin:1px 0 0">Backup/compaction runs unattended</div></td><td class="mono" style="color:var(--red)">T1053&dagger;</td><td><span class="chip c-blu">OS behaviour</span></td><td><code>backupd</code> activity while idle/charging is expected — context, not an alert on its own.</td></tr>
+      <tr><td><b>4 · Execution</b><div class="small" style="margin:1px 0 0">Crafted SQLite processed → code exec</div></td><td class="mono" style="color:var(--red)">T1658</td><td><span class="chip c-grn">Confirmed</span><div class="small" style="margin:1px 0 0">Apple impact text</div></td><td>Unexpected <code>backupd</code> crashes/restarts; crash logs naming backup or media-attachment compaction.</td></tr>
+      <tr><td><b>5 · Objective</b><div class="small" style="margin:1px 0 0">Targeted surveillance</div></td><td class="mono" style="color:var(--red)">T1409 · T1639</td><td><span class="chip c-org">Assessed</span></td><td>On-device mobile forensics (MVT-style); preserve a backup and sysdiagnose before any wipe.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small" style="margin-top:2px">Reading the chain: only stages 1–2 need the attacker; stage 3 is a routine the device runs itself, so there is no "suspicious file" to not open. That is why the fix is a <b>scope</b> change, not a parser patch — it breaks the link between the attacker-writable staging folder and the privileged backup parser.</p>
+
+  <div class="takeaway">
+    <div class="tl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 3.9L12 4.6 8.9 7.5 9.7 12 6 9.8 2.3 12l.8-4.5L0 4.6l4.4-.7z" fill="#1F5F8B"/></svg>Takeaway</div>
+    <p>Detection has to follow the zones. <b>Before patching you have only stage-2 and stage-4 signals —
+    odd files in the Messages store and <code>backupd</code> crashes; after a suspected hit, the evidence
+    is on the device, so preserve a backup before wiping.</b></p>
+  </div>
+</section>
+
+<!-- ===== PAGE 6b — THE OTHER TWO CHAINS ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Attack paths &amp; timeline</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">Kill chains 2 &amp; 3 — the other two CVEs</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Neither was reported exploited; both are shown as attack paths so a defender can place detection. These are stage-level, not exploit recipes.</p>
+
+  <div class="fig">
+    <div class="figttl">CVE-2026-114015 · BoringSSL — silent TLS man-in-the-middle</div>
+    <svg viewBox="0 0 660 112" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <defs><marker id="bh" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#A8322D"/></marker></defs>
+      <rect x="6" y="36" width="120" height="48" rx="6" fill="#fff" stroke="#9aa08f"/>
+      <text x="66" y="56" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">On-path</text>
+      <text x="66" y="71" font-size="8.5" fill="#6a6f64" text-anchor="middle">same network segment</text>
+      <rect x="136" y="36" width="120" height="48" rx="6" fill="#fff" stroke="#9aa08f"/>
+      <text x="196" y="56" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">Intercept</text>
+      <text x="196" y="71" font-size="8.5" fill="#6a6f64" text-anchor="middle">TLS to a real host</text>
+      <rect x="266" y="36" width="120" height="48" rx="6" fill="#fff" stroke="#A8322D"/>
+      <text x="326" y="52" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">Cert mishandled</text>
+      <text x="326" y="65" font-size="8" fill="#6a6f64" text-anchor="middle">parse-skip —</text>
+      <text x="326" y="76" font-size="8" fill="#6a6f64" text-anchor="middle">layers disagree</text>
+      <rect x="396" y="36" width="120" height="48" rx="6" fill="#fff" stroke="#A8322D"/>
+      <text x="456" y="56" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">Device trusts</text>
+      <text x="456" y="71" font-size="8.5" fill="#6a6f64" text-anchor="middle">the wrong cert</text>
+      <rect x="526" y="34" width="128" height="52" rx="6" fill="#A8322D"/>
+      <text x="590" y="55" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Silent MITM</text>
+      <text x="590" y="70" font-size="8.5" fill="#f3cdca" text-anchor="middle">read / alter traffic</text>
+      <line x1="126" y1="60" x2="134" y2="60" stroke="#A8322D" stroke-width="2" marker-end="url(#bh)"/>
+      <line x1="256" y1="60" x2="264" y2="60" stroke="#A8322D" stroke-width="2" marker-end="url(#bh)"/>
+      <line x1="386" y1="60" x2="394" y2="60" stroke="#A8322D" stroke-width="2" marker-end="url(#bh)"/>
+      <line x1="516" y1="60" x2="524" y2="60" stroke="#A8322D" stroke-width="2" marker-end="url(#bh)"/>
+    </svg>
+    <div class="small" style="margin-top:2px"><b>How it works.</b> An attacker already on the path intercepts a TLS handshake; a certificate that fails to parse is silently skipped, so the key-agreement layer and the chain validator bind to different certificates and the device authenticates the wrong one (mechanism single-sourced, KJ-3).</div>
+    <div class="small" style="margin-top:3px"><b>What 27.3.1 changes.</b> Certificate conversion aborts on any parse failure — fail closed (secure-coding Lesson 1).</div>
+    <div class="small" style="margin-top:3px"><b>Defender signal.</b> Unexpected certificate chains or certificate-identity mismatches on the network path. Interception is silent, so network-side detection matters more than endpoint logs. <span class="chip c-grn">No report of exploitation</span></div>
+  </div>
+
+  <div class="fig">
+    <div class="figttl">CVE-2026-145443 · WebKit — IP leak past Private Relay</div>
+    <svg viewBox="0 0 660 108" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace">
+      <defs><marker id="ph" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#B8530A"/></marker></defs>
+      <rect x="6" y="34" width="152" height="46" rx="6" fill="#fff" stroke="#9aa08f"/>
+      <text x="82" y="54" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">Site loads</text>
+      <text x="82" y="68" font-size="8.5" fill="#6a6f64" text-anchor="middle">Private Relay on</text>
+      <rect x="170" y="34" width="152" height="46" rx="6" fill="#fff" stroke="#B8530A"/>
+      <text x="246" y="54" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">State path</text>
+      <text x="246" y="68" font-size="8.5" fill="#6a6f64" text-anchor="middle">relay egress bypassed</text>
+      <rect x="334" y="34" width="152" height="46" rx="6" fill="#fff" stroke="#B8530A"/>
+      <text x="410" y="54" font-size="10" font-weight="700" fill="#2c2f29" text-anchor="middle">Real IP leaks</text>
+      <text x="410" y="68" font-size="8.5" fill="#6a6f64" text-anchor="middle">origin observes it</text>
+      <rect x="498" y="32" width="156" height="50" rx="6" fill="#B8530A"/>
+      <text x="576" y="53" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">De-anonymised</text>
+      <text x="576" y="67" font-size="8.5" fill="#f6ddc6" text-anchor="middle">user located</text>
+      <line x1="158" y1="57" x2="168" y2="57" stroke="#B8530A" stroke-width="2" marker-end="url(#ph)"/>
+      <line x1="322" y1="57" x2="332" y2="57" stroke="#B8530A" stroke-width="2" marker-end="url(#ph)"/>
+      <line x1="486" y1="57" x2="496" y2="57" stroke="#B8530A" stroke-width="2" marker-end="url(#ph)"/>
+    </svg>
+    <div class="small" style="margin-top:2px"><b>How it works.</b> A state-management path lets a website observe the device's real IP address even with iCloud Private Relay enabled — the relay egress that should hide it is bypassed. Reported as a regression surfacing after the 27.3 rollout.</div>
+    <div class="small" style="margin-top:3px"><b>What 27.3.1 changes.</b> Improved state management restores the invariant that the origin never learns the client IP (secure-coding Lesson 3).</div>
+    <div class="small" style="margin-top:3px"><b>Defender signal.</b> Client public IPs in origin/web logs for sessions that should egress via Private Relay. A privacy-exposure issue — not code execution. <span class="chip c-grn">No report of exploitation</span></div>
+  </div>
+
+  <h2 class="sec" style="margin-top:10px">Timeline of events</h2>
+  <div class="lead-rule"></div>
+  <div class="vtl">
+    <div class="tli"><div class="d">14 Sep 2026</div><div class="dc"><i></i></div><div class="ev"><b>iOS 27 / iPadOS 27 released</b>120+ security fixes in the major release.</div></div>
+    <div class="tli"><div class="d">Dec 2026</div><div class="dc"><i></i></div><div class="ev"><b>iOS / macOS 27.3 — regular release</b>331 fixes, none labelled exploited. The macOS syslogd root flaw (CVE-2026-113929) is fixed here, not in 27.3.1; the Private Relay regression surfaces after this rollout.</div></div>
+    <div class="tli key"><div class="d">Before 27.3</div><div class="dc"><i></i></div><div class="ev"><b>MobileBackup exploited</b>CVE-2026-145459 reported used against specific targeted individuals, per Apple.</div></div>
+    <div class="tli fix"><div class="d">21 Dec 2026</div><div class="dc"><i></i></div><div class="ev"><b>Out-of-band iOS/iPadOS 27.3.1</b>Closes the three CVEs; matching same-day updates for macOS, watchOS, tvOS and visionOS.</div></div>
+    <div class="tli"><div class="d">22–23 Dec</div><div class="dc"><i></i></div><div class="ev"><b>Public PoC &amp; binary diff; report issued</b>A TLS PoC and the <code>backupd</code> 27.3 → 27.3.1 diff appear; this report issued 23 Dec 2026.</div></div>
+  </div>
+</section>
+
+<!-- ===== PAGE 7 — SECURE-CODING LECTURE ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Secure-coding lecture</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">Secure-coding lecture</h2>
+  <div class="lead-rule"></div>
+  <p class="small">The decisive design lesson behind each CVE, at the principle level. Pseudocode illustrates the fault class; it is not exploit code.</p>
+
+  <div class="kic" style="color:var(--orange);margin-bottom:6px">Lesson 1 · Fail closed when a security element won't parse — CVE-2026-114015 (CWE-295)</div>
+  <p>Per the public PoC, certificate-chain conversion skips an entry it cannot parse and carries on, so
+  the handshake and the validator end up bound to different certificates. The safe behaviour is to
+  abort on any parse failure.</p>
+  <div class="codeblock"><span class="cm"># Converting a raw certificate chain into validated objects</span>
+for cert in raw_chain:
+    obj = parse(cert)
+    <span class="bad">if obj is None:        # a cert fails to parse…</span>
+    <span class="bad">    continue           # …silently dropped — FAIL OPEN</span>
+    chain.append(obj)
+<span class="cm"># handshake key and validated chain can now disagree</span>
+
+for cert in raw_chain:
+    obj = parse(cert)
+    <span class="ok">if obj is None:        # any element fails to parse…</span>
+    <span class="ok">    abort_handshake()  # …reject the whole chain — FAIL CLOSED</span>
+    chain.append(obj)</div>
+  <p><b>Principle.</b> When two layers consume the same input — here key-agreement and certificate
+  validation — they must bind to the same object, or an attacker can make them disagree. Dropping a
+  malformed element is never neutral in a security decision; skipping is an implicit "allow." Prefer
+  explicit rejection, and treat identity binding across layers as an invariant to test.</p>
+
+  <div class="kic" style="color:var(--orange);margin:12px 0 6px">Lesson 2 · Least authority over which inputs a privileged parser touches — CVE-2026-145459 (CWE-89)</div>
+  <p>Apple did not rewrite the SQLite parser; it restricted the folders the backup service will process.
+  The lesson is scope, not parser hardening: a privileged component should read only from locations it
+  controls, never from attacker-writable paths like a message attachment store.</p>
+  <div class="codeblock"><span class="cm"># Backup service deciding which databases to process</span>
+<span class="bad">for db in discover_sqlite_under("Library/"):        # broad — includes</span>
+<span class="bad">    process(db)                                     # attacker-writable paths</span>
+
+<span class="ok">for db in discover_sqlite_under(ALLOWED_BACKUP_DIRS):   # explicit allow-list</span>
+<span class="ok">    if is_trusted_location(db):</span>
+<span class="ok">        process(db)</span></div>
+  <p><b>Principle.</b> Input validation includes input <i>provenance</i>: a privileged component should
+  read only from locations it controls. Mind the weakness class, too — NVD tags this CWE-89 (SQL
+  injection), but a crafted database <i>file</i> reaching code execution is parser memory corruption
+  (the SQLite "Magellan"-class file-parsing bugs), not SQL injection. Either way the defensive move is
+  the same: restrict what feeds a privileged parser, because the parser itself cannot be assumed safe.</p>
+
+  <div class="kic" style="color:var(--orange);margin:12px 0 6px">Lesson 3 · Protect privacy invariants across refactors — CVE-2026-145443 (CWE-693)</div>
+  <p>A state-management change reintroduced an IP leak that Private Relay is meant to prevent. "The
+  origin never learns the client IP" is a protection-mechanism invariant, and invariants decay silently
+  unless tested. A regression test that asserts the invariant — not merely that the feature is "on" —
+  would have caught it.</p>
+</section>
+
+<!-- ===== PAGE 8 — ATT&CK + INDICATORS ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>ATT&amp;CK &amp; indicators</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">MITRE ATT&amp;CK &amp; indicators</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Techniques assessed from the flaw class and public reporting, not confirmed observations from a named campaign. Behaviour over hashes — no public file indicators exist.</p>
+
+  <div class="attck" style="grid-template-columns:repeat(4,1fr)">
+    <div class="col"><h4>Initial Access</h4>
+      <div class="cell"><span class="tid">T1660</span>Phishing (mobile) — zero-click message delivery</div>
+      <div class="cell"><span class="tid">T1638</span>Adversary-in-the-Middle (mobile) — TLS interception (114015)</div>
+    </div>
+    <div class="col"><h4>Execution</h4>
+      <div class="cell"><span class="tid">T1658</span>Exploitation for client execution (mobile) — malicious SQLite DB</div>
+      <div class="cell"><span class="tid">T1053&dagger;</span>Scheduled Task/Job — the OS backup routine as trigger</div>
+    </div>
+    <div class="col"><h4>Collection</h4>
+      <div class="cell"><span class="tid">T1409</span>Stored application data — device backup data</div>
+    </div>
+    <div class="col"><h4>Exfiltration</h4>
+      <div class="cell"><span class="tid">T1639</span>Exfiltration over alternative protocol</div>
+    </div>
+  </div>
+  <div class="foothint">&dagger; T1053 (Scheduled Task/Job) is an Enterprise analogue — iOS has no exact technique for the unattended backup/compaction routine. T1660, T1638, T1658, T1409 and T1639 are Mobile ATT&amp;CK techniques. Persistence and elevation are not claimed: the bug runs in an already-privileged backup context, so forcing those tactics would overstate the evidence.</div>
+
+  <h2 class="sec" style="margin-top:14px">Behavioural indicators &amp; hunts</h2>
+  <div class="lead-rule"></div>
+  <table>
+    <thead><tr><th style="width:150px">Area</th><th>What to look for</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Backup · 145459</td><td>Unexpected <code>backupd</code>/MobileBackup crashes or restarts; anomalous or malformed files in the Messages attachment store; crash logs referencing backup or media-attachment compaction on a high-risk user's device.</td></tr>
+      <tr><td class="mono">Forensic triage</td><td>For plausibly targeted individuals, preserve a device backup and sysdiagnose before updating where feasible; engage a mobile-forensics capability (Citizen Lab / MVT-style triage) rather than wiping.</td></tr>
+      <tr><td class="mono">TLS · 114015</td><td>Unexpected certificate chains, certificate-identity mismatches, or TLS anomalies on the network path; interception is silent, so network-side detection matters more than endpoint logs.</td></tr>
+      <tr><td class="mono">Private Relay · 145443</td><td>Client public IPs appearing in origin/web logs for sessions that should egress via Private Relay.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">No public hashes, domains or IPs are associated with these CVEs at time of writing. The MobileBackup operator and infrastructure are unknown; detection is necessarily behavioural.</p>
+</section>
+
+<!-- ===== PAGE 9 — RESPONSE + ATTRIBUTION + GAPS + REFS ===== -->
+<section class="page">
+  <div class="rh"><span class="tlp">TLP:CLEAR</span><span>Response · attribution · references</span><span class="pgnum">Page</span></div>
+  <h2 class="sec">Detection &amp; response</h2>
+  <div class="lead-rule"></div>
+  <table>
+    <thead><tr><th>Action</th><th style="width:130px">Owner</th><th style="width:78px">Horizon</th><th style="width:150px">Note</th></tr></thead>
+    <tbody>
+      <tr><td>Push iOS/iPadOS 27.3.1 to all eligible devices</td><td>Endpoint / MDM</td><td>Immediate</td><td>Treat as KEV-class; check the live CISA KEV catalog for any binding date.</td></tr>
+      <tr><td>Prioritise high-risk users; enable Lockdown Mode</td><td>Security team</td><td>Immediate</td><td>Journalists, officials, executives, activists first.</td></tr>
+      <tr><td>Patch macOS, watchOS, tvOS, visionOS</td><td>Endpoint / MDM</td><td>72 hours</td><td>Needed for the cross-platform BoringSSL fix.</td></tr>
+      <tr><td>Monitor for TLS interception anomalies</td><td>Network security</td><td>1 week</td><td>Compensating detection until all endpoints patched.</td></tr>
+      <tr><td>Preserve backups/sysdiagnose for suspected targets</td><td>IR / forensics</td><td>As needed</td><td>On-device artefacts are the only likely evidence.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="takeaway" style="margin-top:4px">
+    <div class="tl"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0l1.6 3.9L12 4.6 8.9 7.5 9.7 12 6 9.8 2.3 12l.8-4.5L0 4.6l4.4-.7z" fill="#1F5F8B"/></svg>Do not wipe first</div>
+    <p>For CVE-2026-145459 the evidence of compromise lives in on-device logs and backups. Updating is
+    safe, but a factory reset destroys forensic artefacts. <b>If someone is plausibly targeted, capture a
+    backup and sysdiagnose before updating, and route to mobile forensics.</b></p>
+  </div>
+
+  <h2 class="sec" style="margin-top:7px">Attribution &amp; competing hypotheses</h2>
+  <div class="lead-rule"></div>
+  <p class="small">Only the MobileBackup bug carries an attribution signal, and it is indirect: no operator is named.</p>
+  <table>
+    <thead><tr><th style="width:36%">Hypothesis</th><th style="width:120px">Assessment</th><th>Evidence / gap</th></tr></thead>
+    <tbody>
+      <tr><td>H1 — Commercial spyware vendor, sold to a government customer</td><td><span class="chip c-org">Most consistent</span> (low conf.)</td><td>Citizen Lab reporting and zero-click targeting fit prior cases; no vendor artefacts public.</td></tr>
+      <tr><td>H2 — State in-house capability</td><td>Plausible</td><td>Cannot be distinguished from H1 on public evidence.</td></tr>
+      <tr><td>H3 — Criminal / commodity use</td><td><span class="chip c-grn">Unlikely</span></td><td>Targeting of specific individuals and chain sophistication argue against it.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec" style="margin-top:6px">Intelligence gaps</h2>
+  <div class="lead-rule"></div>
+  <ul class="tight">
+    <li>The exact MobileBackup chain — delivery vector and SQLite processing path — is not public (constrains KJ-4).</li>
+    <li>Identity of the targeted individuals and the operator behind CVE-2026-145459 (constrains attribution).</li>
+    <li>Whether CVE-2026-114015 was ever exploited, and whether the PoC's mechanism and the AirDrop claim are accurate (constrains KJ-2, KJ-3).</li>
+  </ul>
+
+  <h2 class="sec" style="margin-top:4px">References</h2>
+  <div class="lead-rule"></div>
+  <div class="refs">
+    <div>Apple — About the security content of iOS 27.3.1 and iPadOS 27.3.1 (150281). support.apple.com/en-us/150281</div>
+    <div>Apple — iPadOS 17.7.12 (older iPads), BoringSSL (150284); macOS/watchOS/tvOS/visionOS carried in separate same-day advisories.</div>
+    <div>NVD / cvefeed — CVE-2026-145459, CVE-2026-114015, CVE-2026-145443 (scores, CWEs, KEV status).</div>
+    <div>ipsw-diffs — <code>backupd</code> 27.3 → 27.3.1 binary diff (SMS/Attachments path strings).</div>
+    <div>securityonline.info — macOS syslogd CVE-2026-113929 (fixed in 27.3), for the fact-check correction.</div>
+    <div>Public proof-of-concept, CVE-2026-114015 (mechanism and AirDrop claim; read for detection only, treated as unverified).</div>
+    <div>Secondary reporting: Macworld; SANS Internet Storm Center (Dec 2026 Apple patch diary); Rescana; securityonline.info.</div>
+  </div>
+  <p class="note">Ghost in the Apple Point Release · v1.0 · 23 Dec 2026 · Douglas Mun with AI assistance · TLP:CLEAR · public sources, defensive use; weaponisation detail excluded.</p>
+</section>
+
+<script>
+  (function(){
+    var pages=document.querySelectorAll('.page');
+    var total=pages.length;
+    pages.forEach(function(p,i){
+      var s=p.querySelector('.pgnum');
+      if(s) s.textContent='Page '+(i+1)+' of '+total;
+    });
+    var pc=document.querySelector('.pc');
+    if(pc) pc.textContent=total;
+  })();
+</script>
+</body>
+</html>
