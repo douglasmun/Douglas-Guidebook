@@ -14,6 +14,20 @@ Information cut-off 23 December 2026, 20:00 SGT. Authors Douglas Mun and Ang Guo
 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Supply_Line_Singapore_Data_Breaches_2026_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Supply_Line_Singapore_Data_Breaches_2026_TLP-CLEAR.html)
 
 
+# **Ghost in the Census — Hong Kong Data Breaches 2026**
+**TLP:CLEAR | CTI Report v1.1 | 20 December 2026**
+
+By 18 December 2026 Hong Kong's public breach tracker counted 7,527,397 exposed records — more than the city's mid-2026 population — though that is a sum of published counts, not of unique people. A census-based cyber-threat-intelligence report, companion to the Singapore census, built entirely from public sources and separating the headline total from confirmed person counts. Likelihood and confidence are kept apart; every judgement is typed.
+
+→ 57 of the 72 listed incidents were disclosed from 1 November; where a cause is stated, a supplier or shared platform leads (20 of 72 rows, 15 distinct events), and 42 of 72 notices state no cause at all (KJ-3, KJ-6)
+→ Police blame API flaws — chiefly keys shipped in mobile apps with no authorisation or rate limits — for 17 of the 46 incidents they handled in October–November; one retail theft of over a million records ran at "not a human speed" (KJ-2, KJ-4)
+→ Leaked names, phones and order/flight data feed refund and cancellation scams for months; the October wave was found only because customers got scam calls citing their own orders (KJ-5)
+
+Information cut-off 20 December 2026, 04:00 UTC. Author Douglas Mun, with AI assistance.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Census_HK_Data_Breaches_2026_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Census_HK_Data_Breaches_2026_TLP-CLEAR.html)
+
+
 # **Ghost in the Foothold — Oktos Agentic C2 and MCP Server**
 **TLP:CLEAR | v1.0 | 17 December 2026**
 
