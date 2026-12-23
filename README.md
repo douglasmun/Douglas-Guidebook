@@ -15,17 +15,31 @@ Information cut-off 23 December 2026, 20:00 SGT. Authors Douglas Mun and Ang Guo
 
 
 # **Ghost in the Census — Hong Kong Data Breaches 2026**
-**TLP:CLEAR | CTI Report v1.1 | 20 December 2026**
+**TLP:CLEAR | CTI Report v1.3 | 23 December 2026**
 
-By 18 December 2026 Hong Kong's public breach tracker counted 7,527,397 exposed records — more than the city's mid-2026 population — though that is a sum of published counts, not of unique people. A census-based cyber-threat-intelligence report, companion to the Singapore census, built entirely from public sources and separating the headline total from confirmed person counts. Likelihood and confidence are kept apart; every judgement is typed.
+By 22 December 2026 Hong Kong's public breach tracker counted 7,527,397 exposed records — 9,097 more than the city's mid-2026 population — though that is a sum of published counts, not of unique people (confirmed person counts total 6,760,564). A census-based cyber-threat-intelligence report, companion to the Singapore census, built entirely from public sources and separating the headline total from confirmed person counts. Likelihood and confidence are kept apart; every judgement is typed.
 
-→ 57 of the 72 listed incidents were disclosed from 1 November; where a cause is stated, a supplier or shared platform leads (20 of 72 rows, 15 distinct events), and 42 of 72 notices state no cause at all (KJ-3, KJ-6)
+→ 59 of the 74 listed incidents were disclosed from 1 November; eleven insurers were hit in three weeks. Where a cause is stated, a supplier or shared platform leads (20 of 74 rows, 15 distinct events), and most notices state no cause at all (KJ-3, KJ-6)
 → Police blame API flaws — chiefly keys shipped in mobile apps with no authorisation or rate limits — for 17 of the 46 incidents they handled in October–November; one retail theft of over a million records ran at "not a human speed" (KJ-2, KJ-4)
-→ Leaked names, phones and order/flight data feed refund and cancellation scams for months; the October wave was found only because customers got scam calls citing their own orders (KJ-5)
+→ The PCPD logged 345 breach notifications in 11 months, 53% more than a year earlier; leaked names, phones and order/flight data feed refund and cancellation scams for months (KJ-1, KJ-5)
 
-Information cut-off 20 December 2026, 04:00 UTC. Author Douglas Mun, with AI assistance.
+Information cut-off 23 December 2026, 14:30 UTC. Author Douglas Mun, with AI assistance.
 
 📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Census_HK_Data_Breaches_2026_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Census_HK_Data_Breaches_2026_TLP-CLEAR.html)
+
+
+# **Ghost in the Order Book — Hong Kong Broker Intrusions**
+**TLP:CLEAR | CTI Report v1.1 | 22 December 2026**
+
+How attackers bought a thinly traded GEM stock through Hong Kong brokers' client accounts — and why patching alone is not enough. On 17 December 2026, 44 client accounts at Hung Sing Securities bought 23.99 million shares of Global Strategic Group (8007), a stock that had traded about 30,000 shares the day before; the clients had not placed the orders. Sell orders were already waiting at 13 brokers. The SFC's preliminary view is that attackers may have used an IIS remote-code flaw, patched before the attacks, to reach brokers' internet trading systems.
+
+→ The way in is new even if the scheme is old (Taiwan 2020, Bright Smart 2024, Japan 2025): the intrusion came through the broker's own server, not the client's password, so client 2FA did not help — NemesIIS fits best, and a stolen ASP.NET machine key signs logins even after the server is patched (KJ-2, KJ-3)
+→ CCASS holdings show the trail: Hung Sing's holding rose 17.75M shares (23.99M bought less 6.24M cancelled); the SFC's circular points brokers to unpatched IIS under their trading platforms
+→ Settlement at T+2 was the last line of defence: HK$28.15M frozen and HK$7.65M cancelled — 99.9% of uncancelled proceeds stopped before they could leave. Brokers: patch or isolate IIS, rotate keys, end sessions and hunt (M-1 to M-4)
+
+Information cut-off 23 December 2026, 08:50 UTC. Author Douglas Mun, with AI assistance. Builds on *Ghost in the Compiler* (the IIS flaws) and *Ghost in the Census* (Hong Kong's 2026 breaches).
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Order_Book_HK_Broker_Intrusions_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Order_Book_HK_Broker_Intrusions_TLP-CLEAR.html)
 
 
 # **Ghost in the Foothold — Oktos Agentic C2 and MCP Server**
