@@ -1,5 +1,19 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Apple Point Release — iOS/iPadOS 27.3.1**
+**TLP:CLEAR | CTI Report v1.0 | 23 December 2026**
+
+Apple's out-of-band iOS/iPadOS 27.3.1 (21 December 2026) closes three unrelated flaws, one already exploited in the wild. A vulnerability and secure-coding cyber-threat-intelligence report — a kill chain per CVE mapped to MITRE ATT&CK, the secure-coding lesson behind each bug, confidence-graded judgements, behavioural detection and response actions with owners and horizons. Built from public sources; weaponisation detail excluded.
+
+→ **CVE-2026-145459** (MobileBackup) — an assessed zero-click backup chain, the one used against specific targeted individuals on versions before iOS 27.3; **CVE-2026-114015** (BoringSSL) is a silent TLS man-in-the-middle via fail-open certificate-chain conversion, **not** an "RCE 0-day"; **CVE-2026-145443** is a Private Relay IP leak
+→ Secure-coding lessons: fail-closed certificate validation, least authority over what a privileged parser ingests, and privacy-invariant regression tests — the 27.3.1 fix aborts certificate conversion on any parse failure
+→ Claims register corrects two errors already circulating: the BoringSSL bug is a TLS MitM, not RCE; and the macOS `syslogd` root LPE is **not** in this patch — it shipped in 27.3
+
+Issued 23 December 2026. Author Douglas Mun, with AI assistance.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Apple_Point_Release_iOS_27.3.1_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Apple_Point_Release_iOS_27.3.1_TLP-CLEAR.html)
+
+
 # **Ghost in the Supply Line — Singapore Data Breaches 2026**
 **TLP:CLEAR | CTI Report v1.3 | 23 December 2026**
 
