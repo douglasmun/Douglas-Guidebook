@@ -1,5 +1,19 @@
 # **Guidebooks and Resources in this Repository**
 
+# **Ghost in the Supply Line — Singapore Data Breaches 2026**
+**TLP:CLEAR | CTI Report v1.3 | 23 December 2026**
+
+By 23 December 2026, 55 Singapore organisations had disclosed a breach that put personal data at risk — 38 of them from 1 November, 24 in December alone. A census-based cyber-threat-intelligence report built entirely from public sources, separating what was disclosed from what actually happened. Every judgement is typed as confirmed, reported, assessed or unconfirmed, with likelihood and confidence kept apart.
+
+→ More than half the notices (29 of 55) name no route in; where a route is stated, a supplier or shared platform leads at 15 of 26 — Yotpo alone produced three Singapore notices in two days (KJ-2)
+→ AI-assisted tooling was very likely used well beyond the one confirmed case: OGP's indicators name ARTEX at Parking.sg, which lost 47,820 records in 13 minutes through an admin API that checked authentication but not authorisation (KJ-3, KJ-4)
+→ 20 of 55 incidents exposed NRIC, FIN or passport numbers — Changi's booking data covers ~1.7 million passengers; leaked identity and order data will almost certainly feed targeted fraud for months (KJ-5)
+
+Information cut-off 23 December 2026, 20:00 SGT. Authors Douglas Mun and Ang Guo Gen, with AI assistance.
+
+📄 [PDF](https://github.com/douglasmun/Douglas-Guidebook/blob/main/Ghost_in_the_Supply_Line_Singapore_Data_Breaches_2026_TLP-CLEAR.pdf) · 🌐 [HTML](https://douglasmun.github.io/Douglas-Guidebook/Ghost_in_the_Supply_Line_Singapore_Data_Breaches_2026_TLP-CLEAR.html)
+
+
 # **Ghost in the Foothold — Oktos Agentic C2 and MCP Server**
 **TLP:CLEAR | v1.0 | 17 December 2026**
 
